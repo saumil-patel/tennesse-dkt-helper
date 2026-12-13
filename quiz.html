@@ -1,0 +1,3222 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tennessee Driver Knowledge Test — Top 106 Official-Style Question Paper</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (100% STANDALONE - ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --tn-navy: #0F294A;
+      --tn-navy-light: #1E3A63;
+      --tn-navy-soft: #EFF6FF;
+      --tn-crimson: #B91C1C;
+      --tn-crimson-bright: #DC2626;
+      --tn-crimson-soft: #FEE2E2;
+      --tn-green: #15803D;
+      --tn-green-bright: #16A34A;
+      --tn-green-soft: #DCFCE7;
+      --tn-amber: #B45309;
+      --tn-amber-soft: #FEF3C7;
+      --tn-slate-bg: #F1F5F9;
+      --tn-card: #FFFFFF;
+      --tn-border: #CBD5E1;
+      --tn-border-light: #E2E8F0;
+      --tn-text: #0F172A;
+      --tn-text-muted: #475569;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 41, 74, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 41, 74, 0.10);
+      --shadow-lg: 0 10px 25px rgba(15, 41, 74, 0.15);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--tn-text);
+      background-color: var(--tn-slate-bg);
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #3B82F6;
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       OFFICIAL TENNESSEE EXAM BANNER
+       ========================================================================== */
+    .official-banner {
+      background: linear-gradient(135deg, #091B33 0%, var(--tn-navy) 60%, #173B6B 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 18px;
+      border-bottom: 4px solid var(--tn-crimson);
+    }
+
+    .banner-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner-title-group {
+      flex: 1 1 320px;
+    }
+
+    .banner-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 4px;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .banner-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #E2E8F0;
+      font-weight: 500;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--tn-navy);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-download:hover {
+      background: #F8FAFC;
+      transform: translateY(-1px);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       STICKY CONTROL BAR
+       ========================================================================== */
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--tn-border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+    }
+
+    .controls-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .segmented button {
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 38px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--tn-border);
+      background: #FFFFFF;
+      color: var(--tn-navy);
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+    }
+
+    .btn-outline.active-danger {
+      border-color: var(--tn-crimson-bright);
+      background: var(--tn-crimson-soft);
+      color: var(--tn-crimson);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      min-height: 40px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--tn-navy-light);
+    }
+
+    .btn-submit {
+      background: var(--tn-green);
+      color: #FFFFFF;
+    }
+
+    .btn-submit:hover {
+      background: #166534;
+    }
+
+    .btn-submit:disabled {
+      background: #94A3B8;
+      cursor: not-allowed;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--tn-text-muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--tn-border-light);
+    }
+
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--tn-text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .metric-pill.green { background: var(--tn-green-soft); color: var(--tn-green); }
+    .metric-pill.red { background: var(--tn-crimson-soft); color: var(--tn-crimson); }
+    .metric-pill.navy { background: var(--tn-navy-soft); color: var(--tn-navy); }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SECTION FILTER TABS
+       ========================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .section-tab {
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--tn-border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--tn-navy);
+      color: var(--tn-navy);
+    }
+
+    .section-tab.active {
+      background: var(--tn-navy);
+      border-color: var(--tn-navy);
+      color: #FFFFFF;
+    }
+
+    .mode-banner {
+      background: #FFFFFF;
+      border-left: 4px solid var(--tn-navy);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--tn-text-muted);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-banner strong {
+      color: var(--tn-navy);
+    }
+
+    /* ==========================================================================
+       OFFICIAL SCORE REPORT CARD
+       ========================================================================== */
+    .score-report {
+      background: #FFFFFF;
+      border: 2px solid var(--tn-navy);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--tn-border-light);
+    }
+
+    .score-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--tn-navy);
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .score-badge.pass {
+      background: var(--tn-green-soft);
+      color: var(--tn-green);
+      border: 2px solid var(--tn-green-bright);
+    }
+
+    .score-badge.fail {
+      background: var(--tn-crimson-soft);
+      color: var(--tn-crimson);
+      border: 2px solid var(--tn-crimson-bright);
+    }
+
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .score-stat-box {
+      background: var(--tn-slate-bg);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--tn-navy);
+      line-height: 1.1;
+    }
+
+    .score-stat-value.green { color: var(--tn-green); }
+    .score-stat-value.red { color: var(--tn-crimson); }
+
+    .score-stat-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .breakdown-item {
+      background: #F8FAFC;
+      border: 1px solid var(--tn-border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .breakdown-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--tn-green-bright);
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.low {
+      background: var(--tn-crimson-bright);
+    }
+
+    .score-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--tn-border-light);
+    }
+
+    /* ==========================================================================
+       QUESTION CARDS
+       ========================================================================== */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: var(--tn-card);
+      border: 1.5px solid var(--tn-border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.graded-correct {
+      border-color: var(--tn-green-bright);
+      border-left: 5px solid var(--tn-green-bright);
+    }
+
+    .q-card.graded-wrong {
+      border-color: var(--tn-crimson-bright);
+      border-left: 5px solid var(--tn-crimson-bright);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-number {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .cat-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-most-failed { background: #FEE2E2; color: #991B1B; }
+    .cat-nsw-trap { background: var(--tn-amber-soft); color: var(--tn-amber); }
+    .cat-numbers { background: #E0E7FF; color: #1E40AF; }
+    .cat-corners { background: #E0F2FE; color: #075985; }
+
+    .q-status-tag {
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .q-status-tag.correct { color: var(--tn-green); }
+    .q-status-tag.wrong { color: var(--tn-crimson); }
+
+    .btn-reset-q {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      text-decoration: underline;
+      padding: 4px 8px;
+    }
+
+    .btn-reset-q:hover {
+      color: var(--tn-navy);
+    }
+
+    .q-text {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--tn-text);
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--tn-border-light);
+      background: #F8FAFC;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--tn-text);
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #E2E8F0;
+      color: var(--tn-navy);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .option-icon {
+      flex: 0 0 auto;
+      font-size: 18px;
+      font-weight: 800;
+      margin-left: 6px;
+      line-height: 1.3;
+    }
+
+    /* Exam Mode Selected State (Unrevealed) */
+    .option-btn.selected-neutral {
+      border-color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+      box-shadow: inset 0 0 0 1px var(--tn-navy);
+    }
+
+    .option-btn.selected-neutral .option-letter {
+      background: var(--tn-navy);
+      color: #FFFFFF;
+    }
+
+    /* Graded States */
+    .option-btn.opt-correct {
+      border-color: var(--tn-green-bright);
+      background: var(--tn-green-soft);
+      color: #14532D;
+    }
+
+    .option-btn.opt-correct .option-letter {
+      background: var(--tn-green-bright);
+      color: #FFFFFF;
+    }
+
+    .option-btn.opt-wrong {
+      border-color: var(--tn-crimson-bright);
+      background: var(--tn-crimson-soft);
+      color: #7F1D1D;
+    }
+
+    .option-btn.opt-wrong .option-letter {
+      background: var(--tn-crimson-bright);
+      color: #FFFFFF;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #F8FAFC;
+      border-left: 4px solid var(--tn-navy);
+      font-size: 14.5px;
+      color: #1E293B;
+    }
+
+    .explanation-box.nsw-callout {
+      background: #FFFBEB;
+      border-left-color: var(--tn-amber);
+    }
+
+    .explanation-label {
+      font-weight: 800;
+      color: var(--tn-navy);
+      margin-right: 4px;
+    }
+
+    .explanation-box.nsw-callout .explanation-label {
+      color: var(--tn-amber);
+    }
+
+    /* Bottom Submit Bar */
+    .bottom-submit-panel {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 2px solid var(--tn-navy);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .bottom-submit-panel p {
+      margin: 0 0 14px;
+      font-weight: 600;
+      color: var(--tn-text-muted);
+    }
+
+    .btn-submit-lg {
+      padding: 14px 28px;
+      font-size: 16px;
+      min-height: 52px;
+      border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .empty-state {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+      border: 1.5px dashed var(--tn-border);
+      color: var(--tn-text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--tn-navy);
+    }
+
+    /* ==========================================================================
+       MODALS (QUESTION NAVIGATOR & CONFIRM DIALOG)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--tn-border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #F8FAFC;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+    }
+
+    .nav-cell {
+      height: 42px;
+      border-radius: 8px;
+      border: 1.5px solid var(--tn-border);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tn-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-cell.answered {
+      background: var(--tn-navy);
+      border-color: var(--tn-navy);
+      color: #FFFFFF;
+    }
+
+    .nav-cell.correct {
+      background: var(--tn-green-soft);
+      border-color: var(--tn-green-bright);
+      color: var(--tn-green);
+    }
+
+    .nav-cell.wrong {
+      background: var(--tn-crimson-soft);
+      border-color: var(--tn-crimson-bright);
+      color: var(--tn-crimson);
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--tn-text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .q-card { padding: 16px; }
+      .q-text { font-size: 16px; }
+      .option-btn { font-size: 15px; padding: 12px; }
+      .controls-row { flex-direction: column; align-items: stretch; }
+      .segmented { width: 100%; }
+      .segmented button { flex: 1; text-align: center; }
+      .control-actions { justify-content: space-between; }
+      .btn-download { width: 100%; }
+    }
+  
+    .sticky-controls {position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--tn-border);padding-bottom:calc(8px + env(safe-area-inset-bottom));}
+    .segmented,.segmented button,.control-actions button {border-radius:999px;}
+    .main-container {padding-bottom:var(--dock-height,240px);}
+    .toast {bottom:calc(var(--dock-height,240px) + 8px);}
+    @media(max-width:640px){.controls-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}.control-actions{grid-column:1/-1;justify-content:center;gap:5px}.segmented button{padding:5px 6px;font-size:12px}.sticky-controls{padding:6px 8px}.status-strip{gap:3px}.status-metrics{gap:4px}}
+  </style>
+</head>
+<body>
+
+  <!-- OFFICIAL TENNESSEE BANNER -->
+  <header class="official-banner">
+    <div class="banner-inner">
+      <div class="banner-title-group">
+        <a href="index.html" style="display:inline-block;margin-bottom:8px;color:inherit;font-size:14px;text-decoration:underline">&larr; Back to home</a>
+        <div class="banner-eyebrow">STATE OF TENNESSEE — CLASS D DRIVER KNOWLEDGE EXAM SIMULATOR</div>
+        <h1 class="banner-title">Tennessee Driver Knowledge Test — Top 106 Official-Style Question Paper</h1>
+        <p class="banner-subtitle">106 Questions • Passing Benchmark: 80% (85/106) • Offline-Ready Standalone Paper</p><p class="banner-subtitle">Independent practice material; difficulty labels are estimates, not official failure statistics.</p>
+      </div>
+      <button type="button" id="btn-download-html" class="btn-download" title="Download a clean, offline-ready copy of this test">
+        ⬇️ Download Standalone HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- STICKY CONTROL BAR -->
+  <div class="sticky-controls">
+    <div class="controls-inner">
+      <div class="controls-row">
+        <!-- Mode Toggle -->
+        <div class="segmented" role="group" aria-label="Test Mode">
+          <button type="button" id="mode-exam-btn" class="active">🎯 Exam Mode</button>
+          <button type="button" id="mode-prep-btn">✅ Prep / Practice</button>
+        </div>
+
+        <!-- Order Toggle -->
+        <div class="segmented" role="group" aria-label="Question Order">
+          <button type="button" id="order-default-btn" class="active">📋 Default Order</button>
+          <button type="button" id="order-random-btn">🔀 Randomized</button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="control-actions">
+          <button type="button" id="btn-reshuffle" class="btn-outline" style="display:none;">🔀 Re-Shuffle</button>
+          <button type="button" id="btn-open-nav" class="btn-outline">📋 Navigator</button>
+          <button type="button" id="btn-prep-wrong-filter" class="btn-outline" style="display:none;">❌ Wrong Only (0)</button>
+          <button type="button" id="fixed-restart" class="btn-outline">Restart</button>
+          <button type="button" id="btn-top-submit" class="btn-primary btn-submit" style="display:none;">Submit Exam</button>
+        </div>
+      </div>
+
+      <!-- Live Status Strip -->
+      <div class="status-strip">
+        <div class="status-metrics" id="status-metrics">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="timer-display" class="metric-pill">⏱️ 00:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+    <!-- Mode Info Banner -->
+    <div class="mode-banner" id="mode-banner"></div>
+
+    <!-- Section Quick-Filter Tabs (Visible in Default Order) -->
+    <div class="section-tabs" id="section-tabs">
+      <button type="button" class="section-tab active" data-section="all">All 106 Questions</button>
+      <button type="button" class="section-tab" data-section="most-failed">🔥 Most Failed (Q1–25)</button>
+      <button type="button" class="section-tab" data-section="nsw-trap">🇦🇺 NSW Traps (Q26–50)</button>
+      <button type="button" class="section-tab" data-section="numbers">🔢 Numbers &amp; Limits (Q51–75)</button>
+      <button type="button" class="section-tab" data-section="corners">↪️ Corners &amp; Turns (Q76–106)</button>
+    </div>
+
+    <!-- Official Score Report Card (Exam Mode Post-Submit) -->
+    <div id="score-report-container"></div>
+
+    <!-- Questions Container -->
+    <div id="questions-container" class="questions-list"></div>
+
+    <!-- Bottom Submit Panel (Exam Mode Pre-Submit) -->
+    <div id="bottom-submit-container"></div>
+  </main>
+
+  <!-- QUESTION NAVIGATOR MODAL -->
+  <div id="nav-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nav-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="nav-modal-title">📋 Question Navigator</h3>
+        <button type="button" id="btn-close-nav" class="modal-close" aria-label="Close Navigator">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="nav-legend">
+          <span>⬜ Unanswered</span>
+          <span>🟦 Answered</span>
+          <span>🟩 Correct (✅)</span>
+          <span>🟥 Wrong (❌)</span>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL (NO NATIVE ALERT/CONFIRM) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">⚠️ Confirm Action</h3>
+        <button type="button" id="btn-close-confirm" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="margin:0; font-size:15.5px; color:#1E293B;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cancel" class="btn-outline">Cancel</button>
+        <button type="button" id="btn-confirm-ok" class="btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         CAPTURE CLEAN INITIAL HTML FOR STANDALONE DOWNLOAD
+         ======================================================================== */
+      const cleanDoc = document.documentElement.cloneNode(true);
+      cleanDoc.querySelectorAll('[data-bard-client-injected]').forEach(el => el.remove());
+      const CLEAN_STANDALONE_HTML = '<!DOCTYPE html>\n' + cleanDoc.outerHTML;
+
+      /* ========================================================================
+         COMPLETE 106-QUESTION BANK (OFFICIAL-STYLE PRACTICE QUESTIONS)
+         ======================================================================== */
+      const QUESTIONS = [
+  {
+    "id": 1,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "What does a solid yellow centerline on your side of the roadway mean?",
+    "options": [
+      "May cross freely to pass slower vehicles whenever clear",
+      "Do not cross it to pass another vehicle. A lawful left turn may be permitted.",
+      "Are entering a one-way roadway",
+      "May use the left lane for emergency parking only"
+    ],
+    "correct": 1,
+    "explanation": "Yellow centerlines separate opposing traffic. A broken line on your side permits passing when safe; a solid line on your side prohibits passing. Double solid yellow prohibits passing in both directions."
+  },
+  {
+    "id": 2,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When are you legally allowed to drive in a lane marked with a white diamond and an \"HOV 2+\" sign during restricted hours?",
+    "options": [
+      "Only when driving a hybrid or electric car alone",
+      "With at least two occupants (the driver plus at least one passenger); a motorcycle with one rider and emergency vehicles are also allowed",
+      "Only if you have at least two passengers in addition to the driver",
+      "Anytime you are traveling above 55 mph"
+    ],
+    "correct": 1,
+    "explanation": "HOV 2+ requires at least two occupants in the vehicle (the driver plus at least one passenger; a baby in a car seat counts). The manual also lists exceptions: a motorcycle occupied by one person and emergency vehicles. Buses need 2 or more occupants (manual pp. 43, 61 and 69)."
+  },
+  {
+    "id": 3,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "In Tennessee, are you permitted to make a left turn at a steady red traffic light?",
+    "options": [
+      "No, left turns on red are strictly illegal everywhere in Tennessee",
+      "Yes, at any intersection if no oncoming cars are visible",
+      "Yes, but ONLY from a one-way street onto another one-way street after a complete stop, unless prohibited by a sign",
+      "Yes, from a two-way street onto a one-way street after yielding"
+    ],
+    "correct": 2,
+    "explanation": "Tennessee allows a left turn on red ONLY from a one-way street onto another one-way street after stopping completely and yielding to pedestrians and traffic, unless a sign prohibits it."
+  },
+  {
+    "id": 4,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "A school bus stops with flashing red lights and its stop arm extended on a 4-lane highway that has a painted center left-turn lane (no physical median). Who must stop?",
+    "options": [
+      "Only vehicles traveling behind the school bus",
+      "Only vehicles in the lane immediately next to the bus",
+      "ALL traffic traveling in BOTH directions",
+      "Oncoming traffic may slow to 15 mph and pass cautiously"
+    ],
+    "correct": 2,
+    "explanation": "A turn lane in the middle of a four-lane highway is not considered a barrier, so traffic in both directions must stop for a school bus displaying flashing red lights. Remain stopped until the red lights go off, the stop arm is pulled back and the bus resumes motion (manual p. 51)."
+  },
+  {
+    "id": 5,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "What does a yellow pennant-shaped sign posted on the LEFT side of a two-lane highway indicate?",
+    "options": [
+      "School crossing ahead",
+      "Beginning of a No-Passing Zone",
+      "Sharp curve to the left",
+      "Yield right-of-way to oncoming trucks"
+    ],
+    "correct": 1,
+    "explanation": "A yellow pennant (isosceles triangle pointing right) placed on the left side of the road marks the exact start of a No-Passing Zone."
+  },
+  {
+    "id": 6,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "What does a flashing yellow left-turn arrow signal mean at an intersection?",
+    "options": [
+      "You have a protected left turn and oncoming traffic must stop",
+      "Left turns are prohibited until the arrow turns solid green",
+      "You may turn left only after yielding to oncoming traffic and pedestrians",
+      "Come to a complete stop before turning left"
+    ],
+    "correct": 2,
+    "explanation": "A flashing yellow arrow means permissive left turn: proceed with caution and yield to oncoming vehicles and pedestrians before turning."
+  },
+  {
+    "id": 7,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "Under Tennessee's \"Move Over Law,\" when approaching a stationary emergency vehicle, tow truck, utility vehicle, or stranded vehicle with flashing lights on a multi-lane highway, you must:",
+    "options": [
+      "Maintain speed and sound your horn to alert workers",
+      "Yield the right-of-way by changing lanes away from the vehicle if safe, or slow down significantly and be prepared to stop",
+      "Come to a complete stop in your travel lane until the lights turn off",
+      "Move to the right shoulder to pass"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee's Move Over Law requires drivers to move over one lane away from stopped emergency, highway maintenance, utility, recovery, or disabled vehicles with flashing lights—or reduce speed and proceed with caution if changing lanes is unsafe."
+  },
+  {
+    "id": 8,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "If your vehicle begins to hydroplane on a wet roadway, what is the safest immediate action?",
+    "options": [
+      "Slam firmly on the brakes to regain traction",
+      "Ease your foot off the accelerator, keep steering straight, and let the car slow down gradually",
+      "Turn the steering wheel sharply toward the shoulder",
+      "Shift immediately into reverse or park"
+    ],
+    "correct": 1,
+    "explanation": "Braking hard or steering sharply while hydroplaning causes a skid. Ease off the gas pedal smoothly until the tires regain contact with the pavement."
+  },
+  {
+    "id": 9,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When driving on a highway with an overhead lane control signal displaying a steady red \"X\" above a lane, what does it mean?",
+    "options": [
+      "The lane is reserved for HOV carpools only",
+      "You must NOT drive in that lane; it is closed to your direction of traffic",
+      "Prepare to exit the lane within 500 feet",
+      "You may use the lane only for left turns"
+    ],
+    "correct": 1,
+    "explanation": "Reversible lanes use overhead signals. A red \"X\" means traffic is strictly prohibited from driving in that lane."
+  },
+  {
+    "id": 10,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "What does a fluorescent orange triangle with a red border mounted on the rear of a vehicle indicate?",
+    "options": [
+      "A vehicle transporting hazardous explosive materials",
+      "A slow-moving vehicle traveling at 25 mph or less",
+      "A wide-load commercial tractor-trailer",
+      "A driver training vehicle"
+    ],
+    "correct": 1,
+    "explanation": "The reflective orange-and-red triangle identifies slow-moving vehicles (farm tractors, horse-drawn buggies, road machinery) traveling 25 mph or slower."
+  },
+  {
+    "id": 11,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "For a first implied-consent violation involving refusal of a lawfully requested breath test after a DUI arrest, what is the usual license revocation period?",
+    "options": [
+      "A $25 warning ticket only",
+      "Mandatory revocation/suspension of your driver license for 1 year",
+      "Automatic dismissal of the DUI charge",
+      "60-day license suspension only if found guilty of DUI"
+    ],
+    "correct": 1,
+    "explanation": "A first implied-consent violation ordinarily results in one year of license revocation. Blood testing has separate consent and warrant rules; enhanced penalties may apply."
+  },
+  {
+    "id": 12,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When your vehicle's rear tires begin to skid on a slick road, you should:",
+    "options": [
+      "Brake hard and steer opposite the skid",
+      "Ease off the accelerator and steer in the direction the rear wheels are sliding.",
+      "Accelerate firmly to pull the rear tires straight",
+      "Pull the parking brake halfway up"
+    ],
+    "correct": 1,
+    "explanation": "If the rear slides right, steer right; if it slides left, steer left. Avoid hard braking and straighten the steering as traction returns."
+  },
+  {
+    "id": 13,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "If one of your front tires suddenly blows out while driving at highway speed, what should you do first?",
+    "options": [
+      "Immediately slam the brakes to stop as fast as possible",
+      "Grip the steering wheel firmly, ease off the accelerator, steer straight, and brake gently only after slowing down",
+      "Swivel sharply onto the shoulder immediately",
+      "Turn off the ignition while rolling"
+    ],
+    "correct": 1,
+    "explanation": "Hard braking after a blowout pulls the vehicle violently out of control. Hold the wheel firmly, lift off the gas, let speed drop gradually, then pull smoothly off the road."
+  },
+  {
+    "id": 14,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "If your vehicle stalls on railroad tracks, you first get everyone out and away from the tracks, and then call the number on the blue Emergency Notification System (ENS) sign. What key identifier must you give?",
+    "options": [
+      "Your driver license number",
+      "The DOT crossing number printed on the sign",
+      "Your vehicle VIN number",
+      "The nearest highway exit number"
+    ],
+    "correct": 1,
+    "explanation": "Get all occupants out of the vehicle and away from the tracks immediately, even if you do not see a train. Then call the emergency number on the ENS sign, report the stalled vehicle and give the DOT crossing number shown on the sign. If you cannot find the sign, call 911 (manual p. 114)."
+  },
+  {
+    "id": 15,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "Under Tennessee's Hands-Free Law, which action is ILLEGAL for a driver while operating a motor vehicle?",
+    "options": [
+      "Using a voice-activated GPS mounted on the dashboard with a single button tap",
+      "Holding a cellphone or mobile device with any part of your body",
+      "Talking through a Bluetooth hands-free car speaker system",
+      "Calling 911 in an active emergency"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee's Hands-Free Law prohibits holding a phone with any part of your body, texting, watching/recording video, or reaching out of a seated belted position for a phone."
+  },
+  {
+    "id": 16,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When driving behind a large commercial truck, which situation means the truck driver cannot see you?",
+    "options": [
+      "You can see the truck's turn signals flashing",
+      "You cannot see the truck driver in the truck's side mirrors",
+      "Your headlights are on low beam",
+      "You are traveling at the same speed as the truck"
+    ],
+    "correct": 1,
+    "explanation": "If you cannot see the truck driver in the truck's side mirrors, the driver cannot see you (manual pp. 64, 108 and 109). Being able to see the driver does not guarantee you have been noticed, so avoid the truck's NO-ZONES: directly in front, directly behind and along both sides."
+  },
+  {
+    "id": 17,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "What does a solid white line between two lanes moving in the same direction mean?",
+    "options": [
+      "Passing is encouraged to clear congestion",
+      "Stay in your lane; crossing is discouraged and should only be done in an emergency or when safe and permitted",
+      "Traffic in the adjacent lane is moving in the opposite direction",
+      "The lane is closing immediately ahead"
+    ],
+    "correct": 1,
+    "explanation": "Single solid white lines separate same-direction lanes where lane changes are discouraged (such as approaching intersections). Double solid white lines strictly prohibit crossing."
+  },
+  {
+    "id": 18,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "If your vehicle is traveling on a two-lane road and an oncoming driver fails to dim their high-beam headlights, where should you look?",
+    "options": [
+      "Directly at their headlights so your eyes adjust quickly",
+      "Toward the right edge of the roadway as a steering guide",
+      "At your rearview mirror",
+      "Flash your high beams continuously until they pass"
+    ],
+    "correct": 1,
+    "explanation": "Avoid glare by shifting your gaze to the white edge line on the right side of the road until the oncoming vehicle passes."
+  },
+  {
+    "id": 19,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When driving on a roadway without any painted center line and meeting an oncoming vehicle, Tennessee law requires you to:",
+    "options": [
+      "Stop completely until the oncoming car passes",
+      "Give the oncoming vehicle at least one-half of the main-traveled roadway",
+      "Sound your horn and hold the center of the pavement",
+      "Drive completely onto the unpaved shoulder"
+    ],
+    "correct": 1,
+    "explanation": "On unmarked two-way roads, both drivers must yield at least half of the main roadway to oncoming traffic."
+  },
+  {
+    "id": 20,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When approaching a highway work zone displaying orange warning signs with workers present, what applies to traffic fines in Tennessee?",
+    "options": [
+      "Fines are waived for minor speeding under 10 mph",
+      "Speeding carries an enhanced fine of $250 to $500 (plus court costs)",
+      "Normal speed limits remain unchanged unless police are present",
+      "Only commercial trucks are fined in work zones"
+    ],
+    "correct": 1,
+    "explanation": "Qualifying work-zone speeding violations can carry a $250–$500 fine when workers are present. Obey posted limits and temporary traffic controls."
+  },
+  {
+    "id": 21,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "Which roadway surface freezes FIRST when temperatures drop to freezing in Tennessee?",
+    "options": [
+      "Flat sunlit concrete highways",
+      "Bridges, overpasses, and shaded road sections",
+      "Freshly paved asphalt in open fields",
+      "Interstate entrance ramps"
+    ],
+    "correct": 1,
+    "explanation": "Cold air circulates both above and below bridges and overpasses, causing them to freeze well before surrounding roadways."
+  },
+  {
+    "id": 22,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When you hear a siren or see flashing red or blue lights of an approaching emergency vehicle from any direction on an undivided road, you must:",
+    "options": [
+      "Speed up to clear the intersection ahead of them",
+      "Immediately pull as far to the right edge of the roadway as possible and stop until the emergency vehicle passes",
+      "Stop immediately in the middle of your current lane",
+      "Pull to the left shoulder if you are in the left lane"
+    ],
+    "correct": 1,
+    "explanation": "Yield right-of-way by pulling immediately to the right edge of the road, clear of intersections, and stopping completely until all emergency vehicles pass."
+  },
+  {
+    "id": 23,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "If a traffic light is completely dark (power outage) at an intersection in Tennessee, how must drivers treat it?",
+    "options": [
+      "Proceed straight through at half the speed limit",
+      "Treat the intersection as an all-way (4-way) STOP",
+      "The wider road always has automatic right-of-way",
+      "Flash your hazard lights and keep moving"
+    ],
+    "correct": 1,
+    "explanation": "Under Tennessee law, an inoperative/dark traffic signal must be treated identically to a 4-way stop sign."
+  },
+  {
+    "id": 24,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "When passing a vehicle on a two-lane highway, when is it safe to return to the right-hand lane?",
+    "options": [
+      "As soon as your front bumper passes their front bumper",
+      "Only when you can see the entire front of the passed vehicle (both headlights) in your inside rearview mirror",
+      "Immediately after sounding your horn twice",
+      "After counting two seconds past their rear bumper"
+    ],
+    "correct": 1,
+    "explanation": "Wait until you can see the whole front of the passed car in your interior rearview mirror so you don't cut them off."
+  },
+  {
+    "id": 25,
+    "category": "most-failed",
+    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "q": "If your right wheels accidentally drop off the paved edge onto a soft shoulder, you should:",
+    "options": [
+      "Yanking the steering wheel hard to the left immediately",
+      "Slam on the brakes while straddling the edge",
+      "Grip the wheel firmly, ease off the accelerator without braking hard, and gently steer back onto the pavement once slowed down",
+      "Accelerate rapidly to climb back onto the asphalt"
+    ],
+    "correct": 2,
+    "explanation": "Jerking the wheel back at high speed can flip your car or launch it into oncoming lanes. Slow gently while keeping straight, then turn smoothly back onto the road."
+  },
+  {
+    "id": 26,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW you slow to 40 km/h when passing a bus with flashing lights. What MUST you do in Tennessee when approaching a stopped school bus displaying flashing red lights on an undivided road?",
+    "options": [
+      "Slow down to 15 mph (25 km/h) and pass carefully",
+      "Come to a complete stop before reaching the bus and remain stopped until the red lights stop flashing, the stop arm retracts and the bus moves",
+      "Stop only if children are visibly stepping onto the asphalt",
+      "Slow to 25 mph if traveling in the opposite direction"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Unlike NSW's 40 km/h bus zone rule, Tennessee strictly requires a FULL STOP for a school bus with flashing red lights on all undivided roads (including those with a center turn lane).",
+    "examQuestion": "What MUST you do in Tennessee when approaching a stopped school bus displaying flashing red lights on an undivided road?",
+    "examExplanation": "Tennessee strictly requires a FULL STOP for a school bus with flashing red lights on all undivided roads (including those with a center turn lane)."
+  },
+  {
+    "id": 27,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, turning on a red light is illegal unless a sign explicitly permits it. What is Tennessee's default rule for a RIGHT turn on a steady red light?",
+    "options": [
+      "Prohibited everywhere unless a green arrow appears",
+      "Permitted after coming to a full stop and yielding to pedestrians and cross traffic, unless a \"No Turn on Red\" sign is posted",
+      "Permitted without stopping if no cars are coming",
+      "Permitted only between 10 p.m. and 6 a.m."
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Right Turn on Red is standard across Tennessee unless prohibited by a sign—but you MUST make a full stop before the stop line/crosswalk first.",
+    "examQuestion": "What is Tennessee's default rule for a RIGHT turn on a steady red light?",
+    "examExplanation": "Right Turn on Red is standard across Tennessee unless prohibited by a sign—but you MUST make a full stop before the stop line/crosswalk first."
+  },
+  {
+    "id": 28,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, roundabouts flow clockwise and you give way to the right. How do roundabouts operate in Tennessee?",
+    "options": [
+      "Clockwise; yield to traffic approaching from the right",
+      "Counter-clockwise; stay right of the central island and yield to traffic already circulating from your LEFT",
+      "Counter-clockwise; entering cars have right-of-way over circulating cars",
+      "Always come to a full stop before entering, even if empty"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Because US traffic drives on the right, Tennessee roundabouts circulate counter-clockwise and entering drivers yield to vehicles coming from the LEFT already inside the circle.",
+    "examQuestion": "How do roundabouts operate in Tennessee?",
+    "examExplanation": "Because US traffic drives on the right, Tennessee roundabouts circulate counter-clockwise and entering drivers yield to vehicles coming from the LEFT already inside the circle."
+  },
+  {
+    "id": 29,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, white center lines separate opposite directions of traffic. On Tennessee roads, what color pavement line ALWAYS separates traffic moving in OPPOSITE directions?",
+    "options": [
+      "White",
+      "Yellow",
+      "Blue",
+      "Red"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! In Tennessee and across the US, YELLOW lines always separate opposing traffic (two-way roads), while WHITE lines separate lanes moving in the SAME direction.",
+    "examQuestion": "On Tennessee roads, what color pavement line ALWAYS separates traffic moving in OPPOSITE directions?",
+    "examExplanation": "In Tennessee and across the US, YELLOW lines always separate opposing traffic (two-way roads), while WHITE lines separate lanes moving in the SAME direction."
+  },
+  {
+    "id": 30,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, full-license drivers have a 0.05% BAC limit. What is Tennessee's legal Blood Alcohol Concentration (BAC) limit for non-commercial drivers aged 21 and older?",
+    "options": [
+      "0.05%",
+      "0.08%",
+      "0.10%",
+      "0.02%"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Tennessee's per se DUI limit is 0.08% for drivers 21+ (though you can still be arrested below 0.08% if impaired), 0.04% for CDL drivers, and 0.02% for drivers under 21.",
+    "examQuestion": "What is Tennessee's legal Blood Alcohol Concentration (BAC) limit for non-commercial drivers aged 21 and older?",
+    "examExplanation": "Tennessee's per se DUI limit is 0.08% for drivers 21+ (though you can still be arrested below 0.08% if impaired), 0.04% for CDL drivers, and 0.02% for drivers under 21."
+  },
+  {
+    "id": 31,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, drivers are taught a minimum 3-second following gap. What minimum following distance does the Tennessee Driver License Manual prescribe under normal, good driving conditions?",
+    "options": [
+      "1-second rule",
+      "2-second rule",
+      "3-second rule",
+      "5-second rule"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Tennessee's official manual teaches at least a 2-second following distance in normal conditions (increasing to a minimum of 4 seconds in inclement weather, night driving, higher-speed interstate driving, or when following a motorcycle). The manual's motorcycle tips separately advise at least a two-second gap, which is the normal baseline.",
+    "examQuestion": "What minimum following distance does the Tennessee Driver License Manual prescribe under normal, good driving conditions?",
+    "examExplanation": "Tennessee's official manual teaches at least a 2-second following distance in normal conditions (increasing to a minimum of 4 seconds in inclement weather, night driving, higher-speed interstate driving, or when following a motorcycle). The manual's motorcycle tips separately advise at least a two-second gap, which is the normal baseline."
+  },
+  {
+    "id": 32,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, four-way stop intersections are virtually nonexistent. At a Tennessee 4-way (all-way) STOP, if two vehicles arrive at the exact same moment at perpendicular approaches, who goes first?",
+    "options": [
+      "The vehicle on the left",
+      "The vehicle on the right",
+      "The larger vehicle",
+      "The vehicle turning left"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! At a 4-way stop, the first vehicle to stop goes first. If two vehicles arrive simultaneously, yield to the vehicle on your RIGHT.",
+    "examQuestion": "At a Tennessee 4-way (all-way) STOP, if two vehicles arrive at the exact same moment at perpendicular approaches, who goes first?",
+    "examExplanation": "At a 4-way stop, the first vehicle to stop goes first. If two vehicles arrive simultaneously, yield to the vehicle on your RIGHT."
+  },
+  {
+    "id": 33,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, U-turns at traffic lights are banned unless signed \"U-Turn Permitted.\" What is the rule for U-turns in Tennessee?",
+    "options": [
+      "Always banned at every intersection across the state",
+      "Permitted where safe and not prohibited by signs, provided you can see 500 feet in each direction — never at signal- or officer-controlled intersections, on interstates, between intersections in a city, or near curves/hill crests with blocked view",
+      "Permitted even where \"No U-Turn\" signs are posted if traffic is clear",
+      "Permitted on interstate highways using paved median crossovers"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Like NSW, Tennessee bans U-turns at intersections controlled by a traffic light or police officer. Elsewhere they are permitted where safe and not prohibited by signs—but NEVER on interstates, between intersections in a city, or where oncoming cars cannot see you from 500 feet away.",
+    "examQuestion": "What is the rule for U-turns in Tennessee?",
+    "examExplanation": "Tennessee bans U-turns at signal- or officer-controlled intersections. Elsewhere they are permitted where safe and not prohibited by signs—but NEVER on interstates, between intersections in a city, or where oncoming cars cannot see you from 500 feet away."
+  },
+  {
+    "id": 34,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, overtaking a cyclist requires 1 meter (≤60 km/h) or 1.5 meters (>60 km/h). What is Tennessee's statutory minimum clearance when passing a bicyclist?",
+    "options": [
+      "2 feet",
+      "3 feet",
+      "5 feet",
+      "6 feet"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Tennessee's \"3-Foot Passing Law\" mandates leaving at least 3 feet of clearance when passing a bicycle proceeding in the same direction.",
+    "examQuestion": "What is Tennessee’s statutory minimum clearance when passing a bicyclist?",
+    "examExplanation": "Tennessee's \"3-Foot Passing Law\" mandates leaving at least 3 feet of clearance when passing a bicycle proceeding in the same direction."
+  },
+  {
+    "id": 35,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, speed limit signs are white circles with a bold red ring. What shape and color are standard regulatory speed limit signs in Tennessee?",
+    "options": [
+      "Yellow diamond",
+      "White vertical rectangle with black lettering",
+      "Red octagon",
+      "Green horizontal rectangle"
+    ],
+    "correct": 1,
+    "explanation": "Speed limit signs are generally white rectangles with black lettering. Other regulatory signs include red octagonal STOP and triangular YIELD signs.",
+    "examQuestion": "What shape and color are standard regulatory speed limit signs in Tennessee?",
+    "examExplanation": "Speed limit signs are generally white rectangles with black lettering. Other regulatory signs include red octagonal STOP and triangular YIELD signs."
+  },
+  {
+    "id": 36,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, you rarely encounter shared two-way center left-turn lanes (solid yellow outside, broken yellow inside). How is this lane legally used in Tennessee?",
+    "options": [
+      "For passing slow traffic in the right lane",
+      "Only for making left turns (entering or exiting), with travel limited to no more than 300 feet",
+      "As a high-speed merging lane for up to 1,000 feet",
+      "For emergency parking only"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Tennessee's shared center turn lane is strictly for preparing/completing left turns—never for passing or through travel—and you may travel no more than 300 feet inside it.",
+    "examQuestion": "How may a shared two-way center left-turn lane (solid yellow outside, broken yellow inside) legally be used in Tennessee?",
+    "examExplanation": "Tennessee's shared center turn lane is strictly for preparing/completing left turns—never for passing or through travel—and you may travel no more than 300 feet inside it."
+  },
+  {
+    "id": 37,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "Because US drivers sit on the LEFT side of the car, what does extending your LEFT arm straight out horizontally from the driver's window signal in Tennessee?",
+    "options": [
+      "Stopping or slowing down",
+      "Left turn",
+      "Right turn",
+      "Passing allowed"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Sitting on the left, all hand signals use the LEFT arm: straight out = Left turn; bent 90° UP = Right turn; bent 90° DOWN = Stop/Slow.",
+    "examQuestion": "What does extending your left arm straight out horizontally from the driver's window signal?",
+    "examExplanation": "Sitting on the left, all hand signals use the LEFT arm: straight out = Left turn; bent 90° UP = Right turn; bent 90° DOWN = Stop/Slow."
+  },
+  {
+    "id": 38,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "What does extending your LEFT arm out the window and bending your forearm UPWARD at a 90-degree angle signal in Tennessee?",
+    "options": [
+      "Left turn",
+      "Right turn",
+      "Stop or slow down",
+      "Hazard ahead"
+    ],
+    "correct": 1,
+    "explanation": "Left arm bent upward at 90° signals a Right Turn in Tennessee.",
+    "examQuestion": "What does extending your LEFT arm out the window and bending your forearm UPWARD at a 90-degree angle signal in Tennessee?",
+    "examExplanation": "Left arm bent upward at 90° signals a Right Turn in Tennessee."
+  },
+  {
+    "id": 39,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In Tennessee, what must you do when approaching an intersection with a FLASHING RED traffic signal?",
+    "options": [
+      "Slow down and roll through if clear",
+      "Come to a complete stop, yield to cross traffic and pedestrians, and proceed only when safe (just like a STOP sign)",
+      "Treat it as a broken signal and yield only to traffic from the left",
+      "Wait until the light turns solid green"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Flashing red signals are common at night or rural intersections in Tennessee and legally function identically to a STOP sign.",
+    "examQuestion": "In Tennessee, what must you do when approaching an intersection with a FLASHING RED traffic signal?",
+    "examExplanation": "Flashing red signals are common at night or rural intersections in Tennessee and legally function identically to a STOP sign."
+  },
+  {
+    "id": 40,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "What does a FLASHING YELLOW traffic signal at a Tennessee intersection require you to do?",
+    "options": [
+      "Come to a complete stop before entering",
+      "Slow down, check cross traffic, and proceed through with caution",
+      "Yield strictly to vehicles turning left",
+      "Pull over to the shoulder immediately"
+    ],
+    "correct": 1,
+    "explanation": "Flashing yellow means caution—do not stop unnecessarily, but slow down and watch carefully for cross traffic and pedestrians.",
+    "examQuestion": "What does a FLASHING YELLOW traffic signal at a Tennessee intersection require you to do?",
+    "examExplanation": "Flashing yellow means caution—do not stop unnecessarily, but slow down and watch carefully for cross traffic and pedestrians."
+  },
+  {
+    "id": 41,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In Tennessee, when is passing another vehicle on the RIGHT permitted?",
+    "options": [
+      "Never under any circumstance",
+      "Only by driving onto the paved right shoulder",
+      "When the vehicle ahead is making a left turn (with enough paved roadway) or on a one-way/multi-lane road with two or more lanes in your direction",
+      "Anytime the right bike lane is empty"
+    ],
+    "correct": 2,
+    "explanation": "You may pass on the right on multi-lane roads moving in the same direction or when the car ahead is turning left—but NEVER by driving off the main pavement, onto the shoulder, or in a bike/parking lane.",
+    "examQuestion": "In Tennessee, when is passing another vehicle on the RIGHT permitted?",
+    "examExplanation": "You may pass on the right on multi-lane roads moving in the same direction or when the car ahead is turning left—but NEVER by driving off the main pavement, onto the shoulder, or in a bike/parking lane."
+  },
+  {
+    "id": 42,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In NSW, drivers must keep left on roads over 80 km/h unless overtaking. In Tennessee, on an interstate, what is the rule for the leftmost lane?",
+    "options": [
+      "It is only for trucks and buses",
+      "Minimum speed is 55 mph (unless traffic congestion and flow prevent safe driving at that speed) and slower traffic must keep right / use the left lane for passing",
+      "There is no minimum speed limit on any Tennessee interstate",
+      "You may cruise in the left lane at 40 mph if traffic is light"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee requires slower traffic to keep right (the left lane is for passing and faster traffic). It is unlawful to drive under 55 mph in the leftmost lane of any interstate unless traffic congestion and flow prevent safe driving at that speed, and the minimum in the right lane(s) is 45 mph under normal conditions.",
+    "examQuestion": "In Tennessee, on an interstate, what is the rule for the leftmost lane?",
+    "examExplanation": "Tennessee requires slower traffic to keep right (the left lane is for passing and faster traffic). It is unlawful to drive under 55 mph in the leftmost lane of any interstate unless traffic congestion and flow prevent safe driving at that speed, and the minimum in the right lane(s) is 45 mph under normal conditions."
+  },
+  {
+    "id": 43,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "When must you use headlights during daytime rain in Tennessee?",
+    "options": [
+      "Only if visibility drops below 50 feet",
+      "Whenever rain or other precipitation requires constant use of your windshield wipers (also in fog or smoke, or when daylight is not good enough to see persons or vehicles clearly 200 feet ahead).",
+      "Only on interstate highways",
+      "Daytime headlights are never legally required in Tennessee"
+    ],
+    "correct": 1,
+    "explanation": "The manual (p. 45) requires headlights when rain, mist, snow or other precipitation requires constant use of windshield wipers, and when daylight is not good enough to see persons or vehicles clearly 200 feet ahead. Tennessee Code § 55-9-406 also requires headlights during fog or smoke.",
+    "examQuestion": "When must you use headlights during daytime rain in Tennessee?",
+    "examExplanation": "The manual (p. 45) requires headlights when rain, mist, snow or other precipitation requires constant use of windshield wipers, and when daylight is not good enough to see persons or vehicles clearly 200 feet ahead. Tennessee Code § 55-9-406 also requires headlights during fog or smoke."
+  },
+  {
+    "id": 44,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "What speed should you drive in an active Tennessee school zone?",
+    "options": [
+      "30 mph; a minor 1-point infraction",
+      "At or below the posted school-zone limit, and slower if conditions require.",
+      "25 mph; warning ticket for first offense",
+      "20 mph; only enforced between 8 a.m. and 9 a.m."
+    ],
+    "correct": 1,
+    "explanation": "Obey the posted school-zone speed limit, which is regulated when children are going to or from school or during a school recess hour. Exceeding the school-zone speed limit is by law considered reckless driving and results in an automatic six points being added to your driving record and an advisory letter being sent to you (manual p. 47).",
+    "examQuestion": "What speed should you drive in an active Tennessee school zone?",
+    "examExplanation": "Obey the posted school-zone speed limit, which is regulated when children are going to or from school or during a school recess hour. Exceeding the school-zone speed limit is by law considered reckless driving and results in an automatic six points being added to your driving record and an advisory letter being sent to you (manual p. 47)."
+  },
+  {
+    "id": 45,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In Tennessee, when you encounter a funeral procession with headlights on and escort vehicles, what is your legal obligation?",
+    "options": [
+      "Cut between the cars if a gap of 3 car lengths opens",
+      "Yield the right-of-way and NEVER cut into or pass through the funeral procession",
+      "Overtake the entire procession on the right shoulder",
+      "Only yield if the traffic light is red"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Tennessee grants formal right-of-way to escorted funeral processions; other drivers must yield and never break through the line of vehicles.",
+    "examQuestion": "In Tennessee, when you encounter a funeral procession with headlights on and escort vehicles, what is your legal obligation?",
+    "examExplanation": "Tennessee grants formal right-of-way to escorted funeral processions; other drivers must yield and never break through the line of vehicles."
+  },
+  {
+    "id": 46,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "When parallel parking on a two-way street in Tennessee, which side of the road must you park on and how close to the curb?",
+    "options": [
+      "Either side facing traffic, within 24 inches",
+      "Right-hand curb facing the direction of traffic, with right wheels within 18 inches of the curb",
+      "Left-hand curb facing oncoming traffic, within 12 inches",
+      "Right-hand curb within 36 inches"
+    ],
+    "correct": 1,
+    "explanation": "NSW Trap! Remember right-hand traffic: park parallel facing forward along the RIGHT curb, no farther than 18 inches from the curb.",
+    "examQuestion": "When parallel parking on a two-way street in Tennessee, which side of the road must you park on and how close to the curb?",
+    "examExplanation": "Remember right-hand traffic: park parallel facing forward along the RIGHT curb, no farther than 18 inches from the curb."
+  },
+  {
+    "id": 47,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "On a divided highway in Tennessee with a physical grass or concrete median, a school bus stops with flashing red lights on the OPPOSITE side of the median. What should you do?",
+    "options": [
+      "Stop immediately until the bus moves",
+      "You are NOT required to stop, though you should proceed cautiously and watch for children",
+      "Slow down to 10 mph and sound your horn",
+      "Pull onto the right shoulder and wait 30 seconds"
+    ],
+    "correct": 1,
+    "explanation": "Only a physical barrier or unpaved median separating opposing lanes exempts oncoming traffic from stopping for a stopped school bus.",
+    "examQuestion": "On a divided highway in Tennessee with a physical grass or concrete median, a school bus stops with flashing red lights on the OPPOSITE side of the median. What should you do?",
+    "examExplanation": "Only a physical barrier or unpaved median separating opposing lanes exempts oncoming traffic from stopping for a stopped school bus."
+  },
+  {
+    "id": 48,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "When entering a Tennessee interstate via an acceleration (entrance) ramp, who has the right-of-way?",
+    "options": [
+      "The merging vehicle on the entrance ramp",
+      "Traffic already traveling on the interstate",
+      "Whichever vehicle is moving faster",
+      "Vehicles in the right lane must always stop for merging cars"
+    ],
+    "correct": 1,
+    "explanation": "Entering vehicles must adjust speed on the acceleration lane and yield to traffic already on the interstate; never stop at the end of the ramp unless traffic forces you to.",
+    "examQuestion": "When entering a Tennessee interstate via an acceleration (entrance) ramp, who has the right-of-way?",
+    "examExplanation": "Entering vehicles must adjust speed on the acceleration lane and yield to traffic already on the interstate; never stop at the end of the ramp unless traffic forces you to."
+  },
+  {
+    "id": 49,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "In Tennessee, what shape and color is a Railroad Advance Warning sign posted before a railway grade crossing?",
+    "options": [
+      "Red octagon",
+      "Round yellow sign with a black \"X\" and \"RR\"",
+      "White diamond with a train icon",
+      "Orange pentagon"
+    ],
+    "correct": 1,
+    "explanation": "US/Tennessee advance railroad signs are uniquely ROUND and yellow with a black \"X\" and \"RR\" (different from NSW's diamond/rectangular rail signs).",
+    "examQuestion": "In Tennessee, what shape and color is a Railroad Advance Warning sign posted before a railway grade crossing?",
+    "examExplanation": "US/Tennessee advance railroad signs are uniquely ROUND and yellow with a black \"X\" and \"RR\"."
+  },
+  {
+    "id": 50,
+    "category": "nsw-trap",
+    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "q": "What shape is a Tennessee School Zone / School Crossing warning sign?",
+    "options": [
+      "White rectangle",
+      "Five-sided pentagon (house-shaped), typically fluorescent yellow-green",
+      "Red downward triangle",
+      "Blue circle"
+    ],
+    "correct": 1,
+    "explanation": "Five-sided pentagon signs exclusively signify School Zones and School Crossings in Tennessee.",
+    "examQuestion": "What shape is a Tennessee School Zone / School Crossing warning sign?",
+    "examExplanation": "Five-sided pentagon signs exclusively signify School Zones and School Crossings in Tennessee."
+  },
+  {
+    "id": 51,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the legal Blood Alcohol Concentration (BAC) limit in Tennessee for a driver UNDER age 21?",
+    "options": [
+      "0.00%",
+      "0.02%",
+      "0.04%",
+      "0.08%"
+    ],
+    "correct": 1,
+    "explanation": "Under Tennessee's Underage Driving While Impaired law, a BAC of 0.02% or higher is illegal for drivers under 21."
+  },
+  {
+    "id": 52,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the legal BAC limit in Tennessee for a driver operating a Commercial Motor Vehicle (CDL)?",
+    "options": [
+      "0.02%",
+      "0.04%",
+      "0.05%",
+      "0.08%"
+    ],
+    "correct": 1,
+    "explanation": "Commercial motor vehicle operators are held to a strict 0.04% BAC threshold under TN Code § 55-10-401."
+  },
+  {
+    "id": 53,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "You must dim your high-beam headlights when approaching an oncoming vehicle within how many feet, AND when following another vehicle within how many feet?",
+    "options": [
+      "300 feet oncoming; 150 feet following",
+      "500 feet oncoming; 500 feet following",
+      "200 feet oncoming; 200 feet following",
+      "1,000 feet oncoming; 300 feet following"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee requires dimming high beams within 500 feet of both oncoming vehicles AND vehicles you are following."
+  },
+  {
+    "id": 54,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "At what exact timeframe around sunset and sunrise are headlights legally required in Tennessee?",
+    "options": [
+      "15 minutes after sunset until 15 minutes before sunrise",
+      "30 minutes after sunset until 30 minutes before sunrise",
+      "1 hour after sunset until 1 hour before sunrise",
+      "Sunset to sunrise only"
+    ],
+    "correct": 1,
+    "explanation": "Headlights are required from 30 minutes after sunset until 30 minutes before sunrise (manual p. 45). The manual also requires them when daylight is not good enough to see persons or vehicles clearly 200 feet ahead, or when precipitation requires constant wiper use; Tennessee Code § 55-9-406 also lists fog and smoke."
+  },
+  {
+    "id": 55,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "Headlights are required in Tennessee at any time when daylight is not good enough for you to see persons or vehicles clearly at what distance ahead?",
+    "options": [
+      "100 feet",
+      "200 feet",
+      "350 feet",
+      "500 feet"
+    ],
+    "correct": 1,
+    "explanation": "The manual (p. 45) requires headlights at any time when daylight is not good enough for you to see persons or vehicles clearly at a distance of 200 feet ahead."
+  },
+  {
+    "id": 56,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the closest distance you may legally park to a fire hydrant in Tennessee?",
+    "options": [
+      "10 feet",
+      "15 feet",
+      "20 feet",
+      "30 feet"
+    ],
+    "correct": 1,
+    "explanation": "Parking is prohibited within 15 feet of a fire hydrant."
+  },
+  {
+    "id": 57,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the closest distance you may legally park to a crosswalk at an intersection?",
+    "options": [
+      "10 feet",
+      "15 feet",
+      "20 feet",
+      "30 feet"
+    ],
+    "correct": 2,
+    "explanation": "Do not park in a crosswalk or within 20 feet of a crosswalk at an intersection."
+  },
+  {
+    "id": 58,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the closest distance you may legally park to a flashing beacon, stop sign, or traffic control signal?",
+    "options": [
+      "15 feet",
+      "20 feet",
+      "30 feet",
+      "50 feet"
+    ],
+    "correct": 2,
+    "explanation": "You may not park within 30 feet of a stop sign, traffic signal, or flashing beacon."
+  },
+  {
+    "id": 59,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the closest distance you may legally park to a railroad crossing?",
+    "options": [
+      "15 feet",
+      "25 feet",
+      "30 feet",
+      "50 feet"
+    ],
+    "correct": 3,
+    "explanation": "Never park within 50 feet of the nearest rail of a railroad crossing."
+  },
+  {
+    "id": 60,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "When stopping for an approaching train at a railroad grade crossing, you must stop within what distance from the nearest rail?",
+    "options": [
+      "No closer than 5 feet and no farther than 20 feet",
+      "No closer than 15 feet and no farther than 50 feet",
+      "Exactly 100 feet away",
+      "No closer than 30 feet and no farther than 75 feet"
+    ],
+    "correct": 1,
+    "explanation": "Stop between 15 feet and 50 feet from the nearest railroad track whenever a train approaches or signals activate."
+  },
+  {
+    "id": 61,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "Unless you are on official business, how close may you legally follow fire apparatus that is responding to a fire alarm?",
+    "options": [
+      "No closer than 100 feet",
+      "No closer than 200 feet",
+      "No closer than 500 feet",
+      "No closer than 1,000 feet"
+    ],
+    "correct": 2,
+    "explanation": "Tennessee Code § 55-8-168: drivers other than those on official business may not follow fire apparatus responding to a fire alarm closer than 500 feet, or park within the block where it has stopped. The manual (p. 54) says only that it is against the law to follow a fire truck responding to an alarm and illegal to take your vehicle within the block where it has stopped; it gives no distance."
+  },
+  {
+    "id": 62,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "How far in advance must you continuously activate your turn signal before making a turn or lane change in Tennessee?",
+    "options": [
+      "At least 25 feet",
+      "At least 50 feet",
+      "At least 100 feet",
+      "At least 200 feet"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee law requires signaling continuously for at least 50 feet prior to turning or changing lanes."
+  },
+  {
+    "id": 63,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the closest you may legally park to a fire station driveway entrance on the SAME side of the street, and on the OPPOSITE side of the street?",
+    "options": [
+      "15 feet same side; 50 feet opposite side",
+      "20 feet same side; 75 feet opposite side",
+      "30 feet same side; 100 feet opposite side",
+      "10 feet same side; 30 feet opposite side"
+    ],
+    "correct": 1,
+    "explanation": "Do not park within 20 feet of a fire station driveway on the same side of the street, or within 75 feet on the opposite side (where posted)."
+  },
+  {
+    "id": 64,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "Under Tennessee law, you may not drive on the left side of the road to pass within how many feet of an intersection or railroad crossing (or of a bridge, viaduct or tunnel when your view is obstructed)?",
+    "options": [
+      "50 feet",
+      "100 feet",
+      "200 feet",
+      "300 feet"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee Code § 55-8-120 bars driving on the left side within 100 feet of an intersection or railroad crossing, and within 100 feet of a bridge, viaduct or tunnel when your view is obstructed. The manual (p. 63) says not to pass when approaching any roadway intersection, railroad crossing, narrow bridge, viaduct or tunnel, but gives no distance. When passing several vehicles, be back in the right lane before coming within 100 feet of no-passing markings or oncoming vehicles (manual p. 62)."
+  },
+  {
+    "id": 65,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What are the usual maximum limits on rural Tennessee interstates and unposted primary or secondary state and federal highways, respectively?",
+    "options": [
+      "65 mph rural interstate; 45 mph state highway",
+      "70 mph rural interstate; 55 mph state/federal highway",
+      "75 mph rural interstate; 60 mph state highway",
+      "65 mph rural interstate; 55 mph state highway"
+    ],
+    "correct": 1,
+    "explanation": "The usual limits are 70 mph and 55 mph respectively, subject to posted limits and applicable road classifications. Drive slower when conditions require."
+  },
+  {
+    "id": 66,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "On qualifying Tennessee controlled-access interstate highways with applicable minimum speed limits, what are the right-lane and leftmost-lane minimums?",
+    "options": [
+      "40 mph right; 50 mph left",
+      "45 mph right; 55 mph left",
+      "50 mph right; 65 mph left",
+      "35 mph right; 45 mph left"
+    ],
+    "correct": 1,
+    "explanation": "The applicable minimums are 45 mph and 55 mph respectively. Follow posted signs and slow down when traffic, weather or safety requires."
+  },
+  {
+    "id": 67,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "Under Tennessee's Child Passenger Protection Law, children aged 4 through 8 AND measuring less than what height must ride in a belt-positioning booster seat?",
+    "options": [
+      "4 feet 5 inches",
+      "4 feet 9 inches",
+      "5 feet 0 inches",
+      "4 feet 2 inches"
+    ],
+    "correct": 1,
+    "explanation": "Children under 1 yr or ≤20 lbs need rear-facing seats; ages 1–3 (>20 lbs) need forward-facing seats; ages 4–8 AND under 4'9\" tall must use a booster seat (rear seat if available)."
+  },
+  {
+    "id": 68,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "When moving to Tennessee as a new resident with a valid out-of-state driver license, within how many days must you obtain a Tennessee driver license?",
+    "options": [
+      "10 days",
+      "30 days",
+      "60 days",
+      "90 days"
+    ],
+    "correct": 1,
+    "explanation": "New Tennessee residents have 30 days after establishing residency to obtain a Tennessee driver license."
+  },
+  {
+    "id": 69,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "Within how many days must an existing Tennessee driver license holder notify the Department of Safety of a change of residence address?",
+    "options": [
+      "5 days",
+      "10 days",
+      "20 days",
+      "30 days"
+    ],
+    "correct": 1,
+    "explanation": "Address changes must be reported to the TN Department of Safety within 10 days."
+  },
+  {
+    "id": 70,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "After a Tennessee traffic crash involving injury, death, private property damage over $1,500, or state/local government property damage over $400, within how many days must you file an Owner/Operator Report?",
+    "options": [
+      "5 days",
+      "10 days",
+      "20 days",
+      "30 days"
+    ],
+    "correct": 2,
+    "explanation": "An Owner/Operator Report must be filed with the TN Department of Safety within 20 days of a qualifying crash, regardless of who was at fault (manual p. 89). Current law (Tennessee Code § 55-10-107) requires a report for injury or death, private property damage over $1,500, or state/local government property damage over $400. The 2022 manual (p. 89) still says damage over $400 to the property of any one person."
+  },
+  {
+    "id": 71,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "Under Tennessee's Driver License Point System, accumulating how many points within any 12-month period triggers a proposed license suspension for an ADULT driver (18+) vs. a JUVENILE driver (under 18)?",
+    "options": [
+      "10 points adult; 4 points juvenile",
+      "12 points adult; 6 points juvenile",
+      "15 points adult; 8 points juvenile",
+      "8 points adult; 4 points juvenile"
+    ],
+    "correct": 1,
+    "explanation": "Adults face suspension notice at 12 points in 12 months; drivers under 18 face suspension notice at 6 points in 12 months."
+  },
+  {
+    "id": 72,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "In Tennessee, the two-second rule should be increased to what minimum following distance during inclement weather (rain/fog/snow), night driving, higher-speed interstate driving, or when following a motorcycle?",
+    "options": [
+      "2 seconds",
+      "3 seconds",
+      "4 seconds",
+      "6 seconds"
+    ],
+    "correct": 2,
+    "explanation": "Double the normal 2-second rule to a minimum of 4 seconds in poor weather, at night, on higher-speed interstates, or when following a motorcycle (manual p. 49). The motorcycle tips on p. 107 give a two-second gap as the baseline; the following-distance section raises it to four seconds in these conditions."
+  },
+  {
+    "id": 73,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What are the minimum age and supervised-driving requirements for progressing from a Tennessee teen learner permit to an intermediate restricted license?",
+    "options": [
+      "Age 14, hold 90 days, 30 practice hours",
+      "Permit at age 15; intermediate license at age 16 after holding the permit at least 180 days and completing 50 supervised hours, including 10 at night.",
+      "Age 16, hold 180 days, 40 hours (5 at night), curfew midnight–5 a.m.",
+      "Age 15, hold 120 days, 60 hours (20 at night), curfew 9 p.m.–6 a.m."
+    ],
+    "correct": 1,
+    "explanation": "The learner permit is available at age 15. The 180-day holding period and 50 hours of practice are requirements for progression, not for initial permit issuance."
+  },
+  {
+    "id": 74,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "What is the minimum passing score on the 30-question Tennessee Class D knowledge test?",
+    "options": [
+      "70% (21/30)",
+      "80% (24/30)",
+      "90% (27/30)",
+      "60% (18/30)"
+    ],
+    "correct": 1,
+    "explanation": "The knowledge test requires 24 correct answers out of 30. Vision screening is a separate requirement."
+  },
+  {
+    "id": 75,
+    "category": "numbers",
+    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "q": "When must you avoid passing on a hill or curve?",
+    "options": [
+      "Only when it is raining",
+      "Only when a truck is ahead",
+      "When your view is obstructed and you cannot safely see approaching traffic.",
+      "Only at night"
+    ],
+    "correct": 2,
+    "explanation": "Do not pass near a hill crest or curve when your view is obstructed or passing is prohibited by markings or signs."
+  },
+  {
+    "id": 76,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When parking on the right side of the road, UPHILL next to a street curb, which way MUST you turn your front wheels?",
+    "options": [
+      "Straight ahead",
+      "Away from the curb (to the LEFT)",
+      "Toward the curb (to the RIGHT)",
+      "Either direction as long as the parking brake is set"
+    ],
+    "correct": 1,
+    "explanation": "\"Up, Up, and Away!\" Uphill WITH a curb is the ONLY hill-parking case where you turn your wheels LEFT (away from the curb), so if brakes fail the back of the front tire catches the curb."
+  },
+  {
+    "id": 77,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When parking on the right side of the road, DOWNHILL next to a curb—OR parking uphill or downhill on a road WITH NO CURB—which way must you turn your front wheels?",
+    "options": [
+      "Away from the edge (to the LEFT)",
+      "Toward the curb or right edge of the road (to the RIGHT)",
+      "Straight ahead",
+      "Left for uphill without curb, right for downhill"
+    ],
+    "correct": 1,
+    "explanation": "In ALL other hill-parking scenarios (downhill with curb, downhill without curb, uphill without curb), turn your wheels to the RIGHT so the vehicle rolls off the road rather than into traffic."
+  },
+  {
+    "id": 78,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "While stopped inside an intersection waiting for oncoming traffic to clear so you can make a left turn, how should you position your front wheels?",
+    "options": [
+      "Turned sharply to the left to save time",
+      "Pointed STRAIGHT ahead",
+      "Turned slightly to the right",
+      "Angle does not matter once stopped"
+    ],
+    "correct": 1,
+    "explanation": "Keep your wheels straight while waiting to turn left! If you are rear-ended with your wheels turned left, your car will be pushed directly into oncoming traffic."
+  },
+  {
+    "id": 79,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When making a RIGHT turn at a corner from a multi-lane road onto another multi-lane road, with no signs or markings designating multiple right-turn lanes, which lane must you start from and turn into?",
+    "options": [
+      "Start in the right-hand lane and turn into the nearest (rightmost) lane of the cross street",
+      "Swing wide into the left lane first, then turn into the center lane",
+      "Turn from the right lane directly into the far-left lane",
+      "Start from any lane if no cars are beside you"
+    ],
+    "correct": 0,
+    "explanation": "Approach in the lane closest to the right curb and turn into the travel lane closest to the right curb (manual p. 58). If signs or markings designate multiple right-turn lanes, follow them: a vehicle in the second lane may make the same turn only when a lane-use sign or marking permits it."
+  },
+  {
+    "id": 80,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When making a LEFT turn from a two-way street onto a multi-lane two-way street, which lane should you enter first?",
+    "options": [
+      "The far-right curb lane",
+      "The lane immediately to the right of the center line (the leftmost lane going in your new direction)",
+      "Any open lane at the corner",
+      "The shared center turn lane of the cross street"
+    ],
+    "correct": 1,
+    "explanation": "Turn left from the lane closest to the center line into the lane closest to the center line on the cross street (nearest legal lane)."
+  },
+  {
+    "id": 81,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When making a LEFT turn from a two-way street onto a ONE-WAY street, with no sign or marking directing otherwise, which lane should you turn into?",
+    "options": [
+      "The far-right lane of the one-way street",
+      "The lane closest to the LEFT curb of the one-way street",
+      "The center lane only",
+      "Stop in the crosswalk first"
+    ],
+    "correct": 1,
+    "explanation": "Turn sharply into the first lane, the one closest to the left curb (manual p. 57). Follow any lane-use signs and markings, obey signs that prohibit turns, and if turning from more than one lane is permitted, stay in the lane you started from."
+  },
+  {
+    "id": 82,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When turning LEFT from a ONE-WAY street onto a TWO-WAY street, where should you position your car before the corner?",
+    "options": [
+      "In the right lane",
+      "In the far-left lane closest to the left curb, then turn into the lane just right of the center line on the two-way street",
+      "In the center lane",
+      "Straddling two lanes to block traffic"
+    ],
+    "correct": 1,
+    "explanation": "Start from the far-left lane of the one-way street and complete the turn into the leftmost lane going your direction (just right of the yellow center line) on the two-way street."
+  },
+  {
+    "id": 83,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "You are driving beside a large 18-wheeler tractor-trailer approaching a right-hand corner, and the truck swings slightly to the LEFT with its right turn signal flashing. What is happening and what must you do?",
+    "options": [
+      "The truck changed its mind and is turning left—pass quickly on its right",
+      "The truck is making a wide right turn (\"right-turn squeeze\"); NEVER squeeze between the truck and the right curb—stay back and let it complete the turn",
+      "Honk to force the truck into the right lane",
+      "Pull onto the sidewalk to go around it"
+    ],
+    "correct": 1,
+    "explanation": "Large trucks often need to swing left before turning right so their rear trailer wheels clear the corner curb. Squeezing into the right gap is one of the deadliest corner mistakes."
+  },
+  {
+    "id": 84,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "At an UNCONTROLLED intersection (no traffic lights, no stop signs, and no yield signs), two vehicles arrive at approximately the same time from perpendicular streets. Who must yield?",
+    "options": [
+      "The driver on the right yields to the driver on the left",
+      "The driver on the left must yield the right-of-way to the vehicle on the RIGHT",
+      "The smaller vehicle always yields",
+      "Neither driver needs to slow down"
+    ],
+    "correct": 1,
+    "explanation": "Under TN Code § 55-8-128, at uncontrolled intersections, the driver on the left must yield right-of-way to the vehicle on the right."
+  },
+  {
+    "id": 85,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "At a T-intersection where a terminating street meets a through road with no signs or signals, who has the right-of-way?",
+    "options": [
+      "Vehicles on the dead-end/terminating street",
+      "Traffic traveling on the through road",
+      "Vehicles turning left from the terminating street",
+      "Whichever vehicle is moving faster"
+    ],
+    "correct": 1,
+    "explanation": "Drivers on the ending road of a T-intersection must yield to all through traffic and pedestrians on the continuing street."
+  },
+  {
+    "id": 86,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When emerging from an alley, private driveway, or parking lot into a roadway across a corner sidewalk, what must you do?",
+    "options": [
+      "Slow to 10 mph and merge smoothly",
+      "Come to a COMPLETE STOP before crossing the sidewalk area, yield to pedestrians, then yield to all approaching roadway traffic",
+      "Stop only after your front bumper reaches the street curb",
+      "Honk once and pull out immediately"
+    ],
+    "correct": 1,
+    "explanation": "You must stop BEFORE the sidewalk (not blocking it), yield to all pedestrians, and yield to all vehicles on the street before entering."
+  },
+  {
+    "id": 87,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When approaching a corner crosswalk where a blind pedestrian carrying a white cane or accompanied by a guide dog is waiting or crossing, what does Tennessee law require?",
+    "options": [
+      "Honk gently to let them know you are passing",
+      "Stop and yield, taking all necessary precautions to avoid endangering the pedestrian.",
+      "Proceed slowly behind them if you have a green light",
+      "Yield only if the crosswalk is painted with white stripes"
+    ],
+    "correct": 1,
+    "explanation": "Stop and yield to a blind pedestrian using a white cane or guide dog when crossing or attempting to cross. Take necessary precautions for their safety."
+  },
+  {
+    "id": 88,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When approaching a sharp blind corner or curve on a rural road, when should you do your braking?",
+    "options": [
+      "Brake hard halfway through the sharpest part of the corner",
+      "Slow down BEFORE entering the corner and keep a safe, steady speed through the curve",
+      "Coast in neutral around the entire bend",
+      "Accelerate into the corner and brake at the exit"
+    ],
+    "correct": 1,
+    "explanation": "Braking hard mid-corner shifts weight forward and breaks rear traction, causing skids. Slow down before the corner and keep a safe speed through it (manual p. 47: reduce speed for curves)."
+  },
+  {
+    "id": 89,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "When making a right turn at a corner with a marked bicycle lane along the right curb, how should you safely execute the turn?",
+    "options": [
+      "Turn sharply across the bike lane directly from the main travel lane without checking mirrors",
+      "Signal, check mirrors and blind spots, yield to cyclists, and turn from the lane nearest the right curb without using the bike lane as a turning lane.",
+      "Stop inside the bike lane for 30 seconds first",
+      "Speed up to cut in front of cyclists at the corner"
+    ],
+    "correct": 1,
+    "explanation": "Avoid a right-hook collision. Check for bicyclists before turning and yield to them; the manual says drivers must never use a bike-only lane as a turning lane."
+  },
+  {
+    "id": 90,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "If you are turning left at a green light and an oncoming vehicle is going straight through the same intersection on a green light, who must yield?",
+    "options": [
+      "The oncoming vehicle going straight",
+      "You (the left-turning driver) must yield to oncoming straight traffic AND pedestrians in the crosswalk",
+      "Whoever entered the intersection 1 second earlier",
+      "The vehicle driving slower"
+    ],
+    "correct": 1,
+    "explanation": "Left-turning drivers on a solid green ball (unprotected green) must always yield to oncoming traffic going straight or turning right, as well as pedestrians crossing the street you are entering."
+  },
+  {
+    "id": 91,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "What should you do at a steady yellow traffic light?",
+    "options": [
+      "Accelerate",
+      "Stop if you can do so safely.",
+      "Always stop instantly",
+      "Treat it as green"
+    ],
+    "correct": 1,
+    "explanation": "Yellow warns that red is imminent."
+  },
+  {
+    "id": 92,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "A green directional arrow means:",
+    "options": [
+      "All directions are open",
+      "You may proceed in its direction after yielding to anyone lawfully in the intersection.",
+      "You must stop",
+      "Pedestrians never have priority"
+    ],
+    "correct": 1,
+    "explanation": "Proceed only in the indicated direction."
+  },
+  {
+    "id": 93,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "A broken yellow line beside a solid yellow line permits passing by:",
+    "options": [
+      "Both sides always",
+      "Drivers on the broken-line side when safe.",
+      "Neither side ever",
+      "Only trucks"
+    ],
+    "correct": 1,
+    "explanation": "The marking on your side controls passing."
+  },
+  {
+    "id": 94,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "What should occupants do before driving?",
+    "options": [
+      "Only the driver needs a belt",
+      "Fasten their seat belts or use appropriate child restraints.",
+      "Wear belts only on highways",
+      "Hold children on laps"
+    ],
+    "correct": 1,
+    "explanation": "Use appropriate restraints on every trip."
+  },
+  {
+    "id": 95,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "Which headlights should you use in fog?",
+    "options": [
+      "High beams",
+      "Low beams",
+      "Parking lights only",
+      "No lights"
+    ],
+    "correct": 1,
+    "explanation": "High beams reflect off fog and reduce visibility."
+  },
+  {
+    "id": 96,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "How should you brake in an emergency with ABS?",
+    "options": [
+      "Pump the pedal rapidly",
+      "Press firmly and maintain pressure.",
+      "Use only the parking brake",
+      "Release whenever the pedal vibrates"
+    ],
+    "correct": 1,
+    "explanation": "ABS pulsation is normal; maintain firm pressure and steer as needed."
+  },
+  {
+    "id": 97,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "Traffic is backed up beyond railroad tracks. What should you do?",
+    "options": [
+      "Stop on the tracks",
+      "Wait before the tracks until there is room to clear them completely.",
+      "Follow the car ahead closely",
+      "Drive around the gates"
+    ],
+    "correct": 1,
+    "explanation": "Never enter a crossing without sufficient exit space."
+  },
+  {
+    "id": 98,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "A pedestrian is crossing at an unmarked intersection crosswalk. What should you do?",
+    "options": [
+      "Ignore them because there are no stripes",
+      "Yield and stop as necessary.",
+      "Honk and continue",
+      "Pass around them"
+    ],
+    "correct": 1,
+    "explanation": "Crosswalks can exist at intersections without painted markings."
+  },
+  {
+    "id": 99,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "Your service brakes fail. What should you do?",
+    "options": [
+      "Turn off the ignition immediately",
+      "Downshift, try to restore brake pressure at the pedal, then apply the parking brake gradually while steering to a safe stopping area",
+      "Accelerate",
+      "Pull the parking brake abruptly"
+    ],
+    "correct": 1,
+    "explanation": "Downshift to use engine braking (manual p. 28 lists lower gears for emergency deceleration if there is a brake failure). Also try to restore brake pressure at the pedal and apply the parking brake gradually, not abruptly, while steering to a safe place. Warn others and keep steering control. The manual gives only the downshift guidance; the other steps are general brake-failure guidance."
+  },
+  {
+    "id": 100,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "Your accelerator sticks. What should you do?",
+    "options": [
+      "Shift into park while moving",
+      "Shift into neutral, brake and steer to a safe place.",
+      "Accelerate further",
+      "Reach down while driving"
+    ],
+    "correct": 1,
+    "explanation": "Neutral disconnects engine power from the wheels."
+  },
+  {
+    "id": 101,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "How should you drive on suspected black ice?",
+    "options": [
+      "Brake hard",
+      "Slow gently and avoid abrupt steering or braking.",
+      "Accelerate",
+      "Use cruise control"
+    ],
+    "correct": 1,
+    "explanation": "Smooth inputs help preserve traction."
+  },
+  {
+    "id": 102,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "How much lane space is a motorcycle entitled to?",
+    "options": [
+      "Half a lane only",
+      "A full traffic lane.",
+      "The shoulder only",
+      "No lane space"
+    ],
+    "correct": 1,
+    "explanation": "Do not crowd a motorcycle or share its lane without lawful authorization."
+  },
+  {
+    "id": 103,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "You cannot safely give a cyclist three feet of clearance. What should you do?",
+    "options": [
+      "Honk and squeeze past",
+      "Wait until you can pass safely.",
+      "Pass on the shoulder",
+      "Force the cyclist off the road"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee requires at least three feet when passing a cyclist."
+  },
+  {
+    "id": 104,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "You miss your interstate exit. What should you do?",
+    "options": [
+      "Reverse on the shoulder",
+      "Continue to the next exit.",
+      "Make a U-turn",
+      "Stop in the travel lane"
+    ],
+    "correct": 1,
+    "explanation": "Never reverse or make an unauthorized U-turn on an interstate."
+  },
+  {
+    "id": 105,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "After a collision involving injury, what should you do?",
+    "options": [
+      "Leave immediately",
+      "Stop safely, call emergency services and provide required information and reasonable assistance.",
+      "Move injured people unnecessarily",
+      "Only call your insurer"
+    ],
+    "correct": 1,
+    "explanation": "Stop, protect the scene, seek help and fulfill reporting duties."
+  },
+  {
+    "id": 106,
+    "category": "corners",
+    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "q": "What should you do with a handheld phone while driving?",
+    "options": [
+      "Hold it below the window",
+      "Put it away and use lawful hands-free operation if needed.",
+      "Text at highway speed",
+      "Record video while driving"
+    ],
+    "correct": 1,
+    "explanation": "Tennessee restricts handheld phone use while driving."
+  }
+];
+
+      /* ========================================================================
+         APPLICATION STATE
+         ======================================================================== */
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const CATEGORY_META = {
+        'most-failed': { title: '🔥 Most Failed', cls: 'cat-most-failed' },
+        'nsw-trap': { title: '🇦🇺 NSW Traps', cls: 'cat-nsw-trap' },
+        'numbers': { title: '🔢 Numbers & Limits', cls: 'cat-numbers' },
+        'corners': { title: '↪️ Corners & Turns', cls: 'cat-corners' }
+      };
+
+      const state = {
+        mode: 'exam',            // 'exam' | 'prep'
+        order: 'default',        // 'default' | 'random'
+        sectionFilter: 'all',    // 'all' | 'most-failed' | 'nsw-trap' | 'numbers' | 'corners'
+        activeList: QUESTIONS.slice(),
+        answers: {},             // { [questionId]: chosenOptionIndex }
+        examSubmitted: false,
+        showOnlyWrong: false,
+        isRetryWrongSession: false,
+        secondsElapsed: 0,
+        timerInterval: null
+      };
+
+      /* ========================================================================
+         DOM REFERENCES
+         ======================================================================== */
+      const dom = {
+        modeExamBtn: document.getElementById('mode-exam-btn'),
+        modePrepBtn: document.getElementById('mode-prep-btn'),
+        orderDefaultBtn: document.getElementById('order-default-btn'),
+        orderRandomBtn: document.getElementById('order-random-btn'),
+        btnReshuffle: document.getElementById('btn-reshuffle'),
+        btnOpenNav: document.getElementById('btn-open-nav'),
+        btnPrepWrongFilter: document.getElementById('btn-prep-wrong-filter'),
+        btnTopSubmit: document.getElementById('btn-top-submit'),
+        btnDownloadHtml: document.getElementById('btn-download-html'),
+        statusMetrics: document.getElementById('status-metrics'),
+        timerDisplay: document.getElementById('timer-display'),
+        modeBanner: document.getElementById('mode-banner'),
+        sectionTabs: document.getElementById('section-tabs'),
+        scoreReportContainer: document.getElementById('score-report-container'),
+        questionsContainer: document.getElementById('questions-container'),
+        bottomSubmitContainer: document.getElementById('bottom-submit-container'),
+        navModal: document.getElementById('nav-modal'),
+        btnCloseNav: document.getElementById('btn-close-nav'),
+        navGrid: document.getElementById('nav-grid'),
+        confirmModal: document.getElementById('confirm-modal'),
+        confirmMessage: document.getElementById('confirm-modal-message'),
+        btnCloseConfirm: document.getElementById('btn-close-confirm'),
+        btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
+        btnConfirmOk: document.getElementById('btn-confirm-ok'),
+        toast: document.getElementById('toast')
+      };
+
+      /* ========================================================================
+         UTILITIES
+         ======================================================================== */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function randomizedBank(bank) {
+        return fisherYatesShuffle(bank).map(q => {
+          const indices = fisherYatesShuffle(q.options.map((_,i)=>i));
+          return {...q, options: indices.map(i=>q.options[i]), correct: indices.indexOf(q.correct)};
+        });
+      }
+      function formatTime(totalSeconds) {
+        const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+        return `${mins}:${secs}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2600);
+      }
+
+      let confirmCallback = null;
+      function openConfirm(message, onConfirm) {
+        dom.confirmMessage.textContent = message;
+        confirmCallback = onConfirm;
+        dom.confirmModal.classList.add('open');
+      }
+
+      function closeConfirm() {
+        dom.confirmModal.classList.remove('open');
+        confirmCallback = null;
+      }
+
+      function startTimer() {
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          if (state.mode === 'exam' && !state.examSubmitted) {
+            state.secondsElapsed++;
+            dom.timerDisplay.textContent = `⏱️ ${formatTime(state.secondsElapsed)}`;
+          }
+        }, 1000);
+      }
+
+      /* ========================================================================
+         DATA COMPUTATIONS
+         ======================================================================== */
+      function getVisibleQuestions() {
+        let list = state.activeList;
+        if (state.order === 'default' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
+          list = list.filter(q => q.category === state.sectionFilter);
+        }
+        if (state.showOnlyWrong) {
+          if (state.mode === 'exam' && state.examSubmitted) {
+            list = list.filter(q => state.answers[q.id] !== q.correct);
+          } else if (state.mode === 'prep') {
+            list = list.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct);
+          }
+        }
+        return list;
+      }
+
+      function computeStats() {
+        const total = state.activeList.length;
+        let answered = 0;
+        let correct = 0;
+        let wrong = 0;
+
+        state.activeList.forEach(q => {
+          const ans = state.answers[q.id];
+          if (ans !== undefined) {
+            answered++;
+            if (ans === q.correct) correct++;
+            else wrong++;
+          }
+        });
+
+        const unanswered = total - answered;
+        const missedInExam = wrong + unanswered;
+        const pct = total > 0 ? Math.floor((correct / total) * 10000) / 100 : 0;
+        return { total, answered, correct, wrong, unanswered, missedInExam, pct };
+      }
+
+      /* ========================================================================
+         RENDERING
+         ======================================================================== */
+      function renderAll() {
+        renderControls();
+        renderModeBanner();
+        renderScoreReport();
+        renderQuestions();
+        renderBottomSubmit();
+      }
+
+      function renderControls() {
+        const stats = computeStats();
+
+        dom.modeExamBtn.classList.toggle('active', state.mode === 'exam');
+        dom.modePrepBtn.classList.toggle('active', state.mode === 'prep');
+        dom.orderDefaultBtn.classList.toggle('active', state.order === 'default');
+        dom.orderRandomBtn.classList.toggle('active', state.order === 'random');
+
+        dom.btnReshuffle.style.display = state.order === 'random' ? 'inline-flex' : 'none';
+        dom.sectionTabs.style.display = (state.mode === 'prep' && state.order === 'default' && !state.isRetryWrongSession) ? 'flex' : 'none';
+
+        // Section tab active state
+        dom.sectionTabs.querySelectorAll('.section-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.section === state.sectionFilter);
+        });
+
+        // Top submit button in Exam Mode
+        if (state.mode === 'exam' && !state.examSubmitted) {
+          dom.btnTopSubmit.style.display = 'inline-flex';
+          dom.btnTopSubmit.textContent = `Submit (${stats.answered}/${stats.total})`;
+        } else {
+          dom.btnTopSubmit.style.display = 'none';
+        }
+
+        // Prep Mode Wrong-Only toggle
+        if (state.mode === 'prep') {
+          dom.btnPrepWrongFilter.style.display = 'inline-flex';
+          dom.btnPrepWrongFilter.textContent = state.showOnlyWrong
+            ? `Show All (${stats.total})`
+            : `❌ Wrong Only (${stats.wrong})`;
+          dom.btnPrepWrongFilter.classList.toggle('active-danger', state.showOnlyWrong);
+        } else {
+          dom.btnPrepWrongFilter.style.display = 'none';
+        }
+
+        // Status metrics strip
+        if (state.mode === 'exam') {
+          if (state.examSubmitted) {
+            dom.statusMetrics.innerHTML = `
+              <span class="metric-pill navy">Score: ${stats.correct} / ${stats.total} (${stats.pct}%)</span>
+              <span class="metric-pill green">✅ Correct: ${stats.correct}</span>
+              <span class="metric-pill red">❌ Wrong/Missed: ${stats.missedInExam}</span>
+            `;
+          } else {
+            dom.statusMetrics.innerHTML = `
+              <span class="metric-pill navy">Answered: ${stats.answered} / ${stats.total}</span>
+              <span class="metric-pill">Remaining: ${stats.unanswered}</span>
+            `;
+          }
+          dom.timerDisplay.style.display = 'inline-flex';
+          dom.timerDisplay.textContent = `⏱️ ${formatTime(state.secondsElapsed)}`;
+        } else {
+          dom.statusMetrics.innerHTML = `
+            <span class="metric-pill green">✅ Correct: ${stats.correct}</span>
+            <span class="metric-pill red">❌ Wrong: ${stats.wrong}</span>
+            <span class="metric-pill">Remaining: ${stats.unanswered}</span>
+          `;
+          dom.timerDisplay.style.display = 'none';
+        }
+      }
+
+      function renderModeBanner() {
+        if (state.mode === 'exam') {
+          const retryNote = state.isRetryWrongSession
+            ? ` <strong>(Focused Retry: ${state.activeList.length} Missed Questions)</strong>`
+            : '';
+          dom.modeBanner.innerHTML = state.examSubmitted
+            ? `<div><strong>🎯 Exam Mode — Graded Paper${retryNote}:</strong> Review your official score card below. Correct answers are marked with <strong>✅</strong> and wrong answers with <strong>❌</strong>.</div>`
+            : `<div><strong>🎯 Exam Mode (Real Test Style)${retryNote}:</strong> Select your answers without hints. Click <strong>Submit &amp; Score Exam</strong> when finished to grade all questions (80% required to pass).</div>`;
+        } else {
+          dom.modeBanner.innerHTML = `
+            <div><strong>✅ Prep / Practice Mode:</strong> Instant feedback! Click any option to immediately see <strong>✅</strong> or <strong>❌</strong> along with the Tennessee Driver Manual explanation.</div>
+            <button type="button" id="btn-reset-prep" class="btn-outline" style="font-size:12.5px; min-height:34px;">🔁 Reset Prep Progress</button>
+          `;
+          const resetBtn = document.getElementById('btn-reset-prep');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              openConfirm('Reset all your Prep Mode answers and start fresh?', () => {
+                state.answers = {};
+                state.showOnlyWrong = false;
+                renderAll();
+                showToast('Prep Mode progress reset');
+              });
+            });
+          }
+        }
+      }
+
+      function renderScoreReport() {
+        if (state.mode !== 'exam' || !state.examSubmitted) {
+          dom.scoreReportContainer.innerHTML = '';
+          return;
+        }
+
+        const stats = computeStats();
+        const passed = stats.correct * 5 >= stats.total * 4;
+
+        // Category breakdown
+        const cats = ['most-failed', 'nsw-trap', 'numbers', 'corners'];
+        const breakdownHtml = cats.map(catKey => {
+          const catQs = state.activeList.filter(q => q.category === catKey);
+          if (catQs.length === 0) return '';
+          const catCorrect = catQs.filter(q => state.answers[q.id] === q.correct).length;
+          const catPct = Math.round((catCorrect / catQs.length) * 100);
+          return `
+            <div class="breakdown-item">
+              <div class="breakdown-top">
+                <span>${CATEGORY_META[catKey].title}</span>
+                <span>${catCorrect}/${catQs.length} (${catPct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${catPct < 80 ? 'low' : ''}" style="width:${catPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        dom.scoreReportContainer.innerHTML = `
+          <section class="score-report" aria-label="Official Score Report Card">
+            <div class="score-header">
+              <div>
+                <h2 class="score-title">Official Tennessee Exam Score Report</h2>
+                <div style="font-size:13.5px; color:var(--tn-text-muted); margin-top:2px;">
+                  Time Taken: ${formatTime(state.secondsElapsed)} • Passing Benchmark: 80%
+                </div>
+              </div>
+              <div class="score-badge ${passed ? 'pass' : 'fail'}">
+                ${passed ? 'PASS ✅ (≥80%)' : 'FAIL ❌ (<80%)'}
+              </div>
+            </div>
+
+            <div class="score-summary-grid">
+              <div class="score-stat-box">
+                <div class="score-stat-value">${stats.correct} / ${stats.total}</div>
+                <div class="score-stat-label">Total Score</div>
+              </div>
+              <div class="score-stat-box">
+                <div class="score-stat-value ${passed ? 'green' : 'red'}">${stats.pct}%</div>
+                <div class="score-stat-label">Percentage</div>
+              </div>
+              <div class="score-stat-box">
+                <div class="score-stat-value green">✅ ${stats.correct}</div>
+                <div class="score-stat-label">Correct</div>
+              </div>
+              <div class="score-stat-box">
+                <div class="score-stat-value red">❌ ${stats.missedInExam}</div>
+                <div class="score-stat-label">Wrong / Unanswered</div>
+              </div>
+            </div>
+
+            
+
+            <div class="score-actions">
+              <button type="button" id="btn-filter-all" class="btn-outline ${!state.showOnlyWrong ? 'active-navy' : ''}" style="${!state.showOnlyWrong ? 'background:var(--tn-navy);color:#fff;border-color:var(--tn-navy);' : ''}">
+                Show All (${stats.total})
+              </button>
+              <button type="button" id="btn-filter-wrong" class="btn-outline ${state.showOnlyWrong ? 'active-danger' : ''}">
+                ❌ Show Only Wrong Answers (${stats.missedInExam})
+              </button>
+              ${stats.missedInExam > 0 ? `<button type="button" id="btn-retry-wrong" class="btn-primary">🔄 Retry Wrong Answers Only (${stats.missedInExam})</button>` : ''}
+              <button type="button" id="btn-reset-exam" class="btn-outline">🔁 Reset Full Exam</button>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('btn-filter-all').addEventListener('click', () => {
+          state.showOnlyWrong = false;
+          renderAll();
+        });
+
+        document.getElementById('btn-filter-wrong').addEventListener('click', () => {
+          state.showOnlyWrong = true;
+          renderAll();
+        });
+
+        const retryBtn = document.getElementById('btn-retry-wrong');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            const wrongQs = state.activeList.filter(q => state.answers[q.id] !== q.correct);
+            state.activeList = wrongQs;
+            state.answers = {};
+            state.examSubmitted = false;
+            state.showOnlyWrong = false;
+            state.isRetryWrongSession = true;
+            state.secondsElapsed = 0;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`Started focused retry with ${wrongQs.length} missed questions`);
+          });
+        }
+
+        document.getElementById('btn-reset-exam').addEventListener('click', resetFullExam);
+      }
+
+      function renderQuestions() {
+        const visible = getVisibleQuestions();
+
+        if (visible.length === 0) {
+          dom.questionsContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>${state.showOnlyWrong ? '🎉 Zero Wrong Answers!' : 'No Questions to Display'}</h3>
+              <p>${state.showOnlyWrong ? 'You currently have no wrong answers in this view.' : 'Try changing your section filter.'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        visible.forEach(q => {
+          const displayNum = state.activeList.indexOf(q) + 1;
+          const chosen = state.answers[q.id];
+          const isGraded = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'prep' && chosen !== undefined);
+          const isCorrect = chosen === q.correct;
+
+          const card = document.createElement('article');
+          card.className = 'q-card';
+          card.id = `q-card-${q.id}`;
+
+          if (isGraded) {
+            card.classList.add(isCorrect ? 'graded-correct' : 'graded-wrong');
+          }
+
+          const catMeta = CATEGORY_META[q.category];
+          let statusTagHtml = '';
+          if (isGraded) {
+            if (chosen === undefined) {
+              statusTagHtml = `<span class="q-status-tag wrong">❌ Unanswered</span>`;
+            } else if (isCorrect) {
+              statusTagHtml = `<span class="q-status-tag correct">✅ Correct</span>`;
+            } else {
+              statusTagHtml = `<span class="q-status-tag wrong">❌ Incorrect</span>`;
+            }
+          }
+
+          const resetQHtml = (state.mode === 'prep' && chosen !== undefined)
+            ? `<button type="button" class="btn-reset-q" data-reset-q="${q.id}">Reset Q</button>`
+            : '';
+
+          const optionsHtml = q.options.map((optText, idx) => {
+            let optClass = '';
+            let iconHtml = '';
+
+            if (!isGraded) {
+              if (chosen === idx) optClass = 'selected-neutral';
+            } else {
+              if (idx === q.correct) {
+                optClass = 'opt-correct';
+                iconHtml = '<span class="option-icon" aria-label="Correct answer">✅</span>';
+              } else if (chosen === idx && idx !== q.correct) {
+                optClass = 'opt-wrong';
+                iconHtml = '<span class="option-icon" aria-label="Wrong answer">❌</span>';
+              }
+            }
+
+            return `
+              <button type="button" class="option-btn ${optClass}" data-qid="${q.id}" data-opt="${idx}" ${isGraded ? 'disabled' : ''}>
+                <span class="option-letter">${LETTERS[idx]}</span>
+                <span class="option-text">${optText}</span>
+                ${iconHtml}
+              </button>
+            `;
+          }).join('');
+
+          const explanationHtml = isGraded ? `
+            <div class="explanation-box ${state.mode === 'prep' && q.category === 'nsw-trap' ? 'nsw-callout' : ''}">
+              <span class="explanation-label">${state.mode === 'prep' && q.category === 'nsw-trap' ? '⚠️ NSW vs. TN Manual:' : '📘 TN Manual:'}</span>
+              ${state.mode === 'exam' ? (q.examExplanation || q.explanation) : q.explanation}
+            </div>
+          ` : '';
+
+          card.innerHTML = `
+            <div class="q-meta">
+              <div class="q-meta-left">
+                <span class="q-number">Q${displayNum}</span>
+                ${state.mode === 'prep' ? `<span class="cat-pill ${catMeta.cls}">${q.catLabel}</span>` : ''}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${statusTagHtml}
+                ${resetQHtml}
+              </div>
+            </div>
+            <h3 class="q-text">${state.mode === 'exam' ? (q.examQuestion || q.q) : q.q}</h3>
+            <div class="options-grid">${optionsHtml}</div>
+            ${explanationHtml}
+          `;
+
+          fragment.appendChild(card);
+        });
+
+        dom.questionsContainer.innerHTML = '';
+        dom.questionsContainer.appendChild(fragment);
+      }
+
+      function renderBottomSubmit() {
+        dom.bottomSubmitContainer.innerHTML = '';
+        return;
+        if (state.mode !== 'exam' || state.examSubmitted) {
+          dom.bottomSubmitContainer.innerHTML = '';
+          return;
+        }
+        const stats = computeStats();
+        dom.bottomSubmitContainer.innerHTML = `
+          <div class="bottom-submit-panel">
+            <p>You have answered <strong>${stats.answered} of ${stats.total}</strong> questions.</p>
+            <button type="button" id="btn-bottom-submit" class="btn-primary btn-submit btn-submit-lg">
+              ✅ Submit &amp; Score Exam
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-bottom-submit').addEventListener('click', handleExamSubmit);
+      }
+
+      function renderNavigator() {
+        dom.navGrid.innerHTML = state.activeList.map((q, idx) => {
+          const ans = state.answers[q.id];
+          let cls = '';
+          if (state.mode === 'exam') {
+            if (state.examSubmitted) {
+              cls = ans === q.correct ? 'correct' : 'wrong';
+            } else if (ans !== undefined) {
+              cls = 'answered';
+            }
+          } else {
+            if (ans !== undefined) {
+              cls = ans === q.correct ? 'correct' : 'wrong';
+            }
+          }
+          return `<button type="button" class="nav-cell ${cls}" data-jump-q="${q.id}">${idx + 1}</button>`;
+        }).join('');
+      }
+
+      /* ========================================================================
+         ACTIONS & EVENT HANDLERS
+         ======================================================================== */
+      function handleExamSubmit() {
+        const stats = computeStats();
+        const finalize = () => {
+          state.examSubmitted = true;
+          state.showOnlyWrong = false;
+          state.sectionFilter = 'all';
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast(`Exam Scored: ${stats.correct}/${stats.total} (${stats.pct}%)`);
+        };
+
+        if (stats.unanswered > 0) {
+          openConfirm(
+            `You still have ${stats.unanswered} unanswered question(s). Unanswered questions will be marked wrong (❌). Submit and score now?`,
+            finalize
+          );
+        } else {
+          finalize();
+        }
+      }
+
+      function resetFullExam() {
+        state.isRetryWrongSession = false;
+        state.activeList = state.order === 'random' ? randomizedBank(QUESTIONS) : QUESTIONS.slice();
+        state.answers = {};
+        state.examSubmitted = false;
+        state.showOnlyWrong = false;
+        state.sectionFilter = 'all';
+        state.secondsElapsed = 0;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Full 106-question exam reset');
+      }
+
+      // Option clicks & Reset Q clicks (delegated)
+      dom.questionsContainer.addEventListener('click', (e) => {
+        const resetBtn = e.target.closest('[data-reset-q]');
+        if (resetBtn) {
+          const qid = Number(resetBtn.dataset.resetQ);
+          delete state.answers[qid];
+          renderAll();
+          return;
+        }
+
+        const optBtn = e.target.closest('.option-btn');
+        if (!optBtn || optBtn.disabled) return;
+
+        const qid = Number(optBtn.dataset.qid);
+        const optIdx = Number(optBtn.dataset.opt);
+        state.answers[qid] = optIdx;
+        renderAll();
+      });
+
+      function changeAttempt(action) {
+        if (Object.keys(state.answers).length || state.examSubmitted) openConfirm('Start a new attempt? Current answers will be cleared.', action);
+        else action();
+      }
+      dom.modeExamBtn.addEventListener('click', () => { if(state.mode !== 'exam') changeAttempt(()=>{state.mode='exam';resetFullExam();}); });
+      dom.modePrepBtn.addEventListener('click', () => { if(state.mode !== 'prep') changeAttempt(()=>{state.mode='prep';resetFullExam();}); });
+      dom.orderDefaultBtn.addEventListener('click', () => { if(state.order !== 'default' || state.isRetryWrongSession) changeAttempt(()=>{state.order='default';resetFullExam();}); });
+      dom.orderRandomBtn.addEventListener('click', () => { if(state.order !== 'random' || state.isRetryWrongSession) changeAttempt(()=>{state.order='random';resetFullExam();}); });
+      dom.btnReshuffle.addEventListener('click', () => changeAttempt(resetFullExam));
+      document.getElementById('fixed-restart').addEventListener('click',()=>changeAttempt(resetFullExam));
+
+      // Section filter tabs
+      dom.sectionTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.section-tab');
+        if (!tab) return;
+        state.sectionFilter = tab.dataset.section;
+        renderAll();
+      });
+
+      // Top submit button
+      dom.btnTopSubmit.addEventListener('click', handleExamSubmit);
+
+      // Prep Mode Wrong-Only toggle
+      dom.btnPrepWrongFilter.addEventListener('click', () => {
+        state.showOnlyWrong = !state.showOnlyWrong;
+        renderAll();
+      });
+
+      // Navigator modal
+      dom.btnOpenNav.addEventListener('click', () => {
+        renderNavigator();
+        dom.navModal.classList.add('open');
+      });
+
+      dom.btnCloseNav.addEventListener('click', () => dom.navModal.classList.remove('open'));
+      dom.navModal.addEventListener('click', (e) => {
+        if (e.target === dom.navModal) dom.navModal.classList.remove('open');
+      });
+
+      dom.navGrid.addEventListener('click', (e) => {
+        const cell = e.target.closest('[data-jump-q]');
+        if (!cell) return;
+        const qid = cell.dataset.jumpQ;
+        dom.navModal.classList.remove('open');
+        // Ensure visible if filtered out
+        let targetEl = document.getElementById(`q-card-${qid}`);
+        if (!targetEl) {
+          state.sectionFilter = 'all';
+          state.showOnlyWrong = false;
+          renderAll();
+          targetEl = document.getElementById(`q-card-${qid}`);
+        }
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      // Confirm modal
+      dom.btnCloseConfirm.addEventListener('click', closeConfirm);
+      dom.btnConfirmCancel.addEventListener('click', closeConfirm);
+      dom.btnConfirmOk.addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeConfirm();
+        if (cb) cb();
+      });
+      dom.confirmModal.addEventListener('click', (e) => {
+        if (e.target === dom.confirmModal) closeConfirm();
+      });
+
+      // Standalone HTML Download
+      dom.btnDownloadHtml.addEventListener('click', () => {
+        try {
+          const blob = new Blob([CLEAN_STANDALONE_HTML], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Tennessee-Driver-Knowledge-Test-106Q-NoHints.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('⬇️ Downloaded Tennessee-Driver-Knowledge-Test-106Q-NoHints.html');
+        } catch (err) {
+          showToast('Unable to trigger download in this browser');
+        }
+      });
+
+      /* ========================================================================
+         INITIALIZE
+         ======================================================================== */
+      renderAll();
+      startTimer();
+      const dock=document.querySelector(".sticky-controls");
+      const sizeDock=()=>document.documentElement.style.setProperty("--dock-height",dock.offsetHeight+"px");
+      sizeDock(); if(window.ResizeObserver) new ResizeObserver(sizeDock).observe(dock);
+    })();
+  </script></body></html>

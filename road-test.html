@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Road test booklet</title>
+<meta name="claude:search" content="A short checklist booklet for the Tennessee driver road test with two modes. Candidate mode lists what to prepare, demonstrate, do and avoid; Examiner mode is a mock-test guide with an observation list, automatic-fail triggers and an error tally. A toggle at the bottom switches modes. Also known as a driving test study guide or examiner scoresheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Plan: road-sign booklet. Asphalt neutrals; green accent for candidate, amber for examiner. Single column, ruled sections. */
+:root{
+  --bg:#eef0f2; --surface:#ffffff; --ink:#16191d; --muted:#5a636d; --line:#d3d8dd;
+  --accent:#1f6f4a; --accent-ink:#ffffff; --bad:#a32b2b; --ok:#1f6f4a;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+:root[data-mode="examiner"]{--accent:#a65a00;--accent-ink:#ffffff}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171a; --surface:#1c2024; --ink:#eceff2; --muted:#9aa4ae; --line:#2c333a;
+    --accent:#5cc58f; --accent-ink:#0d1f16; --bad:#ff8a8a; --ok:#5cc58f; color-scheme:dark;
+  }
+  :root:not([data-theme="light"])[data-mode="examiner"]{--accent:#f0a53a;--accent-ink:#231500}
+}
+:root[data-theme="dark"]{
+  --bg:#14171a; --surface:#1c2024; --ink:#eceff2; --muted:#9aa4ae; --line:#2c333a;
+  --accent:#5cc58f; --accent-ink:#0d1f16; --bad:#ff8a8a; --ok:#5cc58f; color-scheme:dark;
+}
+:root[data-theme="dark"][data-mode="examiner"]{--accent:#f0a53a;--accent-ink:#231500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding:0 0 96px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:4px solid var(--accent);padding:28px 0 18px;margin-bottom:8px}
+.kicker{font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-size:15px;margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1.05;margin:4px 0 6px;text-wrap:balance}
+.source{color:var(--muted);font-size:14px;margin:0}
+section{padding:22px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 10px;text-wrap:balance;display:flex;align-items:baseline;gap:10px}
+h2 small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted)}
+ul.plain,ul.check,ol.areas{list-style:none;margin:0 0 14px;padding:0}
+ul.plain li{position:relative;padding:3px 0 3px 20px}
+ul.plain li::before{content:"";position:absolute;left:3px;top:.8em;width:7px;height:7px;background:var(--accent);border-radius:1px}
+ul.check li{padding:2px 0}
+ul.check label,ol.areas label{display:flex;gap:11px;align-items:flex-start;padding:5px 0;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+input[type=checkbox]:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input:checked + span{color:var(--muted)}
+ol.areas{counter-reset:area}
+ol.areas li{counter-increment:area}
+ol.areas label span::before{content:counter(area) ". ";font-family:var(--display);font-weight:700;color:var(--accent)}
+ol.areas b{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.col{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--ok);padding:12px 14px 6px}
+.col.dont{border-top-color:var(--bad)}
+.col h3{font-family:var(--display);font-size:22px;margin:0 0 6px;letter-spacing:.02em}
+.col ul{margin:0 0 8px;padding:0 0 0 18px}
+.col li{margin:3px 0}
+.fail{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--bad);padding:10px 14px 4px;margin:0 0 16px}
+.fail ul{margin:0 0 8px;padding-left:18px}
+table{border-collapse:collapse;width:100%;background:var(--surface);margin:0 0 14px;font-size:16px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{font-family:var(--display);font-size:17px;letter-spacing:.03em;background:var(--bg)}
+td.r{font-weight:600}
+.note{color:var(--muted);font-size:14px;margin:0 0 14px}
+.tally{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:14px;margin:0 0 16px}
+.tally .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.count{display:flex;align-items:center;gap:10px}
+.count button{width:44px;height:44px;font-size:26px;font-family:var(--display);font-weight:700;background:var(--bg);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.count output{font-family:var(--display);font-weight:700;font-size:40px;min-width:2ch;text-align:center}
+.verdict{font-family:var(--display);font-weight:700;font-size:24px;margin:10px 0 0}
+.verdict.pass{color:var(--ok)} .verdict.fail{color:var(--bad)} .verdict.warn{color:var(--accent)}
+.tally .reset{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);padding:8px 12px;cursor:pointer;font:inherit;font-size:14px}
+.mode{display:none}
+:root[data-mode="candidate"] #candidate,:root[data-mode="examiner"] #examiner{display:block}
+nav.toggle{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 18px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.seg{max-width:420px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--accent)}
+.seg button{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;padding:10px 6px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:520px){h1{font-size:36px}.two{grid-template-columns:1fr}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <p class="source" style="margin-bottom:10px"><a href="index.html" style="color:var(--accent);font-weight:600">&larr; Back to home</a></p>
+  <p class="kicker" id="kicker">Candidate mode</p>
+  <h1 id="title">Road test booklet</h1>
+  <p class="source">Tennessee skills test. Based on the Tennessee Comprehensive Driver License Manual, printed pp. 22&ndash;24.</p>
+</header>
+
+<!-- ===================== CANDIDATE ===================== -->
+<main id="candidate" class="mode">
+  <section>
+    <h2>Before the test</h2>
+    <ul class="check">
+      <li><label><input type="checkbox" id="c-book"><span>Book an appointment (tn.gov/safety or 1-866-849-3548).</span></label></li>
+      <li><label><input type="checkbox" id="c-know"><span>Pass the knowledge test first, or the appointment is cancelled.</span></label></li>
+      <li><label><input type="checkbox" id="c-docs"><span>No valid Tennessee learner permit? Bring proof of U.S. citizenship or lawful permanent residency. A Temporary Driver License (TDL) applicant brings current proof of Temporary Legal Presence.</span></label></li>
+      <li><label><input type="checkbox" id="c-early"><span>Arrive 15 minutes early. Being 5 or more minutes late means a reschedule.</span></label></li>
+      <li><label><input type="checkbox" id="c-car"><span>Bring your own registered car you know well. Only you and the examiner (or other authorized personnel) ride in it, with no animals.</span></label></li>
+      <li><label><input type="checkbox" id="c-eng"><span>Be able to speak and understand English well enough to follow the examiner.</span></label></li>
+    </ul>
+    <p class="note">Tests take about 20&ndash;25 minutes. They are not given in the dark or in heavy rain, thunderstorms, thick fog, flooding, or snow and ice.</p>
+  </section>
+
+  <section>
+    <h2>Check the car <small>You will be asked to show each one</small></h2>
+    <ul class="check">
+      <li><label><input type="checkbox" id="c-belt"><span>Safety belts, for you and the examiner</span></label></li>
+      <li><label><input type="checkbox" id="c-brake"><span>Brakes: foot brake and parking brake</span></label></li>
+      <li><label><input type="checkbox" id="c-head"><span>Headlights, high and low beam</span></label></li>
+      <li><label><input type="checkbox" id="c-tail"><span>Tail lights and brake lights</span></label></li>
+      <li><label><input type="checkbox" id="c-wipe"><span>Windshield wipers</span></label></li>
+      <li><label><input type="checkbox" id="c-defog"><span>Defroster and fan, so you can defog the windshield</span></label></li>
+      <li><label><input type="checkbox" id="c-mirror"><span>Rearview mirror</span></label></li>
+      <li><label><input type="checkbox" id="c-horn"><span>Horn</span></label></li>
+    </ul>
+    <p class="note">Also needed: clear windows and windshield (no tint on the windshield), working turn signals, a muffler, doors that open from inside and outside, a working speedometer, bumpers 14&ndash;22 inches from the ground on a passenger car, and current registration.</p>
+  </section>
+
+  <section>
+    <h2>What you must show</h2>
+    <ul class="plain">
+      <li>Check mirrors, fasten your belt, and turn on lights and wipers when necessary before you move.</li>
+      <li>Look, signal and wait for a safe gap before entering traffic.</li>
+      <li>Smooth acceleration, braking and steering. Handle curves properly.</li>
+      <li>Correct lane for turns, look left and right, and check the path is clear. Never rely on signals alone.</li>
+      <li>Obey every signal and sign. Scan constantly, and yield correctly.</li>
+      <li>Stop smoothly at the right spot, and stop quickly and safely in an emergency.</li>
+      <li>Reverse in a straight line looking over your shoulder, turn while backing, and back into or out of a space.</li>
+      <li>Keep a safe following distance. Signal and slow down early, and match speed to the limit, traffic, light and weather.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Do and don&rsquo;t</h2>
+    <div class="two">
+      <div class="col">
+        <h3>Do</h3>
+        <ul>
+          <li>Practise in the car you will test in.</li>
+          <li>Look over your shoulder when reversing.</li>
+          <li>Make early, smooth, predictable moves.</li>
+          <li>Be courteous and watchful.</li>
+          <li>Follow the examiner&rsquo;s directions.</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h3>Don&rsquo;t</h3>
+        <ul>
+          <li>Make sudden moves or signal late.</li>
+          <li>Rely only on the lights without checking the intersection.</li>
+          <li>Drift out of the proper lane for a turn.</li>
+          <li>Arrive late or before passing the knowledge test.</li>
+          <li>Argue with or ignore the examiner.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fail">
+      <h3 style="font-family:var(--display);font-size:22px;margin:0 0 4px">Automatic fail: 30-day wait before retesting</h3>
+      <ul>
+        <li>Breaking any traffic law</li>
+        <li>Any dangerous action</li>
+        <li>Refusing directions or not cooperating</li>
+        <li>Contributing to a crash</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Scoring</h2>
+    <table>
+      <thead><tr><th>Errors</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>1&ndash;6</td><td class="r">Pass</td></tr>
+        <tr><td>7&ndash;9</td><td>Retest after 1 day</td></tr>
+        <tr><td>10&ndash;12</td><td>Retest after 7 days</td></tr>
+        <tr><td>13&ndash;15</td><td>Retest after 14 days</td></tr>
+        <tr><td>16 or more, or automatic fail</td><td>Retest after 30 days</td></tr>
+      </tbody>
+    </table>
+    <p class="note">You cannot retest on the same day. The examiner will tell you your errors and what to practise.</p>
+  </section>
+</main>
+
+<!-- ===================== EXAMINER ===================== -->
+<main id="examiner" class="mode">
+  <section>
+    <h2>Before they arrive</h2>
+    <ul class="check">
+      <li><label><input type="checkbox" id="e-route"><span>Plan a 20&ndash;25 minute route: left and right turns, a left turn onto a one-way street, a multi-lane lane change, stop signs and signals, a curve, a reverse and parking space, and a place for an emergency stop.</span></label></li>
+      <li><label><input type="checkbox" id="e-run"><span>Drive the route yourself first, in daylight and light traffic.</span></label></li>
+      <li><label><input type="checkbox" id="e-sheet"><span>Have a scoresheet with the 12 areas below, an error tally and an automatic-fail box.</span></label></li>
+      <li><label><input type="checkbox" id="e-docs"><span>Confirm they passed the knowledge test. Without a valid Tennessee learner permit they must bring proof of U.S. citizenship or lawful permanent residency; a Temporary Driver License (TDL) applicant brings current proof of Temporary Legal Presence.</span></label></li>
+      <li><label><input type="checkbox" id="e-people"><span>Only the candidate and you (or other authorized personnel) ride in the car. No animals.</span></label></li>
+      <li><label><input type="checkbox" id="e-late"><span>Start on time: a candidate 5 or more minutes late is rescheduled.</span></label></li>
+      <li><label><input type="checkbox" id="e-same"><span>Use the same route and standard for every candidate.</span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Check the car <small>Candidate demonstrates each</small></h2>
+    <ul class="check">
+      <li><label><input type="checkbox" id="e-belt"><span>Safety belts for both of you</span></label></li>
+      <li><label><input type="checkbox" id="e-brake"><span>Foot brake and parking brake</span></label></li>
+      <li><label><input type="checkbox" id="e-head"><span>Headlights, high and low</span></label></li>
+      <li><label><input type="checkbox" id="e-tail"><span>Tail and brake lights</span></label></li>
+      <li><label><input type="checkbox" id="e-wipe"><span>Windshield wipers</span></label></li>
+      <li><label><input type="checkbox" id="e-defog"><span>Defroster and fan: ask them to defog the windshield</span></label></li>
+      <li><label><input type="checkbox" id="e-mirror"><span>Rearview mirror</span></label></li>
+      <li><label><input type="checkbox" id="e-horn"><span>Horn</span></label></li>
+    </ul>
+    <p class="note">Also look at windows and windshield, tint, working turn signals, muffler, doors, bumpers, speedometer and registration. A car that fails the check is an easy early fail for someone who did not prepare.</p>
+  </section>
+
+  <section>
+    <h2>What to score <small>The manual&rsquo;s 12 areas</small></h2>
+    <ol class="areas">
+      <li><label><input type="checkbox" id="a1"><span><b>Preparation.</b> Mirrors, belt, and lights and wipers when necessary, before moving.</span></label></li>
+      <li><label><input type="checkbox" id="a2"><span><b>Starting.</b> Looks, signals and waits for a safe gap.</span></label></li>
+      <li><label><input type="checkbox" id="a3"><span><b>Vehicle control.</b> Smooth acceleration, correct use of pedals and wheel, curves.</span></label></li>
+      <li><label><input type="checkbox" id="a4"><span><b>Intersections and turns.</b> Proper lane, looks left and right, clear path, not relying on signals alone.</span></label></li>
+      <li><label><input type="checkbox" id="a5"><span><b>Signals and signs.</b> Obeys all of them.</span></label></li>
+      <li><label><input type="checkbox" id="a6"><span><b>Driving in traffic.</b> Full attention, scanning, correct yielding.</span></label></li>
+      <li><label><input type="checkbox" id="a7"><span><b>Stopping.</b> Smooth, right spot, can stop fast in an emergency.</span></label></li>
+      <li><label><input type="checkbox" id="a8"><span><b>Backing.</b> Looks over the shoulder, straight line, safe turn, parking space.</span></label></li>
+      <li><label><input type="checkbox" id="a9"><span><b>Judging distance.</b> Safe following gap.</span></label></li>
+      <li><label><input type="checkbox" id="a10"><span><b>Communication.</b> Signals not too late or early, slows early, no surprises.</span></label></li>
+      <li><label><input type="checkbox" id="a11"><span><b>Sharing the road.</b> Courteous and watchful.</span></label></li>
+      <li><label><input type="checkbox" id="a12"><span><b>Speed.</b> Matches the limit, traffic, light, weather and road.</span></label></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Make it tough but fair</h2>
+    <ul class="plain">
+      <li>Give directions late enough to test planning, never so late that a law must be broken. You must not ask for anything illegal.</li>
+      <li>Say as little as needed, so you can see whether they check mirrors and blind spots unprompted.</li>
+      <li>Repeat similar situations. Bad habits show up on repetition.</li>
+      <li>Include a quick stop, a reverse, a parking space, a lane change and a curve every time.</li>
+    </ul>
+    <div class="two">
+      <div class="col">
+        <h3>Do</h3>
+        <ul>
+          <li>Score what you see, not what you expect.</li>
+          <li>Keep the standard the same for everyone.</li>
+          <li>Explain every error afterwards and what to practise.</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h3>Don&rsquo;t</h3>
+        <ul>
+          <li>Hint or coach during the test.</li>
+          <li>Pass a safety fault because the rest went well.</li>
+          <li>Change the route or standard between candidates.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Score the test</h2>
+    <div class="fail">
+      <h3 style="font-family:var(--display);font-size:22px;margin:0 0 4px">Automatic fail: stop the test, 30-day wait before retesting</h3>
+      <ul>
+        <li>Any traffic law violation</li>
+        <li>Any dangerous action</li>
+        <li>Refusing directions or not cooperating</li>
+        <li>Contributing to a crash</li>
+      </ul>
+    </div>
+    <div class="tally" aria-live="polite">
+      <div class="row">
+        <div class="count">
+          <button type="button" id="minus" aria-label="Remove one error">&minus;</button>
+          <output id="errors" for="minus plus">0</output>
+          <button type="button" id="plus" aria-label="Add one error">+</button>
+          <span>errors</span>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="autofail"><span>Automatic fail</span></label>
+        <button type="button" class="reset" id="reset">Reset</button>
+      </div>
+      <p class="verdict pass" id="verdict">Pass</p>
+    </div>
+    <table>
+      <thead><tr><th>Errors</th><th>Result (manual Table 4.2)</th></tr></thead>
+      <tbody>
+        <tr><td>1&ndash;6</td><td class="r">Pass</td></tr>
+        <tr><td>7&ndash;9</td><td>Retest after 1 day</td></tr>
+        <tr><td>10&ndash;12</td><td>Retest after 7 days</td></tr>
+        <tr><td>13&ndash;15</td><td>Retest after 14 days</td></tr>
+        <tr><td>16 or more, or automatic fail</td><td>Retest after 30 days</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The manual gives these bands but not a point value for each error, so how you count is up to you. A suggestion for a mock test, not the official sheet: count a small slip (late signal, wide turn) as 1, a repeated or unsafe fault as 3, and anything dangerous as an automatic fail. No same-day retest.</p>
+  </section>
+
+  <section>
+    <h2>After the test</h2>
+    <ul class="plain">
+      <li>Tell them each error, how to correct it, and what to practise.</li>
+      <li>Pass or fail, they should know exactly which of the 12 areas cost them points.</li>
+    </ul>
+  </section>
+</main>
+</div>
+
+<nav class="toggle" aria-label="Booklet mode">
+  <div class="seg" role="group" aria-label="Switch mode">
+    <button type="button" id="btn-candidate" data-mode="candidate" aria-pressed="true">Candidate</button>
+    <button type="button" id="btn-examiner" data-mode="examiner" aria-pressed="false">Examiner</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var kicker=document.getElementById('kicker');
+  var btns=document.querySelectorAll('.seg button');
+  function setMode(m,fromHash){
+    if(m!=='examiner')m='candidate';
+    root.setAttribute('data-mode',m);
+    kicker.textContent=(m==='examiner'?'Examiner mode':'Candidate mode');
+    for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-mode')===m?'true':'false');}
+    if(!fromHash){try{history.replaceState(null,'','#'+m);}catch(e){try{location.hash=m;}catch(e2){}}}
+    window.scrollTo(0,0);
+  }
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){setMode(this.getAttribute('data-mode'),false);});}
+  function fromHash(){setMode(location.hash==='#examiner'?'examiner':'candidate',true);}
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+
+  var n=0,out=document.getElementById('errors'),verdict=document.getElementById('verdict'),af=document.getElementById('autofail');
+  function render(){
+    out.textContent=n;
+    var t,c;
+    if(af.checked){t='Automatic fail: retest after 30 days';c='fail';}
+    else if(n<=6){t='Pass';c='pass';}
+    else if(n<=9){t='Retest after 1 day';c='warn';}
+    else if(n<=12){t='Retest after 7 days';c='warn';}
+    else if(n<=15){t='Retest after 14 days';c='warn';}
+    else{t='Retest after 30 days';c='warn';}
+    verdict.textContent=t;verdict.className='verdict '+c;
+  }
+  document.getElementById('plus').addEventListener('click',function(){n++;render();});
+  document.getElementById('minus').addEventListener('click',function(){if(n>0)n--;render();});
+  af.addEventListener('change',render);
+  document.getElementById('reset').addEventListener('click',function(){
+    n=0;af.checked=false;render();
+    var boxes=document.querySelectorAll('#examiner input[type=checkbox]');
+    for(var i=0;i<boxes.length;i++){boxes[i].checked=false;}
+  });
+  render();
+})();
+</script>
+</body>
+</html>

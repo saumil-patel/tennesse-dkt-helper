@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennessee driver test prep</title>
+<meta name="description" content="Three steps to prepare for the Tennessee driver license tests: a 106-question practice quiz, a road test booklet, then the state's official practice test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Plan: road-sign landing page matching the road test booklet. Asphalt neutrals, green accent, three ordered steps. */
+:root{
+  --bg:#eef0f2; --surface:#ffffff; --ink:#16191d; --muted:#5a636d; --line:#d3d8dd;
+  --accent:#1f6f4a; --accent-ink:#ffffff; --amber:#a65a00;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171a;--surface:#1c2024;--ink:#eceff2;--muted:#9aa4ae;--line:#2c333a;--accent:#5cc58f;--accent-ink:#0d1f16;--amber:#f0a53a;color-scheme:dark}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 48px}
+header{border-bottom:4px solid var(--accent);padding:34px 0 18px;margin-bottom:22px}
+.kicker{font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-size:15px;margin:0}
+h1{font-family:var(--display);font-weight:700;font-size:46px;line-height:1.05;margin:4px 0 8px;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:60ch}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:step}
+li.step{counter-increment:step;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);padding:16px 18px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+li.step.last{border-left-color:var(--amber)}
+li.step > *{grid-column:2}
+li.step::before{content:counter(step);grid-column:1;grid-row:1 / span 4;font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--accent)}
+li.step.last::before{color:var(--amber)}
+h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0;text-wrap:balance}
+li.step p{margin:0;color:var(--muted)}
+.go{justify-self:start;margin-top:10px;display:inline-block;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--accent);color:var(--accent-ink);padding:10px 18px}
+li.step.last .go{background:var(--amber);color:var(--accent-ink)}
+.go:hover{filter:brightness(1.08)}
+.go:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tag{font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:14px;color:var(--amber);margin:0 0 2px}
+.advice{margin:22px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--amber)}
+.advice strong{font-weight:600}
+footer{margin-top:26px;color:var(--muted);font-size:14px}
+@media (max-width:520px){h1{font-size:38px}li.step{grid-template-columns:1fr}li.step > *,li.step::before{grid-column:1}li.step::before{grid-row:auto;font-size:36px}body{font-size:16.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Tennessee driver license</p>
+    <h1>Test prep in three steps</h1>
+    <p class="lead">Work through the first two, then check yourself on the state&rsquo;s official practice test.</p>
+  </header>
+
+  <ol>
+    <li class="step">
+      <h2>Knowledge test quiz</h2>
+      <p>106 practice questions with an exam mode and a prep mode, including questions for drivers used to Australian rules.</p>
+      <a class="go" href="quiz.html">Start the quiz</a>
+    </li>
+    <li class="step">
+      <h2>Road test booklet</h2>
+      <p>A short checklist for candidates on what to prepare, show, do and avoid, plus a mock-test guide for examiners. Switch modes with the toggle at the bottom.</p>
+      <a class="go" href="road-test.html">Open the booklet</a>
+    </li>
+    <li class="step last">
+      <p class="tag">Do this last</p>
+      <h2>Official practice test</h2>
+      <p>The State of Tennessee&rsquo;s own online practice test questions. It opens on the state&rsquo;s website in a new tab.</p>
+      <a class="go" href="https://stateoftennessee.formstack.com/forms/driver_services_online_practice_test_questions" target="_blank" rel="noopener noreferrer">Go to the practice test</a>
+    </li>
+  </ol>
+
+  <p class="advice"><strong>Our advice:</strong> finish the quiz and the road test booklet before you try the official practice test, so you know where you stand when it counts.</p>
+
+  <footer>Independent practice material, not issued by the State of Tennessee. Check tn.gov/safety for current requirements.</footer>
+</div>
+</body>
+</html>
