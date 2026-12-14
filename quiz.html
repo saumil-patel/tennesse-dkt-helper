@@ -308,6 +308,11 @@
       padding: 0 16px;
     }
 
+    .choice-settings { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .btn-setting[aria-pressed="true"] { background: var(--tn-navy); color:#fff; border-color: var(--tn-navy); }
+    .type-filter { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin: 0 0 16px; font-weight:600; }
+    .type-filter select { font: inherit; font-weight:500; padding: 8px 12px; min-height: 40px; border:1px solid #CBD5E1; border-radius:8px; background:#fff; color:#0F172A; }
+    .reveal-box { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px; border:1px dashed #94A3B8; border-radius:10px; background:#F8FAFC; color:#475569; font-size:14.5px; }
     .section-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -942,6 +947,12 @@
           <button type="button" id="order-random-btn">🔀 Randomized</button>
         </div>
 
+        <!-- Answer-choice settings (any mode) -->
+        <div class="choice-settings" role="group" aria-label="Answer choice settings">
+          <button type="button" id="btn-shuffle-opts" class="btn-outline btn-setting" aria-pressed="true">🔀 Shuffle choices: On</button>
+          <button type="button" id="btn-hide-opts" class="btn-outline btn-setting" aria-pressed="false">🙈 Hide choices: Off</button>
+        </div>
+
         <!-- Quick Actions -->
         <div class="control-actions">
           <button type="button" id="btn-reshuffle" class="btn-outline" style="display:none;">🔀 Re-Shuffle</button>
@@ -968,12 +979,15 @@
     <div class="mode-banner" id="mode-banner"></div>
 
     <!-- Section Quick-Filter Tabs (Visible in Default Order) -->
-    <div class="section-tabs" id="section-tabs">
-      <button type="button" class="section-tab active" data-section="all">All 106 Questions</button>
-      <button type="button" class="section-tab" data-section="most-failed">🔥 Most Failed (Q1–25)</button>
-      <button type="button" class="section-tab" data-section="nsw-trap">🇦🇺 NSW Traps (Q26–50)</button>
-      <button type="button" class="section-tab" data-section="numbers">🔢 Numbers &amp; Limits (Q51–75)</button>
-      <button type="button" class="section-tab" data-section="corners">↪️ Corners &amp; Turns (Q76–106)</button>
+    <div class="type-filter" id="section-tabs">
+      <label for="type-select">Question type:</label>
+      <select id="type-select">
+        <option value="all">All 106 questions</option>
+        <option value="most-failed">🔥 Hardest / Most failed (Q1–25)</option>
+        <option value="nsw-trap">🇦🇺 NSW driver traps (Q26–50)</option>
+        <option value="numbers">🔢 Numbers &amp; limits (Q51–75)</option>
+        <option value="corners">↪️ Corners &amp; turns (Q76–106)</option>
+      </select>
     </div>
 
     <!-- Official Score Report Card (Exam Mode Post-Submit) -->
@@ -2597,7 +2611,11 @@
         showOnlyWrong: false,
         isRetryWrongSession: false,
         secondsElapsed: 0,
-        timerInterval: null
+        timerInterval: null,
+        shuffleOptions: true,    // randomize answer-choice order (default on)
+        hideOptions: false,      // hide choices until the user reveals them
+        optOrder: {},            // { [questionId]: [original option indices in display order] }
+        revealed: {}             // { [questionId]: true } when choices revealed
       };
 
       /* ========================================================================
@@ -2628,7 +2646,10 @@
         btnCloseConfirm: document.getElementById('btn-close-confirm'),
         btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
         btnConfirmOk: document.getElementById('btn-confirm-ok'),
-        toast: document.getElementById('toast')
+        toast: document.getElementById('toast'),
+        btnShuffleOpts: document.getElementById('btn-shuffle-opts'),
+        btnHideOpts: document.getElementById('btn-hide-opts'),
+        typeSelect: document.getElementById('type-select')
       };
 
       /* ========================================================================
@@ -2644,9 +2665,15 @@
       }
 
       function randomizedBank(bank) {
-        return fisherYatesShuffle(bank).map(q => {
-          const indices = fisherYatesShuffle(q.options.map((_,i)=>i));
-          return {...q, options: indices.map(i=>q.options[i]), correct: indices.indexOf(q.correct)};
+        return fisherYatesShuffle(bank);
+      }
+
+      // Answer-choice display order. Answers are always stored as the ORIGINAL option index.
+      function buildOptionOrders() {
+        state.optOrder = {};
+        QUESTIONS.forEach(q => {
+          const idx = q.options.map((_, i) => i);
+          state.optOrder[q.id] = state.shuffleOptions ? fisherYatesShuffle(idx) : idx;
         });
       }
       function formatTime(totalSeconds) {
@@ -2690,7 +2717,7 @@
          ======================================================================== */
       function getVisibleQuestions() {
         let list = state.activeList;
-        if (state.order === 'default' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
+        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
           list = list.filter(q => q.category === state.sectionFilter);
         }
         if (state.showOnlyWrong) {
@@ -2703,13 +2730,22 @@
         return list;
       }
 
+      // Questions in scope for counters: in Prep mode, the selected category (ignores the Wrong Only filter)
+      function statsScope() {
+        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
+          return state.activeList.filter(q => q.category === state.sectionFilter);
+        }
+        return state.activeList;
+      }
+
       function computeStats() {
-        const total = state.activeList.length;
+        const scope = statsScope();
+        const total = scope.length;
         let answered = 0;
         let correct = 0;
         let wrong = 0;
 
-        state.activeList.forEach(q => {
+        scope.forEach(q => {
           const ans = state.answers[q.id];
           if (ans !== undefined) {
             answered++;
@@ -2744,12 +2780,14 @@
         dom.orderRandomBtn.classList.toggle('active', state.order === 'random');
 
         dom.btnReshuffle.style.display = state.order === 'random' ? 'inline-flex' : 'none';
-        dom.sectionTabs.style.display = (state.mode === 'prep' && state.order === 'default' && !state.isRetryWrongSession) ? 'flex' : 'none';
+        dom.sectionTabs.style.display = (state.mode === 'prep' && !state.isRetryWrongSession) ? 'flex' : 'none';
+        dom.typeSelect.value = state.sectionFilter;
 
-        // Section tab active state
-        dom.sectionTabs.querySelectorAll('.section-tab').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.section === state.sectionFilter);
-        });
+        // Answer-choice settings
+        dom.btnShuffleOpts.setAttribute('aria-pressed', String(state.shuffleOptions));
+        dom.btnShuffleOpts.textContent = `🔀 Shuffle choices: ${state.shuffleOptions ? 'On' : 'Off'}`;
+        dom.btnHideOpts.setAttribute('aria-pressed', String(state.hideOptions));
+        dom.btnHideOpts.textContent = `🙈 Hide choices: ${state.hideOptions ? 'On' : 'Off'}`;
 
         // Top submit button in Exam Mode
         if (state.mode === 'exam' && !state.examSubmitted) {
@@ -2974,7 +3012,10 @@
             ? `<button type="button" class="btn-reset-q" data-reset-q="${q.id}">Reset Q</button>`
             : '';
 
-          const optionsHtml = q.options.map((optText, idx) => {
+          const order = state.optOrder[q.id] || q.options.map((_, i) => i);
+          const choicesHidden = state.hideOptions && !isGraded && chosen === undefined && !state.revealed[q.id];
+          const optionsHtml = order.map((idx, pos) => {
+            const optText = q.options[idx];
             let optClass = '';
             let iconHtml = '';
 
@@ -2992,7 +3033,7 @@
 
             return `
               <button type="button" class="option-btn ${optClass}" data-qid="${q.id}" data-opt="${idx}" ${isGraded ? 'disabled' : ''}>
-                <span class="option-letter">${LETTERS[idx]}</span>
+                <span class="option-letter">${LETTERS[pos]}</span>
                 <span class="option-text">${optText}</span>
                 ${iconHtml}
               </button>
@@ -3018,7 +3059,9 @@
               </div>
             </div>
             <h3 class="q-text">${state.mode === 'exam' ? (q.examQuestion || q.q) : q.q}</h3>
-            <div class="options-grid">${optionsHtml}</div>
+            ${choicesHidden
+              ? `<div class="reveal-box"><span>Think of your answer first, then reveal the choices.</span><button type="button" class="btn-outline" data-reveal-q="${q.id}">👀 Show choices</button></div>`
+              : `<div class="options-grid">${optionsHtml}</div>`}
             ${explanationHtml}
           `;
 
@@ -3094,6 +3137,8 @@
       function resetFullExam() {
         state.isRetryWrongSession = false;
         state.activeList = state.order === 'random' ? randomizedBank(QUESTIONS) : QUESTIONS.slice();
+        buildOptionOrders();
+        state.revealed = {};
         state.answers = {};
         state.examSubmitted = false;
         state.showOnlyWrong = false;
@@ -3106,10 +3151,17 @@
 
       // Option clicks & Reset Q clicks (delegated)
       dom.questionsContainer.addEventListener('click', (e) => {
+        const revealBtn = e.target.closest('[data-reveal-q]');
+        if (revealBtn) {
+          state.revealed[Number(revealBtn.dataset.revealQ)] = true;
+          renderAll();
+          return;
+        }
         const resetBtn = e.target.closest('[data-reset-q]');
         if (resetBtn) {
           const qid = Number(resetBtn.dataset.resetQ);
           delete state.answers[qid];
+          delete state.revealed[qid];
           renderAll();
           return;
         }
@@ -3135,11 +3187,24 @@
       document.getElementById('fixed-restart').addEventListener('click',()=>changeAttempt(resetFullExam));
 
       // Section filter tabs
-      dom.sectionTabs.addEventListener('click', (e) => {
-        const tab = e.target.closest('.section-tab');
-        if (!tab) return;
-        state.sectionFilter = tab.dataset.section;
+      dom.typeSelect.addEventListener('change', () => {
+        state.sectionFilter = dom.typeSelect.value;
+        state.showOnlyWrong = false;
         renderAll();
+      });
+
+      // Answer-choice settings (answers are kept: they are stored by original option)
+      dom.btnShuffleOpts.addEventListener('click', () => {
+        state.shuffleOptions = !state.shuffleOptions;
+        buildOptionOrders();
+        renderAll();
+        showToast(state.shuffleOptions ? 'Answer choices shuffled' : 'Answer choices in original order');
+      });
+      dom.btnHideOpts.addEventListener('click', () => {
+        state.hideOptions = !state.hideOptions;
+        state.revealed = {};
+        renderAll();
+        showToast(state.hideOptions ? 'Choices hidden until you reveal them' : 'Choices shown');
       });
 
       // Top submit button
@@ -3213,6 +3278,7 @@
       /* ========================================================================
          INITIALIZE
          ======================================================================== */
+      buildOptionOrders();
       renderAll();
       startTimer();
       const dock=document.querySelector(".sticky-controls");
