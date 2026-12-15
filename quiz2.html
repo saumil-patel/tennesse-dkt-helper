@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tennessee Driver Knowledge Test — Quiz 2: Manual Review</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (100% STANDALONE - ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================== */
+    :root {
+      --tn-navy: #0F294A;
+      --tn-navy-light: #1E3A63;
+      --tn-navy-soft: #EFF6FF;
+      --tn-crimson: #B91C1C;
+      --tn-crimson-bright: #DC2626;
+      --tn-crimson-soft: #FEE2E2;
+      --tn-green: #15803D;
+      --tn-green-bright: #16A34A;
+      --tn-green-soft: #DCFCE7;
+      --tn-amber: #B45309;
+      --tn-amber-soft: #FEF3C7;
+      --tn-slate-bg: #F1F5F9;
+      --tn-card: #FFFFFF;
+      --tn-border: #CBD5E1;
+      --tn-border-light: #E2E8F0;
+      --tn-text: #0F172A;
+      --tn-text-muted: #475569;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 41, 74, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 41, 74, 0.10);
+      --shadow-lg: 0 10px 25px rgba(15, 41, 74, 0.15);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--tn-text);
+      background-color: var(--tn-slate-bg);
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #3B82F6;
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       OFFICIAL TENNESSEE EXAM BANNER
+       ========================================================================== */
+    .official-banner {
+      background: linear-gradient(135deg, #091B33 0%, var(--tn-navy) 60%, #173B6B 100%);
+      color: #FFFFFF;
+      padding: 20px 16px 18px;
+      border-bottom: 4px solid var(--tn-crimson);
+    }
+
+    .banner-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner-title-group {
+      flex: 1 1 320px;
+    }
+
+    .banner-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 4px;
+    }
+
+    .banner-title {
+      margin: 0;
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .banner-subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: #E2E8F0;
+      font-weight: 500;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--tn-navy);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-download:hover {
+      background: #F8FAFC;
+      transform: translateY(-1px);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       STICKY CONTROL BAR
+       ========================================================================== */
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--tn-border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+    }
+
+    .controls-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Segmented Controls */
+    .segmented {
+      display: inline-flex;
+      background: #E2E8F0;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .segmented button {
+      padding: 7px 13px;
+      min-height: 38px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .segmented button.active {
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .control-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      min-height: 38px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--tn-border);
+      background: #FFFFFF;
+      color: var(--tn-navy);
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+    }
+
+    .btn-outline.active-danger {
+      border-color: var(--tn-crimson-bright);
+      background: var(--tn-crimson-soft);
+      color: var(--tn-crimson);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      min-height: 40px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--tn-navy-light);
+    }
+
+    .btn-submit {
+      background: var(--tn-green);
+      color: #FFFFFF;
+    }
+
+    .btn-submit:hover {
+      background: #166534;
+    }
+
+    .btn-submit:disabled {
+      background: #94A3B8;
+      cursor: not-allowed;
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--tn-text-muted);
+      padding-top: 6px;
+      border-top: 1px solid var(--tn-border-light);
+    }
+
+    .status-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--tn-text);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .metric-pill.green { background: var(--tn-green-soft); color: var(--tn-green); }
+    .metric-pill.red { background: var(--tn-crimson-soft); color: var(--tn-crimson); }
+    .metric-pill.navy { background: var(--tn-navy-soft); color: var(--tn-navy); }
+
+    /* ==========================================================================
+       MAIN CONTAINER & SECTION FILTER TABS
+       ========================================================================== */
+    .main-container {
+      max-width: 960px;
+      margin: 20px auto 60px;
+      padding: 0 16px;
+    }
+
+    .choice-settings { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .btn-setting[aria-pressed="true"] { background: var(--tn-navy); color:#fff; border-color: var(--tn-navy); }
+    .type-filter { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin: 0 0 16px; font-weight:600; }
+    .type-filter select { font: inherit; font-weight:500; padding: 8px 12px; min-height: 40px; border:1px solid #CBD5E1; border-radius:8px; background:#fff; color:#0F172A; }
+    .reveal-box { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px; border:1px dashed #94A3B8; border-radius:10px; background:#F8FAFC; color:#475569; font-size:14.5px; }
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .section-tab {
+      padding: 8px 13px;
+      min-height: 40px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--tn-border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--tn-navy);
+      color: var(--tn-navy);
+    }
+
+    .section-tab.active {
+      background: var(--tn-navy);
+      border-color: var(--tn-navy);
+      color: #FFFFFF;
+    }
+
+    .mode-banner {
+      background: #FFFFFF;
+      border-left: 4px solid var(--tn-navy);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: var(--tn-text-muted);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mode-banner strong {
+      color: var(--tn-navy);
+    }
+
+    /* ==========================================================================
+       OFFICIAL SCORE REPORT CARD
+       ========================================================================== */
+    .score-report {
+      background: #FFFFFF;
+      border: 2px solid var(--tn-navy);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .score-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--tn-border-light);
+    }
+
+    .score-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--tn-navy);
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .score-badge.pass {
+      background: var(--tn-green-soft);
+      color: var(--tn-green);
+      border: 2px solid var(--tn-green-bright);
+    }
+
+    .score-badge.fail {
+      background: var(--tn-crimson-soft);
+      color: var(--tn-crimson);
+      border: 2px solid var(--tn-crimson-bright);
+    }
+
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .score-stat-box {
+      background: var(--tn-slate-bg);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .score-stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--tn-navy);
+      line-height: 1.1;
+    }
+
+    .score-stat-value.green { color: var(--tn-green); }
+    .score-stat-value.red { color: var(--tn-crimson); }
+
+    .score-stat-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .breakdown-item {
+      background: #F8FAFC;
+      border: 1px solid var(--tn-border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .breakdown-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--tn-green-bright);
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.low {
+      background: var(--tn-crimson-bright);
+    }
+
+    .score-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--tn-border-light);
+    }
+
+    /* ==========================================================================
+       QUESTION CARDS
+       ========================================================================== */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-card {
+      background: var(--tn-card);
+      border: 1.5px solid var(--tn-border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.graded-correct {
+      border-color: var(--tn-green-bright);
+      border-left: 5px solid var(--tn-green-bright);
+    }
+
+    .q-card.graded-wrong {
+      border-color: var(--tn-crimson-bright);
+      border-left: 5px solid var(--tn-crimson-bright);
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-meta-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-number {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .cat-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .cat-most-failed { background: #FEE2E2; color: #991B1B; }
+    .cat-nsw-trap { background: var(--tn-amber-soft); color: var(--tn-amber); }
+    .cat-numbers { background: #E0E7FF; color: #1E40AF; }
+    .cat-corners { background: #E0F2FE; color: #075985; }
+    .cat-laws { background: #DCFCE7; color: #166534; }
+    .q-img { display:flex; justify-content:center; margin: 4px 0 16px; }
+    .q-img svg { max-width: 100%; height: auto; max-height: 170px; }
+
+    .q-status-tag {
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .q-status-tag.correct { color: var(--tn-green); }
+    .q-status-tag.wrong { color: var(--tn-crimson); }
+
+    .btn-reset-q {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--tn-text-muted);
+      text-decoration: underline;
+      padding: 4px 8px;
+    }
+
+    .btn-reset-q:hover {
+      color: var(--tn-navy);
+    }
+
+    .q-text {
+      margin: 0 0 16px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--tn-text);
+      line-height: 1.45;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--tn-border-light);
+      background: #F8FAFC;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--tn-text);
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      flex: 0 0 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #E2E8F0;
+      color: var(--tn-navy);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      flex: 1;
+      font-weight: 500;
+    }
+
+    .option-icon {
+      flex: 0 0 auto;
+      font-size: 18px;
+      font-weight: 800;
+      margin-left: 6px;
+      line-height: 1.3;
+    }
+
+    /* Exam Mode Selected State (Unrevealed) */
+    .option-btn.selected-neutral {
+      border-color: var(--tn-navy);
+      background: var(--tn-navy-soft);
+      box-shadow: inset 0 0 0 1px var(--tn-navy);
+    }
+
+    .option-btn.selected-neutral .option-letter {
+      background: var(--tn-navy);
+      color: #FFFFFF;
+    }
+
+    /* Graded States */
+    .option-btn.opt-correct {
+      border-color: var(--tn-green-bright);
+      background: var(--tn-green-soft);
+      color: #14532D;
+    }
+
+    .option-btn.opt-correct .option-letter {
+      background: var(--tn-green-bright);
+      color: #FFFFFF;
+    }
+
+    .option-btn.opt-wrong {
+      border-color: var(--tn-crimson-bright);
+      background: var(--tn-crimson-soft);
+      color: #7F1D1D;
+    }
+
+    .option-btn.opt-wrong .option-letter {
+      background: var(--tn-crimson-bright);
+      color: #FFFFFF;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #F8FAFC;
+      border-left: 4px solid var(--tn-navy);
+      font-size: 14.5px;
+      color: #1E293B;
+    }
+
+    .explanation-box.nsw-callout {
+      background: #FFFBEB;
+      border-left-color: var(--tn-amber);
+    }
+
+    .explanation-label {
+      font-weight: 800;
+      color: var(--tn-navy);
+      margin-right: 4px;
+    }
+
+    .explanation-box.nsw-callout .explanation-label {
+      color: var(--tn-amber);
+    }
+
+    /* Bottom Submit Bar */
+    .bottom-submit-panel {
+      margin-top: 28px;
+      background: #FFFFFF;
+      border: 2px solid var(--tn-navy);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .bottom-submit-panel p {
+      margin: 0 0 14px;
+      font-weight: 600;
+      color: var(--tn-text-muted);
+    }
+
+    .btn-submit-lg {
+      padding: 14px 28px;
+      font-size: 16px;
+      min-height: 52px;
+      border-radius: var(--radius-sm);
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .empty-state {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+      border: 1.5px dashed var(--tn-border);
+      color: var(--tn-text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      color: var(--tn-navy);
+    }
+
+    /* ==========================================================================
+       MODALS (QUESTION NAVIGATOR & CONFIRM DIALOG)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--tn-border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #F8FAFC;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+    }
+
+    .nav-cell {
+      height: 42px;
+      border-radius: 8px;
+      border: 1.5px solid var(--tn-border);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tn-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-cell.answered {
+      background: var(--tn-navy);
+      border-color: var(--tn-navy);
+      color: #FFFFFF;
+    }
+
+    .nav-cell.correct {
+      background: var(--tn-green-soft);
+      border-color: var(--tn-green-bright);
+      color: var(--tn-green);
+    }
+
+    .nav-cell.wrong {
+      background: var(--tn-crimson-soft);
+      border-color: var(--tn-crimson-bright);
+      color: var(--tn-crimson);
+    }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--tn-text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--tn-navy);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 640px) {
+      .q-card { padding: 16px; }
+      .q-text { font-size: 16px; }
+      .option-btn { font-size: 15px; padding: 12px; }
+      .controls-row { flex-direction: column; align-items: stretch; }
+      .segmented { width: 100%; }
+      .segmented button { flex: 1; text-align: center; }
+      .control-actions { justify-content: space-between; }
+      .btn-download { width: 100%; }
+    }
+  
+    .sticky-controls {position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--tn-border);padding-bottom:calc(8px + env(safe-area-inset-bottom));}
+    .segmented,.segmented button,.control-actions button {border-radius:999px;}
+    .main-container {padding-bottom:var(--dock-height,240px);}
+    .toast {bottom:calc(var(--dock-height,240px) + 8px);}
+    @media(max-width:640px){.controls-row{display:grid;grid-template-columns:1fr 1fr;gap:5px}.control-actions{grid-column:1/-1;justify-content:center;gap:5px}.segmented button{padding:5px 6px;font-size:12px}.sticky-controls{padding:6px 8px}.status-strip{gap:3px}.status-metrics{gap:4px}}
+  </style>
+</head>
+<body>
+
+  <!-- OFFICIAL TENNESSEE BANNER -->
+  <header class="official-banner">
+    <div class="banner-inner">
+      <div class="banner-title-group">
+        <a href="index.html" style="display:inline-block;margin-bottom:8px;color:inherit;font-size:14px;text-decoration:underline">&larr; Back to home</a>
+        <div class="banner-eyebrow">STATE OF TENNESSEE — CLASS D DRIVER KNOWLEDGE EXAM SIMULATOR</div>
+        <h1 class="banner-title">Tennessee Driver Knowledge Test — Quiz 2: Manual Review</h1>
+        <p class="banner-subtitle">53 Questions • Passing Benchmark: 80% (43/53) • Offline-Ready Standalone Paper</p><p class="banner-subtitle">Independent practice material; answers checked against the Tennessee Comprehensive Driver License Manual (2022); sign images are illustrations of standard US sign designs.</p>
+      </div>
+      <button type="button" id="btn-download-html" class="btn-download" title="Download a clean, offline-ready copy of this test">
+        ⬇️ Download Standalone HTML
+      </button>
+    </div>
+  </header>
+
+  <!-- STICKY CONTROL BAR -->
+  <div class="sticky-controls">
+    <div class="controls-inner">
+      <div class="controls-row">
+        <!-- Mode Toggle -->
+        <div class="segmented" role="group" aria-label="Test Mode">
+          <button type="button" id="mode-exam-btn" class="active">🎯 Exam Mode</button>
+          <button type="button" id="mode-prep-btn">✅ Prep / Practice</button>
+        </div>
+
+        <!-- Order Toggle -->
+        <div class="segmented" role="group" aria-label="Question Order">
+          <button type="button" id="order-default-btn" class="active">📋 Default Order</button>
+          <button type="button" id="order-random-btn">🔀 Randomized</button>
+        </div>
+
+        <!-- Answer-choice settings (any mode) -->
+        <div class="choice-settings" role="group" aria-label="Answer choice settings">
+          <button type="button" id="btn-shuffle-opts" class="btn-outline btn-setting" aria-pressed="true">🔀 Shuffle choices: On</button>
+          <button type="button" id="btn-hide-opts" class="btn-outline btn-setting" aria-pressed="false">🙈 Hide choices: Off</button>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="control-actions">
+          <button type="button" id="btn-reshuffle" class="btn-outline" style="display:none;">🔀 Re-Shuffle</button>
+          <button type="button" id="btn-open-nav" class="btn-outline">📋 Navigator</button>
+          <button type="button" id="btn-prep-wrong-filter" class="btn-outline" style="display:none;">❌ Wrong Only (0)</button>
+          <button type="button" id="fixed-restart" class="btn-outline">Restart</button>
+          <button type="button" id="btn-top-submit" class="btn-primary btn-submit" style="display:none;">Submit Exam</button>
+        </div>
+      </div>
+
+      <!-- Live Status Strip -->
+      <div class="status-strip">
+        <div class="status-metrics" id="status-metrics">
+          <!-- Populated dynamically -->
+        </div>
+        <div id="timer-display" class="metric-pill">⏱️ 00:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+    <!-- Mode Info Banner -->
+    <div class="mode-banner" id="mode-banner"></div>
+
+    <!-- Section Quick-Filter Tabs (Visible in Default Order) -->
+    <div class="type-filter" id="section-tabs">
+      <label for="type-select">Question type:</label>
+      <select id="type-select">
+        <option value="all">All 53 questions</option>
+        <option value="alcohol">🍺 Alcohol &amp; Drugs (Q1–10)</option>
+        <option value="licence">📄 Crashes, License &amp; Insurance (Q11–15)</option>
+        <option value="signs">🛑 Signs &amp; Markings (Q16–28)</option>
+        <option value="technique">🚗 Driving Technique (Q29–44)</option>
+        <option value="laws">⚖️ Laws &amp; Safety Equipment (Q45–53)</option>
+      </select>
+    </div>
+
+    <!-- Official Score Report Card (Exam Mode Post-Submit) -->
+    <div id="score-report-container"></div>
+
+    <!-- Questions Container -->
+    <div id="questions-container" class="questions-list"></div>
+
+    <!-- Bottom Submit Panel (Exam Mode Pre-Submit) -->
+    <div id="bottom-submit-container"></div>
+  </main>
+
+  <!-- QUESTION NAVIGATOR MODAL -->
+  <div id="nav-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nav-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="nav-modal-title">📋 Question Navigator</h3>
+        <button type="button" id="btn-close-nav" class="modal-close" aria-label="Close Navigator">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="nav-legend">
+          <span>⬜ Unanswered</span>
+          <span>🟦 Answered</span>
+          <span>🟩 Correct (✅)</span>
+          <span>🟥 Wrong (❌)</span>
+        </div>
+        <div id="nav-grid" class="nav-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION MODAL (NO NATIVE ALERT/CONFIRM) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title">⚠️ Confirm Action</h3>
+        <button type="button" id="btn-close-confirm" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="margin:0; font-size:15.5px; color:#1E293B;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-confirm-cancel" class="btn-outline">Cancel</button>
+        <button type="button" id="btn-confirm-ok" class="btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         CAPTURE CLEAN INITIAL HTML FOR STANDALONE DOWNLOAD
+         ======================================================================== */
+      const cleanDoc = document.documentElement.cloneNode(true);
+      cleanDoc.querySelectorAll('[data-bard-client-injected]').forEach(el => el.remove());
+      const CLEAN_STANDALONE_HTML = '<!DOCTYPE html>\n' + cleanDoc.outerHTML;
+
+      /* ========================================================================
+         QUIZ 2: 53-QUESTION MANUAL REVIEW BANK
+         ======================================================================== */
+      const QUESTIONS = [
+  {
+    "id": 1,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "Under Tennessee's DUI law, a second DUI conviction carries a minimum jail sentence of:",
+    "options": [
+      "48 hours",
+      "20 days",
+      "30 days",
+      "45 days"
+    ],
+    "correct": 3,
+    "explanation": "A second DUI conviction carries 45 days to 11 months 29 days in jail, a $600–$3,500 fine and a 2-year revocation (manual p. 82)."
+  },
+  {
+    "id": 2,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "If you take prescription medication and drink alcohol, it:",
+    "options": [
+      "Causes no problems if the medication was prescribed by your doctor",
+      "Is very dangerous and can greatly impair your driving",
+      "Only causes problems if you drink an excessive amount",
+      "Is safe if you wait 30 minutes before driving"
+    ],
+    "correct": 1,
+    "explanation": "Mixing alcohol with prescription or over-the-counter drugs multiplies the effects, not just adds them, and a prescription is no defense to DUI (manual p. 81)."
+  },
+  {
+    "id": 3,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "Which driving skills are affected by alcohol and/or drugs?",
+    "options": [
+      "Alertness and concentration only",
+      "Reaction time and coordination only",
+      "All of these are affected",
+      "None, if you feel fine"
+    ],
+    "correct": 2,
+    "explanation": "Alcohol and drugs impair alertness, concentration, judgment, reaction time and coordination (manual pp. 80–81)."
+  },
+  {
+    "id": 4,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "When taking any medicine, you should:",
+    "options": [
+      "Consult your doctor about its effects before driving",
+      "Never combine it with alcohol and then drive",
+      "Both of these",
+      "Drive only if the label does not mention drowsiness"
+    ],
+    "correct": 2,
+    "explanation": "Discuss with your doctor how a drug affects driving, read labels, and never mix medicine with alcohol (manual p. 81)."
+  },
+  {
+    "id": 5,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "It takes about one hour to cancel the effects of one drink. If you have had three beers in the past hour, about how long until the effects wear off?",
+    "options": [
+      "One hour",
+      "Two hours",
+      "Three hours",
+      "Thirty minutes"
+    ],
+    "correct": 2,
+    "explanation": "About one hour per drink, so three drinks take about three hours. Coffee or a cold shower does not speed this up (manual p. 83)."
+  },
+  {
+    "id": 6,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "The Drunk Driving Child Protection Act adds penalties for DUI when the driver is accompanied by a child under what age?",
+    "options": [
+      "13",
+      "15",
+      "17",
+      "18"
+    ],
+    "correct": 3,
+    "explanation": "Added penalties apply when a child under 18 is in the vehicle: at least 30 days in jail and a $1,000 fine, on top of other DUI penalties (manual p. 82)."
+  },
+  {
+    "id": 7,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "A juvenile aged 13–17 found to have possessed, consumed or sold alcohol or drugs for the first time loses driving privileges for:",
+    "options": [
+      "6 months",
+      "1 year or until age 17, whichever is longer",
+      "2 years or until age 18, whichever is longer",
+      "3 years"
+    ],
+    "correct": 1,
+    "explanation": "First offense: one year or until age 17, whichever is longer. A second offense: two years or until age 18 (manual p. 83)."
+  },
+  {
+    "id": 8,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "As the percentage of alcohol in your blood (BAC) increases, you become:",
+    "options": [
+      "More sober",
+      "More coordinated",
+      "More intoxicated",
+      "More alert"
+    ],
+    "correct": 2,
+    "explanation": "Higher BAC means greater intoxication and impairment (manual chapter review, p. 79)."
+  },
+  {
+    "id": 9,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "Tennessee's Implied Consent Law means:",
+    "options": [
+      "You agree to carry proper insurance when you get a license",
+      "If asked by an officer, you will take a test for alcohol or drug content in your blood",
+      "Traffic laws apply even without signs or markings",
+      "Passengers consent to the driver's speed choices"
+    ],
+    "correct": 1,
+    "explanation": "By driving in Tennessee you have consented to be tested. Refusing after arrest will likely mean a 12-month suspension (manual p. 81)."
+  },
+  {
+    "id": 10,
+    "category": "alcohol",
+    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "q": "Driving while under the influence of drugs carries:",
+    "options": [
+      "A lesser penalty than alcohol",
+      "The same penalty as alcohol",
+      "No penalty if the drug was prescribed",
+      "A warning for a first offense"
+    ],
+    "correct": 1,
+    "explanation": "DUI penalties are the same whether the driver used alcohol or drugs, even prescription or over-the-counter drugs (manual p. 81)."
+  },
+  {
+    "id": 11,
+    "category": "licence",
+    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "q": "If you are not the first at the scene of a crash and your help is not needed, you should:",
+    "options": [
+      "Slow down and watch to calm your nerves",
+      "Stop and look for other vehicles involved",
+      "Drive on and do not interfere with emergency procedures",
+      "Park nearby and take photos"
+    ],
+    "correct": 2,
+    "explanation": "Continue slowly so you do not interfere with police and rescue crews. Crash-gazing causes secondary collisions (manual p. 90)."
+  },
+  {
+    "id": 12,
+    "category": "licence",
+    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "q": "Which type of insurance covers damage you cause to other people?",
+    "options": [
+      "Collision insurance",
+      "Liability insurance",
+      "Uninsured motorist insurance",
+      "Comprehensive insurance"
+    ],
+    "correct": 1,
+    "explanation": "Liability covers damage you cause to others; collision covers your own vehicle; uninsured motorist covers damage caused by uninsured persons (manual p. 88)."
+  },
+  {
+    "id": 13,
+    "category": "licence",
+    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "q": "When a driver license is suspended or revoked, it must be turned in to the Department of Safety within:",
+    "options": [
+      "10 days",
+      "15 days",
+      "20 days",
+      "30 days"
+    ],
+    "correct": 2,
+    "explanation": "Turn it in within 20 days. Failing to surrender it adds a $75 fine (manual p. 85)."
+  },
+  {
+    "id": 14,
+    "category": "licence",
+    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "q": "If you are driving in Tennessee without your driver license with you, you may be fined:",
+    "options": [
+      "Not less than $2 and no more than $50",
+      "Not less than $50 and no more than $100",
+      "$250",
+      "Nothing, if the license is valid"
+    ],
+    "correct": 0,
+    "explanation": "Failing to have your license in your possession is a misdemeanor with a fine of $2 to $50 (manual p. 4)."
+  },
+  {
+    "id": 15,
+    "category": "licence",
+    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "q": "A driver license may be revoked or suspended for:",
+    "options": [
+      "12 or more points within a 12-month period",
+      "Fraudulently altering a driver license",
+      "Both of these",
+      "Neither; only a court can suspend a license"
+    ],
+    "correct": 2,
+    "explanation": "Both are listed grounds for suspension or revocation (manual pp. 85 and 87)."
+  },
+  {
+    "id": 16,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "This permanent yellow sign is called a chevron. What is it used for?",
+    "options": [
+      "To mark a lane closed for construction",
+      "To give extra emphasis and guidance for a change in the road's horizontal direction",
+      "To show a one-way street",
+      "To warn of a merging lane"
+    ],
+    "correct": 1,
+    "explanation": "Chevron signs give added emphasis and guidance for a change in horizontal alignment, such as a sharp curve (manual p. 39).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Yellow chevron alignment sign\"><rect x=\"20\" y=\"10\" width=\"120\" height=\"140\" rx=\"10\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><polygon points=\"50,30 100,80 50,130 72,130 122,80 72,30\" fill=\"#111\"/><\/svg>"
+  },
+  {
+    "id": 17,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "This is the only eight-sided sign on the road. What does it always mean?",
+    "options": [
+      "Slow down and proceed with caution",
+      "There is danger: come to a complete stop",
+      "Yield to traffic on the right",
+      "Stop only if other vehicles are present"
+    ],
+    "correct": 1,
+    "explanation": "The octagon is always red with white letters and always means danger: stop completely, not beyond the crosswalk (manual p. 36).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Red eight-sided sign\"><polygon points=\"47,4 113,4 156,47 156,113 113,156 47,156 4,113 4,47\" fill=\"#C8102E\" stroke=\"#fff\" stroke-width=\"6\"/><polygon points=\"47,4 113,4 156,47 156,113 113,156 47,156 4,113 4,47\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2\"/><text x=\"80\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#fff\" text-anchor=\"middle\">STOP<\/text><\/svg>"
+  },
+  {
+    "id": 18,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "What does this three-sided sign mean?",
+    "options": [
+      "You have the right-of-way at the intersection",
+      "Merge without slowing down",
+      "Slow down and be ready to stop for vehicles approaching on the other roadway",
+      "Railroad crossing ahead"
+    ],
+    "correct": 2,
+    "explanation": "The triangle is a YIELD sign: you are approaching an intersection and must stop and wait if other vehicles are approaching from the right or left (manual p. 36).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Red and white three-sided sign\"><polygon points=\"18,22 142,22 80,132\" fill=\"#fff\" stroke=\"#C8102E\" stroke-width=\"20\" stroke-linejoin=\"round\"/><text x=\"80\" y=\"56\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#C8102E\" text-anchor=\"middle\">YIELD<\/text><\/svg>"
+  },
+  {
+    "id": 19,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "Yellow diamond-shaped signs like this one warn of:",
+    "options": [
+      "Regulations you must obey",
+      "A hazardous or unexpected condition ahead",
+      "Services such as fuel and food",
+      "Construction work only"
+    ],
+    "correct": 1,
+    "explanation": "Diamond-shaped signs warn of hazardous or unexpected conditions and usually call for caution and slower speed. This one warns of an intersection ahead (manual p. 36).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Yellow diamond warning sign with crossroad symbol\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><rect x=\"74\" y=\"30\" width=\"12\" height=\"100\" fill=\"#111\"/><rect x=\"30\" y=\"74\" width=\"100\" height=\"12\" fill=\"#111\"/><\/svg>"
+  },
+  {
+    "id": 20,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "What does the speed on the small plate under this warning sign represent?",
+    "options": [
+      "The legal speed limit",
+      "The minimum speed",
+      "The recommended maximum safe speed for the hazard",
+      "The speed limit for trucks only"
+    ],
+    "correct": 2,
+    "explanation": "An advisory speed plate supplements a warning sign and gives the recommended maximum safe speed, not the legal limit (manual p. 38).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Curve warning sign with small 35 M.P.H. plate below\"><rect x=\"48\" y=\"18\" width=\"64\" height=\"64\" rx=\"6\" transform=\"rotate(45 80 50)\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><path d=\"M72 78 L72 54 Q72 36 90 36 L90 28 L104 42 L90 56 L90 48 Q84 48 84 56 L84 78 Z\" fill=\"#111\"/><rect x=\"50\" y=\"108\" width=\"60\" height=\"46\" rx=\"5\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"80\" y=\"132\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"20\" fill=\"#111\" text-anchor=\"middle\">35<\/text><text x=\"80\" y=\"148\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#111\" text-anchor=\"middle\">M.P.H.<\/text><\/svg>"
+  },
+  {
+    "id": 21,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "Orange signs like this one are used for:",
+    "options": [
+      "Construction and maintenance only",
+      "Tourist and recreation information",
+      "School zones",
+      "Incident management such as crashes"
+    ],
+    "correct": 0,
+    "explanation": "Orange is the background color for construction and maintenance signs and is not used for any other purpose (manual p. 35).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Orange diamond sign reading ROAD WORK AHEAD\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#F47B20\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"80\" y=\"66\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">ROAD<\/text><text x=\"80\" y=\"86\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">WORK<\/text><text x=\"80\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">AHEAD<\/text><\/svg>"
+  },
+  {
+    "id": 22,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "A fluorescent pink (coral) sign like this one is used for:",
+    "options": [
+      "Long-term construction projects",
+      "Shopping districts",
+      "Incident management, such as crashes, wildfires and floods",
+      "Hospital zones"
+    ],
+    "correct": 2,
+    "explanation": "Fluorescent pink (coral) signs are used for incident management traffic control (manual p. 36).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Fluorescent pink diamond sign reading CRASH AHEAD\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#FF6FA8\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"80\" y=\"76\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#111\" text-anchor=\"middle\">CRASH<\/text><text x=\"80\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#111\" text-anchor=\"middle\">AHEAD<\/text><\/svg>"
+  },
+  {
+    "id": 23,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "Cones, drums, barricades, vertical panels and concrete barriers like these are called:",
+    "options": [
+      "Lane guides that let you change lanes freely",
+      "Channeling devices",
+      "Rumble devices",
+      "Detour markers"
+    ],
+    "correct": 1,
+    "explanation": "Channeling devices guide drivers through work zones. Stay in the middle of your lane, obey the posted speed and don't change lanes until clear (manual p. 39).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-label=\"A cone, a drum and a barricade in a work zone\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"160\" fill=\"none\"/><polygon points=\"20,140 36,60 52,140\" fill=\"#F47B20\"/><rect x=\"27\" y=\"92\" width=\"18\" height=\"10\" fill=\"#fff\"/><rect x=\"12\" y=\"138\" width=\"48\" height=\"8\" fill=\"#333\"/><rect x=\"78\" y=\"62\" width=\"44\" height=\"82\" rx=\"6\" fill=\"#F47B20\"/><rect x=\"78\" y=\"76\" width=\"44\" height=\"10\" fill=\"#fff\"/><rect x=\"78\" y=\"100\" width=\"44\" height=\"10\" fill=\"#fff\"/><rect x=\"74\" y=\"140\" width=\"52\" height=\"8\" fill=\"#333\"/><rect x=\"146\" y=\"60\" width=\"84\" height=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M150 60 L164 78 M172 60 L186 78 M194 60 L208 78 M216 60 L228 76\" stroke=\"#F47B20\" stroke-width=\"8\"/><rect x=\"154\" y=\"78\" width=\"6\" height=\"66\" fill=\"#555\"/><rect x=\"216\" y=\"78\" width=\"6\" height=\"66\" fill=\"#555\"/><\/svg>"
+  },
+  {
+    "id": 24,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "Green signs like this one, above or to the right of the road with arrows over the lanes, are:",
+    "options": [
+      "Guide signs on Tennessee interstate highways, showing the lane to use to enter or leave the road",
+      "Signs at the entrance of tourist attractions",
+      "Warnings of a lane closure",
+      "Speed advisory signs"
+    ],
+    "correct": 0,
+    "explanation": "Interstate guide signs are green with white letters; the arrows point to the lane you should be in to enter or leave the road (manual pp. 35 and 40).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 140\" width=\"240\" height=\"140\" aria-label=\"Green overhead guide sign with exit number and down arrows over lanes\"><rect x=\"4\" y=\"10\" width=\"232\" height=\"120\" rx=\"10\" fill=\"#006B3F\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"150\" y=\"2\" width=\"76\" height=\"24\" rx=\"4\" fill=\"#006B3F\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"188\" y=\"20\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\">EXIT 209<\/text><text x=\"120\" y=\"56\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\">Broadway<\/text><text x=\"120\" y=\"80\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\">Downtown<\/text><path d=\"M174 92 l0 26 m-10 -10 l10 12 l10 -12\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/><path d=\"M200 92 l0 26 m-10 -10 l10 12 l10 -12\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/><\/svg>"
+  },
+  {
+    "id": 25,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "At an intersection with a white stop line like this one painted across your lane, where must you stop?",
+    "options": [
+      "On the line",
+      "Past the line, before the crosswalk",
+      "Behind the line",
+      "Wherever you can see cross traffic"
+    ],
+    "correct": 2,
+    "explanation": "White stop lines mark the stopping position. Stop behind the line (manual p. 43).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 200\" width=\"240\" height=\"200\" aria-label=\"Road from above: your car approaching a solid white stop line, with a crosswalk beyond it\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"200\" fill=\"#6B7075\"/><rect x=\"40\" y=\"0\" width=\"160\" height=\"200\" fill=\"#4B4F54\"/><g fill=\"#fff\"><rect x=\"46\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"68\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"90\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"112\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"134\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"156\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"178\" y=\"40\" width=\"12\" height=\"34\"/><\/g><rect x=\"118\" y=\"96\" width=\"4\" height=\"104\" fill=\"#F2C200\"/><rect x=\"124\" y=\"88\" width=\"76\" height=\"9\" fill=\"#fff\"/><rect x=\"142\" y=\"120\" width=\"40\" height=\"62\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"148\" y=\"126\" width=\"28\" height=\"14\" rx=\"3\" fill=\"#BFDBFE\"/><text x=\"120\" y=\"22\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"12\" fill=\"#fff\" text-anchor=\"middle\">cross street<\/text><\/svg>"
+  },
+  {
+    "id": 26,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "What do two solid yellow center lines like these mean?",
+    "options": [
+      "You may pass if no oncoming traffic is in view",
+      "Only the right lane may pass",
+      "You may not cross them from either direction to pass, even with no oncoming traffic",
+      "The road becomes one-way ahead"
+    ],
+    "correct": 2,
+    "explanation": "Two solid yellow lines may not be crossed from either direction, even if no oncoming traffic is in view. You may cross to turn into a driveway or side road when safe (manual p. 42).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-label=\"Two-lane road from above with two solid yellow center lines\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"160\" fill=\"#4B4F54\"/><rect x=\"0\" y=\"72\" width=\"240\" height=\"5\" fill=\"#F2C200\"/><rect x=\"0\" y=\"83\" width=\"240\" height=\"5\" fill=\"#F2C200\"/><rect x=\"0\" y=\"8\" width=\"240\" height=\"4\" fill=\"#fff\"/><rect x=\"0\" y=\"148\" width=\"240\" height=\"4\" fill=\"#fff\"/><rect x=\"40\" y=\"100\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#2563EB\"/><rect x=\"150\" y=\"30\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#9CA3AF\"/><\/svg>"
+  },
+  {
+    "id": 27,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "Your lane is marked like this. What must you do?",
+    "options": [
+      "Go straight or turn left",
+      "Turn left only",
+      "All traffic on the road must turn left",
+      "Use this lane only to pass"
+    ],
+    "correct": 1,
+    "explanation": "A curved arrow with the word ONLY means traffic in that lane must turn in the direction of the arrow (manual p. 43).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 200\" width=\"160\" height=\"200\" aria-label=\"Lane marking: curved left arrow with the word ONLY\"><rect x=\"0\" y=\"0\" width=\"160\" height=\"200\" fill=\"#4B4F54\"/><rect x=\"6\" y=\"0\" width=\"5\" height=\"200\" fill=\"#fff\"/><rect x=\"149\" y=\"0\" width=\"5\" height=\"200\" fill=\"#fff\"/><path d=\"M92 170 L92 96 Q92 66 62 66 L58 66\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\"/><polygon points=\"34,66 62,44 62,88\" fill=\"#fff\"/><text x=\"80\" y=\"34\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"26\" fill=\"#fff\" text-anchor=\"middle\">ONLY<\/text><\/svg>"
+  },
+  {
+    "id": 28,
+    "category": "signs",
+    "catLabel": "🛑 SIGNS & MARKINGS",
+    "q": "What does a steady yellow left arrow like this one mean?",
+    "options": [
+      "Prepare to yield to oncoming traffic",
+      "The protected left turn is about to end",
+      "Both of these",
+      "You may still turn left with priority"
+    ],
+    "correct": 2,
+    "explanation": "A steady yellow arrow means the protected turn is ending, so prepare to yield to oncoming traffic (manual chapter review, p. 41).",
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Traffic signal showing a steady yellow left arrow\"><rect x=\"52\" y=\"4\" width=\"56\" height=\"152\" rx=\"10\" fill=\"#1F2937\"/><circle cx=\"80\" cy=\"30\" r=\"18\" fill=\"#3B1212\"/><circle cx=\"80\" cy=\"80\" r=\"18\" fill=\"#3A3110\"/><circle cx=\"80\" cy=\"130\" r=\"18\" fill=\"#0F2E1C\"/><polygon points=\"66,80 80,68 80,75 94,75 94,85 80,85 80,92\" fill=\"#FFC20E\"/><\/svg>"
+  },
+  {
+    "id": 29,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "When you want to change from one lane to another, you should:",
+    "options": [
+      "Change lanes quickly",
+      "Wait until you are within one car length of the vehicle ahead",
+      "Check mirrors and blind spots, signal, then change lanes gradually and carefully",
+      "Signal only if traffic is heavy"
+    ],
+    "correct": 2,
+    "explanation": "Check mirrors, signal, look over your shoulder, check blind spots, and change lanes gradually and carefully (manual p. 61)."
+  },
+  {
+    "id": 30,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "Driving at night is:",
+    "options": [
+      "Safer because there is less traffic",
+      "More hazardous because your range of visibility is limited by your headlights",
+      "Safer, so you can increase your speed",
+      "No different from daytime driving"
+    ],
+    "correct": 1,
+    "explanation": "Night driving is more hazardous because you can see only as far as your headlights reach (manual p. 74)."
+  },
+  {
+    "id": 31,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "Continuous hard braking on ice and snow often:",
+    "options": [
+      "Helps you stop faster",
+      "Locks the front wheels, causing a loss of steering control",
+      "Keeps the brakes warm so they don't freeze",
+      "Gives the best directional control"
+    ],
+    "correct": 1,
+    "explanation": "Continuous hard braking on snow and ice can lock the front wheels so you lose steering. Keep a safe speed to avoid excessive braking (manual p. 78)."
+  },
+  {
+    "id": 32,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "Antilock brakes (ABS) are designed to:",
+    "options": [
+      "Shorten every stop on any surface",
+      "Overcome a loss of steering control",
+      "Let you pump the brakes faster",
+      "Replace the parking brake"
+    ],
+    "correct": 1,
+    "explanation": "ABS is designed to overcome a loss of steering control. Apply constant, firm pressure to the pedal (manual p. 78)."
+  },
+  {
+    "id": 33,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "The two-second rule for following at a safe distance holds true at:",
+    "options": [
+      "Speeds up to 30 mph",
+      "Speeds up to 55 mph",
+      "Any speed",
+      "Interstate speeds only"
+    ],
+    "correct": 2,
+    "explanation": "The two-second rule holds at any speed. Increase it to at least four seconds in bad weather, at night, on higher-speed interstates or behind a motorcycle (manual p. 49)."
+  },
+  {
+    "id": 34,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "When should you 'cover the brake' (hover your foot over it) rather than rest it on the accelerator?",
+    "options": [
+      "Only on the interstate",
+      "When approaching intersections, signals, crosswalks, school zones, brake lights ahead or heavy slow traffic",
+      "Never; it wears out the brakes",
+      "Only when parking"
+    ],
+    "correct": 1,
+    "explanation": "Covering the brake shortens your response time. Riding the brake (resting your foot on it) is different and wears the brakes (manual p. 48)."
+  },
+  {
+    "id": 35,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "Properly adjusted seat head restraints:",
+    "options": [
+      "Are designed to prevent whiplash if hit from behind",
+      "Should be level with the back of your head",
+      "Both of these",
+      "Are only needed for passengers"
+    ],
+    "correct": 2,
+    "explanation": "Adjust head restraints level with the back of your head; they are designed to prevent whiplash (manual p. 27)."
+  },
+  {
+    "id": 36,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "When adjusting the driver's seat for best posture, your body should be about how far from the steering wheel?",
+    "options": [
+      "6 to 8 inches",
+      "10 to 12 inches",
+      "18 to 24 inches",
+      "As close as possible"
+    ],
+    "correct": 1,
+    "explanation": "Sit upright about 10 to 12 inches back from the steering wheel (manual p. 27)."
+  },
+  {
+    "id": 37,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "You should drive with both hands on the steering wheel at approximately:",
+    "options": [
+      "9 o'clock and 3 o'clock",
+      "11 o'clock and 6 o'clock",
+      "7 o'clock and 5 o'clock",
+      "12 o'clock with one hand"
+    ],
+    "correct": 0,
+    "explanation": "Hold the wheel at about the 9 and 3 o'clock positions (manual p. 28)."
+  },
+  {
+    "id": 38,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "'Defensive driving' means:",
+    "options": [
+      "Driving slowly in the left lane",
+      "Being constantly aware of conditions, planning ahead, anticipating dangers and acting to avoid collisions",
+      "Always yielding to every other vehicle",
+      "Using your horn often"
+    ],
+    "correct": 1,
+    "explanation": "Defensive driving means awareness, planning, anticipating others' errors and taking the right action to avoid a collision (manual p. 93)."
+  },
+  {
+    "id": 39,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "When scanning the road ahead, defensive drivers try to focus their eyes about how far ahead?",
+    "options": [
+      "2 to 3 seconds",
+      "5 seconds",
+      "10 to 15 seconds (about one city block)",
+      "60 seconds"
+    ],
+    "correct": 2,
+    "explanation": "Look 10 to 15 seconds ahead, about one city block (manual p. 93). On interstates, watch 15–20 seconds ahead (p. 69)."
+  },
+  {
+    "id": 40,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "When entering an interstate highway, you should:",
+    "options": [
+      "Stop at the end of the ramp and wait for a gap",
+      "Slow to 25 mph before merging",
+      "Check traffic and use the ramp to increase your speed to match the flow of traffic",
+      "Merge at any speed; interstate traffic must yield"
+    ],
+    "correct": 2,
+    "explanation": "Use the acceleration lane to reach interstate speed and merge smoothly when clear, signaling your move (manual p. 68)."
+  },
+  {
+    "id": 41,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "Interstate driving requires the driver to:",
+    "options": [
+      "Have a complete awareness of higher-speed driving",
+      "Stay constantly alert",
+      "Both of these",
+      "Rely on cruise control"
+    ],
+    "correct": 2,
+    "explanation": "Safe interstate driving demands awareness of higher-speed driving and constant alertness (manual p. 68)."
+  },
+  {
+    "id": 42,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "You plan to leave the interstate. What does the manual advise?",
+    "options": [
+      "Wait until you see the off-ramp, then move over",
+      "Move into the proper exit lane well before the exit; exit signs are usually at least one mile ahead",
+      "Slow down in the travel lane before changing lanes",
+      "Stay in the left lane until the last moment"
+    ],
+    "correct": 1,
+    "explanation": "Move to the proper lane well before your exit, earlier in heavier traffic; signs are usually at least a mile ahead. Keep your speed until the deceleration lane (manual p. 69)."
+  },
+  {
+    "id": 43,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "Emergency crossovers on the interstate may be used by:",
+    "options": [
+      "Anyone who missed their exit",
+      "Drivers turning around when no traffic is present",
+      "Emergency vehicles and highway maintenance crews only",
+      "Trucks only"
+    ],
+    "correct": 2,
+    "explanation": "Crossovers are for emergency vehicles and maintenance crews only. U-turns on interstates are illegal; if you miss an exit, go to the next one (manual p. 59)."
+  },
+  {
+    "id": 44,
+    "category": "technique",
+    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "q": "Most flooding deaths happen because:",
+    "options": [
+      "Of lightning strikes",
+      "Motorists try to drive through flooded roads",
+      "Bridges collapse",
+      "Drivers stay in their cars on high ground"
+    ],
+    "correct": 1,
+    "explanation": "Many flood deaths are motorists who drive into flooded roads. Just six inches of fast-moving water can knock a person off their feet, and vehicles can float (manual p. 76)."
+  },
+  {
+    "id": 45,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "Under Tennessee's safety belt laws, police can stop and cite a driver:",
+    "options": [
+      "If anyone in the front seat is not wearing a safety belt",
+      "If a back-seat passenger under 17 is not belted",
+      "Both of these",
+      "Only after another traffic violation"
+    ],
+    "correct": 2,
+    "explanation": "Belts are required for everyone in the front seat and for back-seat passengers under 17, and officers can stop drivers solely for belt violations (manual p. 31)."
+  },
+  {
+    "id": 46,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "True or false: drivers 18 or older may not hold a handheld phone while moving in a marked school zone with flashers operating, but may use it in hands-free mode.",
+    "options": [
+      "True",
+      "False",
+      "True only before 8 a.m.",
+      "False; phones are allowed below 15 mph"
+    ],
+    "correct": 0,
+    "explanation": "True. The hands-free exception does not apply to drivers under 18 (manual p. 30). Tennessee's Hands Free law also bans holding a phone anywhere while driving."
+  },
+  {
+    "id": 47,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "A child in a child passenger restraint system (car seat) should be:",
+    "options": [
+      "Rear-facing if under 1 year old or weighing less than 20 pounds",
+      "Forward-facing if 1 through 3 years old and over 20 pounds",
+      "Both of these",
+      "Forward-facing from birth"
+    ],
+    "correct": 2,
+    "explanation": "Under 1 or under 20 lb: rear-facing. Ages 1–3 over 20 lb: forward-facing. Ages 4–8 under 4'9\": booster seat (manual p. 31)."
+  },
+  {
+    "id": 48,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "How should a pregnant woman wear her safety belt?",
+    "options": [
+      "Lap belt across the abdomen for comfort",
+      "Lap belt below the abdomen and shoulder belt above the belly",
+      "Shoulder belt under the arm",
+      "She should not wear one"
+    ],
+    "correct": 1,
+    "explanation": "Pregnant women wear the lap belt below the abdomen and the shoulder belt above the belly (manual p. 31)."
+  },
+  {
+    "id": 49,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "The safest place for children 12 and under to ride in a vehicle with air bags is:",
+    "options": [
+      "The front seat",
+      "The back seat",
+      "The bed of a pickup truck",
+      "Anywhere, if belted"
+    ],
+    "correct": 1,
+    "explanation": "Children 12 and under are safest in the back seat (manual p. 33)."
+  },
+  {
+    "id": 50,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "A bicycle ridden at night in Tennessee must have:",
+    "options": [
+      "Only a rear reflector",
+      "A front lamp emitting white light visible from at least 500 feet, plus a red rear reflector or lamp visible from 500 feet when directly in front of a vehicle's lawful upper-beam headlights",
+      "Flashing lights on the pedals",
+      "No lights inside city limits"
+    ],
+    "correct": 1,
+    "explanation": "Front white light visible from at least 500 feet, and either a red reflector or a red lamp visible from 500 feet to the rear when directly in front of lawful upper beams of head lamps (manual p. 106)."
+  },
+  {
+    "id": 51,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "Research shows that two-thirds of car–motorcycle collisions are caused by:",
+    "options": [
+      "The motorcyclist speeding",
+      "The car driver turning in front of the motorcycle",
+      "Bad road surfaces",
+      "Motorcycles lane-splitting"
+    ],
+    "correct": 1,
+    "explanation": "Most are caused by the driver who turned in front of the motorcycle, often without seeing it (manual p. 107)."
+  },
+  {
+    "id": 52,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "When must you yield to a transit (metro) bus?",
+    "options": [
+      "Always, at any time",
+      "When it has signaled and is pulling back onto the road from a bus stop",
+      "Never; buses must wait for a gap",
+      "Only on rural roads"
+    ],
+    "correct": 1,
+    "explanation": "Yield to a transit bus that has signaled and is pulling back into traffic from a bus stop (manual p. 54)."
+  },
+  {
+    "id": 53,
+    "category": "laws",
+    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "q": "What is the fine for not stopping for a stopped school bus with its red lights flashing?",
+    "options": [
+      "$50 to $100",
+      "$100 to $250",
+      "$250 to $1,000",
+      "$5,000"
+    ],
+    "correct": 2,
+    "explanation": "Failing to stop for a school bus loading or unloading carries a fine of $250 to $1,000 (manual p. 51)."
+  }
+];
+
+      /* ========================================================================
+         APPLICATION STATE
+         ======================================================================== */
+      const LETTERS = ['A', 'B', 'C', 'D'];
+      const CATEGORY_META = {
+        'alcohol': { title: '🍺 Alcohol & Drugs', cls: 'cat-most-failed' },
+        'licence': { title: '📄 Crashes, License & Insurance', cls: 'cat-numbers' },
+        'signs': { title: '🛑 Signs & Markings', cls: 'cat-nsw-trap' },
+        'technique': { title: '🚗 Driving Technique', cls: 'cat-corners' },
+        'laws': { title: '⚖️ Laws & Safety Equipment', cls: 'cat-laws' }
+      };
+
+      const state = {
+        mode: 'exam',            // 'exam' | 'prep'
+        order: 'default',        // 'default' | 'random'
+        sectionFilter: 'all',    // 'all' | 'most-failed' | 'nsw-trap' | 'numbers' | 'corners'
+        activeList: QUESTIONS.slice(),
+        answers: {},             // { [questionId]: chosenOptionIndex }
+        examSubmitted: false,
+        showOnlyWrong: false,
+        isRetryWrongSession: false,
+        secondsElapsed: 0,
+        timerInterval: null,
+        shuffleOptions: true,    // randomize answer-choice order (default on)
+        hideOptions: false,      // hide choices until the user reveals them
+        optOrder: {},            // { [questionId]: [original option indices in display order] }
+        revealed: {}             // { [questionId]: true } when choices revealed
+      };
+
+      /* ========================================================================
+         DOM REFERENCES
+         ======================================================================== */
+      const dom = {
+        modeExamBtn: document.getElementById('mode-exam-btn'),
+        modePrepBtn: document.getElementById('mode-prep-btn'),
+        orderDefaultBtn: document.getElementById('order-default-btn'),
+        orderRandomBtn: document.getElementById('order-random-btn'),
+        btnReshuffle: document.getElementById('btn-reshuffle'),
+        btnOpenNav: document.getElementById('btn-open-nav'),
+        btnPrepWrongFilter: document.getElementById('btn-prep-wrong-filter'),
+        btnTopSubmit: document.getElementById('btn-top-submit'),
+        btnDownloadHtml: document.getElementById('btn-download-html'),
+        statusMetrics: document.getElementById('status-metrics'),
+        timerDisplay: document.getElementById('timer-display'),
+        modeBanner: document.getElementById('mode-banner'),
+        sectionTabs: document.getElementById('section-tabs'),
+        scoreReportContainer: document.getElementById('score-report-container'),
+        questionsContainer: document.getElementById('questions-container'),
+        bottomSubmitContainer: document.getElementById('bottom-submit-container'),
+        navModal: document.getElementById('nav-modal'),
+        btnCloseNav: document.getElementById('btn-close-nav'),
+        navGrid: document.getElementById('nav-grid'),
+        confirmModal: document.getElementById('confirm-modal'),
+        confirmMessage: document.getElementById('confirm-modal-message'),
+        btnCloseConfirm: document.getElementById('btn-close-confirm'),
+        btnConfirmCancel: document.getElementById('btn-confirm-cancel'),
+        btnConfirmOk: document.getElementById('btn-confirm-ok'),
+        toast: document.getElementById('toast'),
+        btnShuffleOpts: document.getElementById('btn-shuffle-opts'),
+        btnHideOpts: document.getElementById('btn-hide-opts'),
+        typeSelect: document.getElementById('type-select')
+      };
+
+      /* ========================================================================
+         UTILITIES
+         ======================================================================== */
+      function fisherYatesShuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function randomizedBank(bank) {
+        return fisherYatesShuffle(bank);
+      }
+
+      // Answer-choice display order. Answers are always stored as the ORIGINAL option index.
+      function buildOptionOrders() {
+        state.optOrder = {};
+        QUESTIONS.forEach(q => {
+          const idx = q.options.map((_, i) => i);
+          state.optOrder[q.id] = state.shuffleOptions ? fisherYatesShuffle(idx) : idx;
+        });
+      }
+      function formatTime(totalSeconds) {
+        const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+        return `${mins}:${secs}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        dom.toast.textContent = msg;
+        dom.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => dom.toast.classList.remove('show'), 2600);
+      }
+
+      let confirmCallback = null;
+      function openConfirm(message, onConfirm) {
+        dom.confirmMessage.textContent = message;
+        confirmCallback = onConfirm;
+        dom.confirmModal.classList.add('open');
+      }
+
+      function closeConfirm() {
+        dom.confirmModal.classList.remove('open');
+        confirmCallback = null;
+      }
+
+      function startTimer() {
+        clearInterval(state.timerInterval);
+        state.timerInterval = setInterval(() => {
+          if (state.mode === 'exam' && !state.examSubmitted) {
+            state.secondsElapsed++;
+            dom.timerDisplay.textContent = `⏱️ ${formatTime(state.secondsElapsed)}`;
+          }
+        }, 1000);
+      }
+
+      /* ========================================================================
+         DATA COMPUTATIONS
+         ======================================================================== */
+      function getVisibleQuestions() {
+        let list = state.activeList;
+        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
+          list = list.filter(q => q.category === state.sectionFilter);
+        }
+        if (state.showOnlyWrong) {
+          if (state.mode === 'exam' && state.examSubmitted) {
+            list = list.filter(q => state.answers[q.id] !== q.correct);
+          } else if (state.mode === 'prep') {
+            list = list.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correct);
+          }
+        }
+        return list;
+      }
+
+      // Questions in scope for counters: in Prep mode, the selected category (ignores the Wrong Only filter)
+      function statsScope() {
+        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
+          return state.activeList.filter(q => q.category === state.sectionFilter);
+        }
+        return state.activeList;
+      }
+
+      function computeStats() {
+        const scope = statsScope();
+        const total = scope.length;
+        let answered = 0;
+        let correct = 0;
+        let wrong = 0;
+
+        scope.forEach(q => {
+          const ans = state.answers[q.id];
+          if (ans !== undefined) {
+            answered++;
+            if (ans === q.correct) correct++;
+            else wrong++;
+          }
+        });
+
+        const unanswered = total - answered;
+        const missedInExam = wrong + unanswered;
+        const pct = total > 0 ? Math.floor((correct / total) * 10000) / 100 : 0;
+        return { total, answered, correct, wrong, unanswered, missedInExam, pct };
+      }
+
+      /* ========================================================================
+         RENDERING
+         ======================================================================== */
+      function renderAll() {
+        renderControls();
+        renderModeBanner();
+        renderScoreReport();
+        renderQuestions();
+        renderBottomSubmit();
+      }
+
+      function renderControls() {
+        const stats = computeStats();
+
+        dom.modeExamBtn.classList.toggle('active', state.mode === 'exam');
+        dom.modePrepBtn.classList.toggle('active', state.mode === 'prep');
+        dom.orderDefaultBtn.classList.toggle('active', state.order === 'default');
+        dom.orderRandomBtn.classList.toggle('active', state.order === 'random');
+
+        dom.btnReshuffle.style.display = state.order === 'random' ? 'inline-flex' : 'none';
+        dom.sectionTabs.style.display = (state.mode === 'prep' && !state.isRetryWrongSession) ? 'flex' : 'none';
+        dom.typeSelect.value = state.sectionFilter;
+
+        // Answer-choice settings
+        dom.btnShuffleOpts.setAttribute('aria-pressed', String(state.shuffleOptions));
+        dom.btnShuffleOpts.textContent = `🔀 Shuffle choices: ${state.shuffleOptions ? 'On' : 'Off'}`;
+        dom.btnHideOpts.setAttribute('aria-pressed', String(state.hideOptions));
+        dom.btnHideOpts.textContent = `🙈 Hide choices: ${state.hideOptions ? 'On' : 'Off'}`;
+
+        // Top submit button in Exam Mode
+        if (state.mode === 'exam' && !state.examSubmitted) {
+          dom.btnTopSubmit.style.display = 'inline-flex';
+          dom.btnTopSubmit.textContent = `Submit (${stats.answered}/${stats.total})`;
+        } else {
+          dom.btnTopSubmit.style.display = 'none';
+        }
+
+        // Prep Mode Wrong-Only toggle
+        if (state.mode === 'prep') {
+          dom.btnPrepWrongFilter.style.display = 'inline-flex';
+          dom.btnPrepWrongFilter.textContent = state.showOnlyWrong
+            ? `Show All (${stats.total})`
+            : `❌ Wrong Only (${stats.wrong})`;
+          dom.btnPrepWrongFilter.classList.toggle('active-danger', state.showOnlyWrong);
+        } else {
+          dom.btnPrepWrongFilter.style.display = 'none';
+        }
+
+        // Status metrics strip
+        if (state.mode === 'exam') {
+          if (state.examSubmitted) {
+            dom.statusMetrics.innerHTML = `
+              <span class="metric-pill navy">Score: ${stats.correct} / ${stats.total} (${stats.pct}%)</span>
+              <span class="metric-pill green">✅ Correct: ${stats.correct}</span>
+              <span class="metric-pill red">❌ Wrong/Missed: ${stats.missedInExam}</span>
+            `;
+          } else {
+            dom.statusMetrics.innerHTML = `
+              <span class="metric-pill navy">Answered: ${stats.answered} / ${stats.total}</span>
+              <span class="metric-pill">Remaining: ${stats.unanswered}</span>
+            `;
+          }
+          dom.timerDisplay.style.display = 'inline-flex';
+          dom.timerDisplay.textContent = `⏱️ ${formatTime(state.secondsElapsed)}`;
+        } else {
+          dom.statusMetrics.innerHTML = `
+            <span class="metric-pill green">✅ Correct: ${stats.correct}</span>
+            <span class="metric-pill red">❌ Wrong: ${stats.wrong}</span>
+            <span class="metric-pill">Remaining: ${stats.unanswered}</span>
+          `;
+          dom.timerDisplay.style.display = 'none';
+        }
+      }
+
+      function renderModeBanner() {
+        if (state.mode === 'exam') {
+          const retryNote = state.isRetryWrongSession
+            ? ` <strong>(Focused Retry: ${state.activeList.length} Missed Questions)</strong>`
+            : '';
+          dom.modeBanner.innerHTML = state.examSubmitted
+            ? `<div><strong>🎯 Exam Mode — Graded Paper${retryNote}:</strong> Review your official score card below. Correct answers are marked with <strong>✅</strong> and wrong answers with <strong>❌</strong>.</div>`
+            : `<div><strong>🎯 Exam Mode (Real Test Style)${retryNote}:</strong> Select your answers without hints. Click <strong>Submit &amp; Score Exam</strong> when finished to grade all questions (80% required to pass).</div>`;
+        } else {
+          dom.modeBanner.innerHTML = `
+            <div><strong>✅ Prep / Practice Mode:</strong> Instant feedback! Click any option to immediately see <strong>✅</strong> or <strong>❌</strong> along with the Tennessee Driver Manual explanation.</div>
+            <button type="button" id="btn-reset-prep" class="btn-outline" style="font-size:12.5px; min-height:34px;">🔁 Reset Prep Progress</button>
+          `;
+          const resetBtn = document.getElementById('btn-reset-prep');
+          if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+              openConfirm('Reset all your Prep Mode answers and start fresh?', () => {
+                state.answers = {};
+                state.showOnlyWrong = false;
+                renderAll();
+                showToast('Prep Mode progress reset');
+              });
+            });
+          }
+        }
+      }
+
+      function renderScoreReport() {
+        if (state.mode !== 'exam' || !state.examSubmitted) {
+          dom.scoreReportContainer.innerHTML = '';
+          return;
+        }
+
+        const stats = computeStats();
+        const passed = stats.correct * 5 >= stats.total * 4;
+
+        // Category breakdown
+        const cats = ['alcohol', 'licence', 'signs', 'technique', 'laws'];
+        const breakdownHtml = cats.map(catKey => {
+          const catQs = state.activeList.filter(q => q.category === catKey);
+          if (catQs.length === 0) return '';
+          const catCorrect = catQs.filter(q => state.answers[q.id] === q.correct).length;
+          const catPct = Math.round((catCorrect / catQs.length) * 100);
+          return `
+            <div class="breakdown-item">
+              <div class="breakdown-top">
+                <span>${CATEGORY_META[catKey].title}</span>
+                <span>${catCorrect}/${catQs.length} (${catPct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill ${catPct < 80 ? 'low' : ''}" style="width:${catPct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        dom.scoreReportContainer.innerHTML = `
+          <section class="score-report" aria-label="Official Score Report Card">
+            <div class="score-header">
+              <div>
+                <h2 class="score-title">Official Tennessee Exam Score Report</h2>
+                <div style="font-size:13.5px; color:var(--tn-text-muted); margin-top:2px;">
+                  Time Taken: ${formatTime(state.secondsElapsed)} • Passing Benchmark: 80%
+                </div>
+              </div>
+              <div class="score-badge ${passed ? 'pass' : 'fail'}">
+                ${passed ? 'PASS ✅ (≥80%)' : 'FAIL ❌ (<80%)'}
+              </div>
+            </div>
+
+            <div class="score-summary-grid">
+              <div class="score-stat-box">
+                <div class="score-stat-value">${stats.correct} / ${stats.total}</div>
+                <div class="score-stat-label">Total Score</div>
+              </div>
+              <div class="score-stat-box">
+                <div class="score-stat-value ${passed ? 'green' : 'red'}">${stats.pct}%</div>
+                <div class="score-stat-label">Percentage</div>
+              </div>
+              <div class="score-stat-box">
+                <div class="score-stat-value green">✅ ${stats.correct}</div>
+                <div class="score-stat-label">Correct</div>
+              </div>
+              <div class="score-stat-box">
+                <div class="score-stat-value red">❌ ${stats.missedInExam}</div>
+                <div class="score-stat-label">Wrong / Unanswered</div>
+              </div>
+            </div>
+
+            
+
+            <div class="score-actions">
+              <button type="button" id="btn-filter-all" class="btn-outline ${!state.showOnlyWrong ? 'active-navy' : ''}" style="${!state.showOnlyWrong ? 'background:var(--tn-navy);color:#fff;border-color:var(--tn-navy);' : ''}">
+                Show All (${stats.total})
+              </button>
+              <button type="button" id="btn-filter-wrong" class="btn-outline ${state.showOnlyWrong ? 'active-danger' : ''}">
+                ❌ Show Only Wrong Answers (${stats.missedInExam})
+              </button>
+              ${stats.missedInExam > 0 ? `<button type="button" id="btn-retry-wrong" class="btn-primary">🔄 Retry Wrong Answers Only (${stats.missedInExam})</button>` : ''}
+              <button type="button" id="btn-reset-exam" class="btn-outline">🔁 Reset Full Exam</button>
+            </div>
+          </section>
+        `;
+
+        document.getElementById('btn-filter-all').addEventListener('click', () => {
+          state.showOnlyWrong = false;
+          renderAll();
+        });
+
+        document.getElementById('btn-filter-wrong').addEventListener('click', () => {
+          state.showOnlyWrong = true;
+          renderAll();
+        });
+
+        const retryBtn = document.getElementById('btn-retry-wrong');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            const wrongQs = state.activeList.filter(q => state.answers[q.id] !== q.correct);
+            state.activeList = wrongQs;
+            state.answers = {};
+            state.examSubmitted = false;
+            state.showOnlyWrong = false;
+            state.isRetryWrongSession = true;
+            state.secondsElapsed = 0;
+            renderAll();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`Started focused retry with ${wrongQs.length} missed questions`);
+          });
+        }
+
+        document.getElementById('btn-reset-exam').addEventListener('click', resetFullExam);
+      }
+
+      function renderQuestions() {
+        const visible = getVisibleQuestions();
+
+        if (visible.length === 0) {
+          dom.questionsContainer.innerHTML = `
+            <div class="empty-state">
+              <h3>${state.showOnlyWrong ? '🎉 Zero Wrong Answers!' : 'No Questions to Display'}</h3>
+              <p>${state.showOnlyWrong ? 'You currently have no wrong answers in this view.' : 'Try changing your section filter.'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        visible.forEach(q => {
+          const displayNum = state.activeList.indexOf(q) + 1;
+          const chosen = state.answers[q.id];
+          const isGraded = (state.mode === 'exam' && state.examSubmitted) || (state.mode === 'prep' && chosen !== undefined);
+          const isCorrect = chosen === q.correct;
+
+          const card = document.createElement('article');
+          card.className = 'q-card';
+          card.id = `q-card-${q.id}`;
+
+          if (isGraded) {
+            card.classList.add(isCorrect ? 'graded-correct' : 'graded-wrong');
+          }
+
+          const catMeta = CATEGORY_META[q.category];
+          let statusTagHtml = '';
+          if (isGraded) {
+            if (chosen === undefined) {
+              statusTagHtml = `<span class="q-status-tag wrong">❌ Unanswered</span>`;
+            } else if (isCorrect) {
+              statusTagHtml = `<span class="q-status-tag correct">✅ Correct</span>`;
+            } else {
+              statusTagHtml = `<span class="q-status-tag wrong">❌ Incorrect</span>`;
+            }
+          }
+
+          const resetQHtml = (state.mode === 'prep' && chosen !== undefined)
+            ? `<button type="button" class="btn-reset-q" data-reset-q="${q.id}">Reset Q</button>`
+            : '';
+
+          const order = state.optOrder[q.id] || q.options.map((_, i) => i);
+          const choicesHidden = state.hideOptions && !isGraded && chosen === undefined && !state.revealed[q.id];
+          const optionsHtml = order.map((idx, pos) => {
+            const optText = q.options[idx];
+            let optClass = '';
+            let iconHtml = '';
+
+            if (!isGraded) {
+              if (chosen === idx) optClass = 'selected-neutral';
+            } else {
+              if (idx === q.correct) {
+                optClass = 'opt-correct';
+                iconHtml = '<span class="option-icon" aria-label="Correct answer">✅</span>';
+              } else if (chosen === idx && idx !== q.correct) {
+                optClass = 'opt-wrong';
+                iconHtml = '<span class="option-icon" aria-label="Wrong answer">❌</span>';
+              }
+            }
+
+            return `
+              <button type="button" class="option-btn ${optClass}" data-qid="${q.id}" data-opt="${idx}" ${isGraded ? 'disabled' : ''}>
+                <span class="option-letter">${LETTERS[pos]}</span>
+                <span class="option-text">${optText}</span>
+                ${iconHtml}
+              </button>
+            `;
+          }).join('');
+
+          const explanationHtml = isGraded ? `
+            <div class="explanation-box ${state.mode === 'prep' && q.category === 'nsw-trap' ? 'nsw-callout' : ''}">
+              <span class="explanation-label">${state.mode === 'prep' && q.category === 'nsw-trap' ? '⚠️ NSW vs. TN Manual:' : '📘 TN Manual:'}</span>
+              ${state.mode === 'exam' ? (q.examExplanation || q.explanation) : q.explanation}
+            </div>
+          ` : '';
+
+          card.innerHTML = `
+            <div class="q-meta">
+              <div class="q-meta-left">
+                <span class="q-number">Q${displayNum}</span>
+                ${state.mode === 'prep' ? `<span class="cat-pill ${catMeta.cls}">${q.catLabel}</span>` : ''}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                ${statusTagHtml}
+                ${resetQHtml}
+              </div>
+            </div>
+            <h3 class="q-text">${state.mode === 'exam' ? (q.examQuestion || q.q) : q.q}</h3>
+            ${q.img ? `<div class="q-img">${q.img}</div>` : ''}
+            ${choicesHidden
+              ? `<div class="reveal-box"><span>Think of your answer first, then reveal the choices.</span><button type="button" class="btn-outline" data-reveal-q="${q.id}">👀 Show choices</button></div>`
+              : `<div class="options-grid">${optionsHtml}</div>`}
+            ${explanationHtml}
+          `;
+
+          fragment.appendChild(card);
+        });
+
+        dom.questionsContainer.innerHTML = '';
+        dom.questionsContainer.appendChild(fragment);
+      }
+
+      function renderBottomSubmit() {
+        dom.bottomSubmitContainer.innerHTML = '';
+        return;
+        if (state.mode !== 'exam' || state.examSubmitted) {
+          dom.bottomSubmitContainer.innerHTML = '';
+          return;
+        }
+        const stats = computeStats();
+        dom.bottomSubmitContainer.innerHTML = `
+          <div class="bottom-submit-panel">
+            <p>You have answered <strong>${stats.answered} of ${stats.total}</strong> questions.</p>
+            <button type="button" id="btn-bottom-submit" class="btn-primary btn-submit btn-submit-lg">
+              ✅ Submit &amp; Score Exam
+            </button>
+          </div>
+        `;
+        document.getElementById('btn-bottom-submit').addEventListener('click', handleExamSubmit);
+      }
+
+      function renderNavigator() {
+        dom.navGrid.innerHTML = state.activeList.map((q, idx) => {
+          const ans = state.answers[q.id];
+          let cls = '';
+          if (state.mode === 'exam') {
+            if (state.examSubmitted) {
+              cls = ans === q.correct ? 'correct' : 'wrong';
+            } else if (ans !== undefined) {
+              cls = 'answered';
+            }
+          } else {
+            if (ans !== undefined) {
+              cls = ans === q.correct ? 'correct' : 'wrong';
+            }
+          }
+          return `<button type="button" class="nav-cell ${cls}" data-jump-q="${q.id}">${idx + 1}</button>`;
+        }).join('');
+      }
+
+      /* ========================================================================
+         ACTIONS & EVENT HANDLERS
+         ======================================================================== */
+      function handleExamSubmit() {
+        const stats = computeStats();
+        const finalize = () => {
+          state.examSubmitted = true;
+          state.showOnlyWrong = false;
+          state.sectionFilter = 'all';
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          showToast(`Exam Scored: ${stats.correct}/${stats.total} (${stats.pct}%)`);
+        };
+
+        if (stats.unanswered > 0) {
+          openConfirm(
+            `You still have ${stats.unanswered} unanswered question(s). Unanswered questions will be marked wrong (❌). Submit and score now?`,
+            finalize
+          );
+        } else {
+          finalize();
+        }
+      }
+
+      function resetFullExam() {
+        state.isRetryWrongSession = false;
+        state.activeList = state.order === 'random' ? randomizedBank(QUESTIONS) : QUESTIONS.slice();
+        buildOptionOrders();
+        state.revealed = {};
+        state.answers = {};
+        state.examSubmitted = false;
+        state.showOnlyWrong = false;
+        state.sectionFilter = 'all';
+        state.secondsElapsed = 0;
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('Full quiz reset');
+      }
+
+      // Option clicks & Reset Q clicks (delegated)
+      dom.questionsContainer.addEventListener('click', (e) => {
+        const revealBtn = e.target.closest('[data-reveal-q]');
+        if (revealBtn) {
+          state.revealed[Number(revealBtn.dataset.revealQ)] = true;
+          renderAll();
+          return;
+        }
+        const resetBtn = e.target.closest('[data-reset-q]');
+        if (resetBtn) {
+          const qid = Number(resetBtn.dataset.resetQ);
+          delete state.answers[qid];
+          delete state.revealed[qid];
+          renderAll();
+          return;
+        }
+
+        const optBtn = e.target.closest('.option-btn');
+        if (!optBtn || optBtn.disabled) return;
+
+        const qid = Number(optBtn.dataset.qid);
+        const optIdx = Number(optBtn.dataset.opt);
+        state.answers[qid] = optIdx;
+        renderAll();
+      });
+
+      function changeAttempt(action) {
+        if (Object.keys(state.answers).length || state.examSubmitted) openConfirm('Start a new attempt? Current answers will be cleared.', action);
+        else action();
+      }
+      dom.modeExamBtn.addEventListener('click', () => { if(state.mode !== 'exam') changeAttempt(()=>{state.mode='exam';resetFullExam();}); });
+      dom.modePrepBtn.addEventListener('click', () => { if(state.mode !== 'prep') changeAttempt(()=>{state.mode='prep';resetFullExam();}); });
+      dom.orderDefaultBtn.addEventListener('click', () => { if(state.order !== 'default' || state.isRetryWrongSession) changeAttempt(()=>{state.order='default';resetFullExam();}); });
+      dom.orderRandomBtn.addEventListener('click', () => { if(state.order !== 'random' || state.isRetryWrongSession) changeAttempt(()=>{state.order='random';resetFullExam();}); });
+      dom.btnReshuffle.addEventListener('click', () => changeAttempt(resetFullExam));
+      document.getElementById('fixed-restart').addEventListener('click',()=>changeAttempt(resetFullExam));
+
+      // Section filter tabs
+      dom.typeSelect.addEventListener('change', () => {
+        state.sectionFilter = dom.typeSelect.value;
+        state.showOnlyWrong = false;
+        renderAll();
+      });
+
+      // Answer-choice settings (answers are kept: they are stored by original option)
+      dom.btnShuffleOpts.addEventListener('click', () => {
+        state.shuffleOptions = !state.shuffleOptions;
+        buildOptionOrders();
+        renderAll();
+        showToast(state.shuffleOptions ? 'Answer choices shuffled' : 'Answer choices in original order');
+      });
+      dom.btnHideOpts.addEventListener('click', () => {
+        state.hideOptions = !state.hideOptions;
+        state.revealed = {};
+        renderAll();
+        showToast(state.hideOptions ? 'Choices hidden until you reveal them' : 'Choices shown');
+      });
+
+      // Top submit button
+      dom.btnTopSubmit.addEventListener('click', handleExamSubmit);
+
+      // Prep Mode Wrong-Only toggle
+      dom.btnPrepWrongFilter.addEventListener('click', () => {
+        state.showOnlyWrong = !state.showOnlyWrong;
+        renderAll();
+      });
+
+      // Navigator modal
+      dom.btnOpenNav.addEventListener('click', () => {
+        renderNavigator();
+        dom.navModal.classList.add('open');
+      });
+
+      dom.btnCloseNav.addEventListener('click', () => dom.navModal.classList.remove('open'));
+      dom.navModal.addEventListener('click', (e) => {
+        if (e.target === dom.navModal) dom.navModal.classList.remove('open');
+      });
+
+      dom.navGrid.addEventListener('click', (e) => {
+        const cell = e.target.closest('[data-jump-q]');
+        if (!cell) return;
+        const qid = cell.dataset.jumpQ;
+        dom.navModal.classList.remove('open');
+        // Ensure visible if filtered out
+        let targetEl = document.getElementById(`q-card-${qid}`);
+        if (!targetEl) {
+          state.sectionFilter = 'all';
+          state.showOnlyWrong = false;
+          renderAll();
+          targetEl = document.getElementById(`q-card-${qid}`);
+        }
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+
+      // Confirm modal
+      dom.btnCloseConfirm.addEventListener('click', closeConfirm);
+      dom.btnConfirmCancel.addEventListener('click', closeConfirm);
+      dom.btnConfirmOk.addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeConfirm();
+        if (cb) cb();
+      });
+      dom.confirmModal.addEventListener('click', (e) => {
+        if (e.target === dom.confirmModal) closeConfirm();
+      });
+
+      // Standalone HTML Download
+      dom.btnDownloadHtml.addEventListener('click', () => {
+        try {
+          const blob = new Blob([CLEAN_STANDALONE_HTML], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Tennessee-Driver-Knowledge-Quiz-2.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('⬇️ Downloaded Tennessee-Driver-Knowledge-Quiz-2.html');
+        } catch (err) {
+          showToast('Unable to trigger download in this browser');
+        }
+      });
+
+      /* ========================================================================
+         INITIALIZE
+         ======================================================================== */
+      buildOptionOrders();
+      renderAll();
+      startTimer();
+      const dock=document.querySelector(".sticky-controls");
+      const sizeDock=()=>document.documentElement.style.setProperty("--dock-height",dock.offsetHeight+"px");
+      sizeDock(); if(window.ResizeObserver) new ResizeObserver(sizeDock).observe(dock);
+    })();
+  </script></body></html>

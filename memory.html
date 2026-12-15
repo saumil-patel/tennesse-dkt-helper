@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennessee numbers memory sheet</title>
+<meta name="description" content="A one-page memory sheet with every number from both Tennessee practice quizzes, grouped into patterns with memory hooks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Plan: road-sign look matching the landing page. Each card = one memory pattern: a hook line, then the facts. Two columns on wide screens, one when printed narrow. */
+:root{
+  --bg:#eef0f2; --surface:#ffffff; --ink:#16191d; --muted:#5a636d; --line:#d3d8dd;
+  --accent:#1f6f4a; --hook:#a65a00; --hook-bg:#fff4e5;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14171a;--surface:#1c2024;--ink:#eceff2;--muted:#9aa4ae;--line:#2c333a;--accent:#5cc58f;--hook:#f0a53a;--hook-bg:#2a2214;color-scheme:dark}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 40px}
+header{border-bottom:4px solid var(--accent);padding:22px 0 14px;margin-bottom:18px}
+.back{color:var(--accent);font-weight:600;font-size:14px}
+.kicker{font-family:var(--display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-size:15px;margin:10px 0 0}
+h1{font-family:var(--display);font-weight:700;font-size:42px;line-height:1.05;margin:2px 0 6px;text-wrap:balance}
+.lead{margin:0;color:var(--muted);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:12px 16px 10px;break-inside:avoid}
+.card h2{font-family:var(--display);font-weight:700;font-size:24px;margin:0 0 6px;display:flex;align-items:baseline;gap:10px;text-wrap:balance}
+.card h2 .big{font-size:30px;color:var(--accent);font-variant-numeric:tabular-nums}
+.hook{background:var(--hook-bg);border-left:4px solid var(--hook);padding:7px 10px;margin:0 0 8px;font-size:15px}
+.hook b{color:var(--hook)}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:2px 0}
+.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wide{grid-column:1 / -1}
+footer{margin-top:18px;color:var(--muted);font-size:13px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+@media print{
+  body{background:#fff;font-size:10px;line-height:1.25}
+  .wrap{max-width:none;padding:0}
+  header{padding:0 0 6px;margin-bottom:8px}
+  .back,.lead{display:none}
+  h1{font-size:24px}
+  .grid{gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{padding:5px 8px;border-top-width:3px}
+  .card h2{font-size:15px;margin-bottom:2px}.card h2 .big{font-size:17px}
+  .hook{padding:3px 6px;margin-bottom:3px;font-size:9.5px}
+  .card ul{padding-left:13px}
+  .kicker{margin:0}
+  footer{font-size:9px;margin-top:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="index.html">&larr; Back to home</a>
+  <p class="kicker">Memory sheet &middot; Quiz 1 + Quiz 2</p>
+  <h1>Every number, grouped so it sticks</h1>
+  <p class="lead">Learn the patterns, not the list. Most Tennessee numbers fall into a few families: read each hook aloud once, then cover the facts and recall them.</p>
+</header>
+
+<div class="grid">
+
+  <section class="card">
+    <h2><span class="big">15 &rarr; 20 &rarr; 30 &rarr; 50</span> Parking ladder</h2>
+    <p class="hook"><b>&ldquo;Hot Cats Sit on Tracks.&rdquo;</b> Hydrant, Crosswalk, Signs, Tracks: the bigger the danger, the farther away you park.</p>
+    <ul>
+      <li>Fire <b>H</b>ydrant <span class="n">15 ft</span></li>
+      <li><b>C</b>rosswalk at an intersection <span class="n">20 ft</span></li>
+      <li><b>S</b>top sign, signal or flashing beacon <span class="n">30 ft</span></li>
+      <li>Railroad <b>T</b>racks <span class="n">50 ft</span></li>
+      <li>Fire station driveway: <span class="n">20 ft</span> same side, <span class="n">75 ft</span> across the street (the truck swings wide)</li>
+      <li>Parallel park within <span class="n">18 in</span> of the curb (&ldquo;eighteen-inch parking&rdquo;)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">500</span> The &ldquo;big lights&rdquo; number</h2>
+    <p class="hook"><b>Anything with bright lights or sirens = 500 feet.</b> Picture a fire truck with its lights on, five hundred feet away.</p>
+    <ul>
+      <li>Dim high beams: oncoming car within <span class="n">500 ft</span>, following a car within <span class="n">500 ft</span></li>
+      <li>Never follow a fire truck answering an alarm closer than <span class="n">500 ft</span></li>
+      <li>U-turn only if you can see <span class="n">500 ft</span> each way</li>
+      <li>Bicycle at night: white front lamp visible <span class="n">500 ft</span>; red rear reflector or lamp visible <span class="n">500 ft</span> in a car&rsquo;s high beams</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">30 &middot; 200 &middot; 500</span> Headlights story</h2>
+    <p class="hook"><b>&ldquo;Half an hour, two hundred, five hundred.&rdquo;</b> The sun sets, you wait <b>half an hour</b>, then you need to see <b>200 ft</b>, and you dim at <b>500 ft</b>.</p>
+    <ul>
+      <li>Lights on <span class="n">30 min</span> after sunset until <span class="n">30 min</span> before sunrise</li>
+      <li>Lights on whenever you can&rsquo;t see people or vehicles <span class="n">200 ft</span> ahead (and whenever wipers run constantly)</li>
+      <li>Dim at <span class="n">500 ft</span> (see the 500 card)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">50 &middot; 100</span> Signals and passing</h2>
+    <p class="hook"><b>&ldquo;Fifty to signal, a hundred to pass.&rdquo;</b> Passing is twice as risky, so it gets twice the distance.</p>
+    <ul>
+      <li>Signal continuously at least <span class="n">50 ft</span> before turning or changing lanes</li>
+      <li>Train coming: stop between <span class="n">15</span> and <span class="n">50 ft</span> from the nearest rail (same 15 and 50 as the parking ladder)</li>
+      <li>No passing within <span class="n">100 ft</span> of an intersection or railroad crossing (or a bridge, viaduct or tunnel when your view is blocked)</li>
+      <li>Passing several cars: be back in your lane before <span class="n">100 ft</span> of oncoming traffic</li>
+      <li>Center two-way left-turn lane: travel in it no more than <span class="n">300 ft</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">8 &rarr; 4 &rarr; 2</span> Alcohol (BAC)</h2>
+    <p class="hook"><b>&ldquo;Halve it, then halve it again.&rdquo;</b> Adults <b>.08</b> &rarr; truckers carry more, so half: <b>.04</b> &rarr; under-21s half again: <b>.02</b>.</p>
+    <ul>
+      <li>Age 21+: <span class="n">0.08%</span> &middot; CDL: <span class="n">0.04%</span> &middot; Under 21: <span class="n">0.02%</span></li>
+      <li>Body clears about <span class="n">1 drink per hour</span> (3 beers &asymp; 3 hours)</li>
+      <li>Refuse the test after arrest: <span class="n">1 year</span> (12 months) suspension</li>
+      <li>Drugs, even prescription, carry the <b>same</b> penalty as alcohol</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">48h &rarr; 45d &rarr; 120d</span> DUI jail</h2>
+    <p class="hook"><b>&ldquo;A weekend, a month and a half, then a third of a year.&rdquo;</b> 1st: a 48-hour weekend. 2nd: 45 days. 3rd: 120 days.</p>
+    <ul>
+      <li>1st DUI: <span class="n">48 hours</span> (<span class="n">7 days</span> if BAC 0.20+), license lost <span class="n">1 year</span></li>
+      <li>2nd DUI: <span class="n">45 days</span> minimum, license lost <span class="n">2 years</span></li>
+      <li>3rd DUI: <span class="n">120 days</span> minimum</li>
+      <li>Child under <span class="n">18</span> in the car: add <span class="n">30 days</span> + <span class="n">$1,000</span></li>
+      <li>Teen 13&ndash;17 alcohol/drug offense: <span class="n">1 year</span> or until age <span class="n">17</span>, whichever is longer</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">70 &middot; 55 &middot; 45 &middot; 25</span> Speeds</h2>
+    <p class="hook"><b>Count down the road:</b> interstate <b>70</b> &rarr; highway <b>55</b> &rarr; slowest allowed in the interstate&rsquo;s right lane <b>45</b> &rarr; slow-moving-vehicle triangle <b>25</b> or less. The left lane&rsquo;s minimum matches the highway: <b>55</b>.</p>
+    <ul>
+      <li>Rural interstate max <span class="n">70 mph</span>; unposted state/federal highway <span class="n">55 mph</span></li>
+      <li>Interstate minimum: right lane(s) <span class="n">45</span> under normal conditions; leftmost lane <span class="n">55</span> unless congestion and traffic flow prevent it</li>
+      <li>Orange triangle on the back = vehicle doing <span class="n">25 mph</span> or less</li>
+      <li>Speeding in a school zone = reckless driving + <span class="n">6 points</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">2 &rarr; 4</span> Space and eyes</h2>
+    <p class="hook"><b>&ldquo;Two in the sun, four when it&rsquo;s no fun.&rdquo;</b> Rain, night, fast interstate or a motorcycle ahead doubles your gap.</p>
+    <ul>
+      <li>Following gap <span class="n">2 seconds</span> at any speed; <span class="n">4 seconds</span> in bad weather, at night, on fast interstates, behind motorcycles</li>
+      <li>Look ahead <span class="n">10&ndash;15 s</span> (one city block); <span class="n">15&ndash;20 s</span> on the interstate</li>
+      <li>Pass a cyclist with at least <span class="n">3 ft</span> (&ldquo;three feet for two wheels&rdquo;)</li>
+      <li>Sit <span class="n">10&ndash;12 in</span> from the wheel, hands at <span class="n">9 and 3</span> (a quarter to three)</li>
+      <li>Exit signs are usually placed at least <span class="n">1 mile</span> before the exit</li>
+      <li>Only <span class="n">6 in</span> of fast floodwater can knock a person off their feet</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">10 &rarr; 20 &rarr; 30</span> Days deadlines</h2>
+    <p class="hook"><b>&ldquo;Move, Mess, Migrate.&rdquo;</b> <b>Move</b> house: 10. A <b>mess</b> (crash or suspension): 20. <b>Migrate</b> from another state: 30.</p>
+    <ul>
+      <li>Change of address: tell the Department within <span class="n">10 days</span></li>
+      <li>Crash report: within <span class="n">20 days</span> (injury, death, private damage over <span class="n">$1,500</span>, government property over <span class="n">$400</span>; the 2022 manual still says $400 for all)</li>
+      <li>Suspended/revoked license: turn it in within <span class="n">20 days</span> (or <span class="n">$75</span> fine)</li>
+      <li>New resident: get a Tennessee license within <span class="n">30 days</span></li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">12 / 6</span> Points and tests</h2>
+    <p class="hook"><b>&ldquo;A dozen for adults, half a dozen for kids&rdquo;</b>, both within 12 months. The written test is also &ldquo;8 out of 10&rdquo;: 80%.</p>
+    <ul>
+      <li>Suspension notice: <span class="n">12 points</span> (18+) or <span class="n">6 points</span> (under 18) in <span class="n">12 months</span></li>
+      <li>Knowledge test pass: <span class="n">80%</span> = <span class="n">24 of 30</span></li>
+      <li>Teen path: permit at <span class="n">15</span> &rarr; intermediate at <span class="n">16</span> after <span class="n">180 days</span> and <span class="n">50 hours</span> (<span class="n">10</span> at night)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">1 &rarr; 4&ndash;8 &rarr; 17</span> Kids and belts</h2>
+    <p class="hook"><b>Grow-up story:</b> a baby under <b>1</b> (or under <b>20 lb</b>) faces backward; toddlers <b>1&ndash;3</b> face forward; kids <b>4&ndash;8</b> sit on a booster until they are <b>4&prime;9&Prime;</b> (&ldquo;almost five feet&rdquo;); children <b>12</b> and under are safer in the back; back-seat belts are the law until <b>17</b>.</p>
+    <ul>
+      <li>Rear-facing: under <span class="n">1 year</span> or under <span class="n">20 lb</span></li>
+      <li>Forward-facing: ages <span class="n">1&ndash;3</span> over 20 lb</li>
+      <li>Booster: ages <span class="n">4&ndash;8</span> <b>and</b> under <span class="n">4&prime;9&Prime;</span></li>
+      <li>Children <span class="n">12</span> and under are safer in the back seat (air bags)</li>
+      <li>Back-seat belts required for passengers under <span class="n">17</span>; front seat: everyone</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="big">$</span> Money</h2>
+    <p class="hook"><b>&ldquo;Pocket change, then workers, then kids.&rdquo;</b> Forgetting your license is cheap (<b>$2&ndash;$50</b>); endangering road workers costs <b>$250&ndash;$500</b>; endangering children at a school bus costs up to <b>$1,000</b>.</p>
+    <ul>
+      <li>No license on you: <span class="n">$2&ndash;$50</span> &middot; Not turning in a suspended license: <span class="n">$75</span></li>
+      <li>Work zone speeding with workers present: <span class="n">$250&ndash;$500</span></li>
+      <li>Not stopping for a school bus: <span class="n">$250&ndash;$1,000</span></li>
+      <li>2nd DUI fine: <span class="n">$600&ndash;$3,500</span></li>
+      <li>DUI with a child under 18: extra <span class="n">$1,000</span> (and 30 days)</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>Numbers taken from the answers in Quiz 1 and Quiz 2, which were checked against the Tennessee Comprehensive Driver License Manual (2022) and, where marked in the quizzes, current Tennessee law. Independent study aid, not issued by the State of Tennessee.</footer>
+</div>
+</body>
+</html>
