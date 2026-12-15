@@ -310,6 +310,30 @@
 
     .choice-settings { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
     .btn-setting[aria-pressed="true"] { background: var(--tn-navy); color:#fff; border-color: var(--tn-navy); }
+    .tag-filter { background:#fff; border:1px solid #E2E8F0; border-radius:12px; padding:12px 14px; margin:0 0 16px; display:flex; flex-direction:column; gap:8px; }
+    .tf-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .tf-tags { border-top:1px dashed #E2E8F0; padding-top:8px; }
+    .tf-title { font-weight:700; font-size:14px; color:#0F172A; }
+    .tf-link { background:none; border:0; padding:4px 6px; color:var(--tn-navy); font:inherit; font-size:13.5px; font-weight:600; text-decoration:underline; cursor:pointer; }
+    .tf-summary { margin-left:auto; font-size:13px; color:#475569; }
+    .tf-boxes { display:flex; flex-wrap:wrap; gap:6px 10px; }
+    .chk { display:inline-flex; align-items:center; gap:6px; font-size:14px; padding:5px 10px; border:1px solid #E2E8F0; border-radius:999px; background:#F8FAFC; cursor:pointer; }
+    .chk input { width:16px; height:16px; margin:0; accent-color: var(--tn-navy); }
+    .chk:has(input:checked) { background:#EEF2FF; border-color:#A5B4FC; }
+    .chk-count { color:#64748B; font-size:12.5px; }
+    .tag-pill { display:inline-block; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:999px; margin-left:4px; }
+    .tag-nsw { background: var(--tn-amber-soft); color: var(--tn-amber); }
+    .tag-numbers { background:#E0E7FF; color:#1E40AF; }
+    .topic-signs { background:#FEF3C7; color:#92400E; }
+    .topic-row { background:#DCFCE7; color:#166534; }
+    .topic-turns { background:#E0F2FE; color:#075985; }
+    .topic-speed { background:#EDE9FE; color:#5B21B6; }
+    .topic-passing { background:#FCE7F3; color:#9D174D; }
+    .topic-parking { background:#E0E7FF; color:#3730A3; }
+    .topic-sharing { background:#CCFBF1; color:#115E59; }
+    .topic-hazards { background:#FFEDD5; color:#9A3412; }
+    .topic-alcohol { background:#FEE2E2; color:#991B1B; }
+    .topic-law { background:#F1F5F9; color:#334155; }
     .type-filter { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin: 0 0 16px; font-weight:600; }
     .type-filter select { font: inherit; font-weight:500; padding: 8px 12px; min-height: 40px; border:1px solid #CBD5E1; border-radius:8px; background:#fff; color:#0F172A; }
     .reveal-box { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px; border:1px dashed #94A3B8; border-radius:10px; background:#F8FAFC; color:#475569; font-size:14.5px; }
@@ -981,18 +1005,31 @@
     <!-- Mode Info Banner -->
     <div class="mode-banner" id="mode-banner"></div>
 
-    <!-- Section Quick-Filter Tabs (Visible in Default Order) -->
-    <div class="type-filter" id="section-tabs">
-      <label for="type-select">Question type:</label>
-      <select id="type-select">
-        <option value="all">All 53 questions</option>
-        <option value="alcohol">🍺 Alcohol &amp; Drugs (Q1–10)</option>
-        <option value="licence">📄 Crashes, License &amp; Insurance (Q11–15)</option>
-        <option value="signs">🛑 Signs &amp; Markings (Q16–28)</option>
-        <option value="technique">🚗 Driving Technique (Q29–44)</option>
-        <option value="laws">⚖️ Laws &amp; Safety Equipment (Q45–53)</option>
-      </select>
-    </div>
+    <!-- Prep-mode filter: topics (any of) + optional tag restrictions (all of) -->
+    <section class="tag-filter" id="section-tabs" aria-label="Filter questions">
+      <div class="tf-row">
+        <span class="tf-title">Topics</span>
+        <button type="button" class="tf-link" id="topics-all">Select all</button>
+        <button type="button" class="tf-link" id="topics-none">Clear</button>
+        <span class="tf-summary" id="filter-summary"></span>
+      </div>
+      <div class="tf-boxes">
+          <label class="chk"><input type="checkbox" class="topic-chk" value="signs" checked> 🚦 Signs, signals & markings <span class="chk-count">(13)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="row" checked> 🤝 Right-of-way <span class="chk-count">(1)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="turns" checked> ↪️ Turns & lane use <span class="chk-count">(3)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="speed" checked> ⏱️ Speed & following distance <span class="chk-count">(1)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="sharing" checked> 🚲 Sharing the road <span class="chk-count">(4)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="hazards" checked> ⚠️ Hazards, weather & emergencies <span class="chk-count">(8)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="alcohol" checked> 🍺 Alcohol & drugs <span class="chk-count">(10)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="law" checked> 📄 License, law & safety <span class="chk-count">(13)</span></label>
+      </div>
+      <div class="tf-row tf-tags">
+        <span class="tf-title">Only show questions tagged</span>
+        <div class="tf-boxes">
+          <label class="chk"><input type="checkbox" class="tag-chk" value="numbers"> 🔢 Numbers &amp; limits only <span class="chk-count">(14)</span></label>
+        </div>
+      </div>
+    </section>
 
     <!-- Official Score Report Card (Exam Mode Post-Submit) -->
     <div id="score-report-container"></div>
@@ -1061,7 +1098,7 @@
   {
     "id": 1,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "Under Tennessee's DUI law, a second DUI conviction carries a minimum jail sentence of:",
     "options": [
       "48 hours",
@@ -1070,12 +1107,15 @@
       "45 days"
     ],
     "correct": 3,
-    "explanation": "A second DUI conviction carries 45 days to 11 months 29 days in jail, a $600–$3,500 fine and a 2-year revocation (manual p. 82)."
+    "explanation": "A second DUI conviction carries 45 days to 11 months 29 days in jail, a $600–$3,500 fine and a 2-year revocation (manual p. 82).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 2,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "If you take prescription medication and drink alcohol, it:",
     "options": [
       "Causes no problems if the medication was prescribed by your doctor",
@@ -1084,12 +1124,13 @@
       "Is safe if you wait 30 minutes before driving"
     ],
     "correct": 1,
-    "explanation": "Mixing alcohol with prescription or over-the-counter drugs multiplies the effects, not just adds them, and a prescription is no defense to DUI (manual p. 81)."
+    "explanation": "Mixing alcohol with prescription or over-the-counter drugs multiplies the effects, not just adds them, and a prescription is no defense to DUI (manual p. 81).",
+    "tags": []
   },
   {
     "id": 3,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "Which driving skills are affected by alcohol and/or drugs?",
     "options": [
       "Alertness and concentration only",
@@ -1098,12 +1139,13 @@
       "None, if you feel fine"
     ],
     "correct": 2,
-    "explanation": "Alcohol and drugs impair alertness, concentration, judgment, reaction time and coordination (manual pp. 80–81)."
+    "explanation": "Alcohol and drugs impair alertness, concentration, judgment, reaction time and coordination (manual pp. 80–81).",
+    "tags": []
   },
   {
     "id": 4,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "When taking any medicine, you should:",
     "options": [
       "Consult your doctor about its effects before driving",
@@ -1112,12 +1154,13 @@
       "Drive only if the label does not mention drowsiness"
     ],
     "correct": 2,
-    "explanation": "Discuss with your doctor how a drug affects driving, read labels, and never mix medicine with alcohol (manual p. 81)."
+    "explanation": "Discuss with your doctor how a drug affects driving, read labels, and never mix medicine with alcohol (manual p. 81).",
+    "tags": []
   },
   {
     "id": 5,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "It takes about one hour to cancel the effects of one drink. If you have had three beers in the past hour, about how long until the effects wear off?",
     "options": [
       "One hour",
@@ -1126,12 +1169,15 @@
       "Thirty minutes"
     ],
     "correct": 2,
-    "explanation": "About one hour per drink, so three drinks take about three hours. Coffee or a cold shower does not speed this up (manual p. 83)."
+    "explanation": "About one hour per drink, so three drinks take about three hours. Coffee or a cold shower does not speed this up (manual p. 83).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 6,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "The Drunk Driving Child Protection Act adds penalties for DUI when the driver is accompanied by a child under what age?",
     "options": [
       "13",
@@ -1140,12 +1186,15 @@
       "18"
     ],
     "correct": 3,
-    "explanation": "Added penalties apply when a child under 18 is in the vehicle: at least 30 days in jail and a $1,000 fine, on top of other DUI penalties (manual p. 82)."
+    "explanation": "Added penalties apply when a child under 18 is in the vehicle: at least 30 days in jail and a $1,000 fine, on top of other DUI penalties (manual p. 82).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 7,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "A juvenile aged 13–17 found to have possessed, consumed or sold alcohol or drugs for the first time loses driving privileges for:",
     "options": [
       "6 months",
@@ -1154,12 +1203,15 @@
       "3 years"
     ],
     "correct": 1,
-    "explanation": "First offense: one year or until age 17, whichever is longer. A second offense: two years or until age 18 (manual p. 83)."
+    "explanation": "First offense: one year or until age 17, whichever is longer. A second offense: two years or until age 18 (manual p. 83).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 8,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "As the percentage of alcohol in your blood (BAC) increases, you become:",
     "options": [
       "More sober",
@@ -1168,12 +1220,13 @@
       "More alert"
     ],
     "correct": 2,
-    "explanation": "Higher BAC means greater intoxication and impairment (manual chapter review, p. 79)."
+    "explanation": "Higher BAC means greater intoxication and impairment (manual chapter review, p. 79).",
+    "tags": []
   },
   {
     "id": 9,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "Tennessee's Implied Consent Law means:",
     "options": [
       "You agree to carry proper insurance when you get a license",
@@ -1182,12 +1235,13 @@
       "Passengers consent to the driver's speed choices"
     ],
     "correct": 1,
-    "explanation": "By driving in Tennessee you have consented to be tested. Refusing after arrest will likely mean a 12-month suspension (manual p. 81)."
+    "explanation": "By driving in Tennessee you have consented to be tested. Refusing after arrest will likely mean a 12-month suspension (manual p. 81).",
+    "tags": []
   },
   {
     "id": 10,
     "category": "alcohol",
-    "catLabel": "🍺 ALCOHOL & DRUGS",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "Driving while under the influence of drugs carries:",
     "options": [
       "A lesser penalty than alcohol",
@@ -1196,12 +1250,13 @@
       "A warning for a first offense"
     ],
     "correct": 1,
-    "explanation": "DUI penalties are the same whether the driver used alcohol or drugs, even prescription or over-the-counter drugs (manual p. 81)."
+    "explanation": "DUI penalties are the same whether the driver used alcohol or drugs, even prescription or over-the-counter drugs (manual p. 81).",
+    "tags": []
   },
   {
     "id": 11,
-    "category": "licence",
-    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "If you are not the first at the scene of a crash and your help is not needed, you should:",
     "options": [
       "Slow down and watch to calm your nerves",
@@ -1210,12 +1265,13 @@
       "Park nearby and take photos"
     ],
     "correct": 2,
-    "explanation": "Continue slowly so you do not interfere with police and rescue crews. Crash-gazing causes secondary collisions (manual p. 90)."
+    "explanation": "Continue slowly so you do not interfere with police and rescue crews. Crash-gazing causes secondary collisions (manual p. 90).",
+    "tags": []
   },
   {
     "id": 12,
-    "category": "licence",
-    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "Which type of insurance covers damage you cause to other people?",
     "options": [
       "Collision insurance",
@@ -1224,12 +1280,13 @@
       "Comprehensive insurance"
     ],
     "correct": 1,
-    "explanation": "Liability covers damage you cause to others; collision covers your own vehicle; uninsured motorist covers damage caused by uninsured persons (manual p. 88)."
+    "explanation": "Liability covers damage you cause to others; collision covers your own vehicle; uninsured motorist covers damage caused by uninsured persons (manual p. 88).",
+    "tags": []
   },
   {
     "id": 13,
-    "category": "licence",
-    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "When a driver license is suspended or revoked, it must be turned in to the Department of Safety within:",
     "options": [
       "10 days",
@@ -1238,12 +1295,15 @@
       "30 days"
     ],
     "correct": 2,
-    "explanation": "Turn it in within 20 days. Failing to surrender it adds a $75 fine (manual p. 85)."
+    "explanation": "Turn it in within 20 days. Failing to surrender it adds a $75 fine (manual p. 85).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 14,
-    "category": "licence",
-    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "If you are driving in Tennessee without your driver license with you, you may be fined:",
     "options": [
       "Not less than $2 and no more than $50",
@@ -1252,12 +1312,15 @@
       "Nothing, if the license is valid"
     ],
     "correct": 0,
-    "explanation": "Failing to have your license in your possession is a misdemeanor with a fine of $2 to $50 (manual p. 4)."
+    "explanation": "Failing to have your license in your possession is a misdemeanor with a fine of $2 to $50 (manual p. 4).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 15,
-    "category": "licence",
-    "catLabel": "📄 CRASHES, LICENSE & INSURANCE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "A driver license may be revoked or suspended for:",
     "options": [
       "12 or more points within a 12-month period",
@@ -1266,12 +1329,13 @@
       "Neither; only a court can suspend a license"
     ],
     "correct": 2,
-    "explanation": "Both are listed grounds for suspension or revocation (manual pp. 85 and 87)."
+    "explanation": "Both are listed grounds for suspension or revocation (manual pp. 85 and 87).",
+    "tags": []
   },
   {
     "id": 16,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "This permanent yellow sign is called a chevron. What is it used for?",
     "options": [
       "To mark a lane closed for construction",
@@ -1281,12 +1345,13 @@
     ],
     "correct": 1,
     "explanation": "Chevron signs give added emphasis and guidance for a change in horizontal alignment, such as a sharp curve (manual p. 39).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Yellow chevron alignment sign\"><rect x=\"20\" y=\"10\" width=\"120\" height=\"140\" rx=\"10\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><polygon points=\"50,30 100,80 50,130 72,130 122,80 72,30\" fill=\"#111\"/><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Yellow chevron alignment sign\"><rect x=\"20\" y=\"10\" width=\"120\" height=\"140\" rx=\"10\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><polygon points=\"50,30 100,80 50,130 72,130 122,80 72,30\" fill=\"#111\"/><\/svg>",
+    "tags": []
   },
   {
     "id": 17,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "This is the only eight-sided sign on the road. What does it always mean?",
     "options": [
       "Slow down and proceed with caution",
@@ -1296,12 +1361,13 @@
     ],
     "correct": 1,
     "explanation": "The octagon is always red with white letters and always means danger: stop completely, not beyond the crosswalk (manual p. 36).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Red eight-sided sign\"><polygon points=\"47,4 113,4 156,47 156,113 113,156 47,156 4,113 4,47\" fill=\"#C8102E\" stroke=\"#fff\" stroke-width=\"6\"/><polygon points=\"47,4 113,4 156,47 156,113 113,156 47,156 4,113 4,47\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2\"/><text x=\"80\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#fff\" text-anchor=\"middle\">STOP<\/text><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Red eight-sided sign\"><polygon points=\"47,4 113,4 156,47 156,113 113,156 47,156 4,113 4,47\" fill=\"#C8102E\" stroke=\"#fff\" stroke-width=\"6\"/><polygon points=\"47,4 113,4 156,47 156,113 113,156 47,156 4,113 4,47\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2\"/><text x=\"80\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"44\" fill=\"#fff\" text-anchor=\"middle\">STOP<\/text><\/svg>",
+    "tags": []
   },
   {
     "id": 18,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What does this three-sided sign mean?",
     "options": [
       "You have the right-of-way at the intersection",
@@ -1311,12 +1377,13 @@
     ],
     "correct": 2,
     "explanation": "The triangle is a YIELD sign: you are approaching an intersection and must stop and wait if other vehicles are approaching from the right or left (manual p. 36).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Red and white three-sided sign\"><polygon points=\"18,22 142,22 80,132\" fill=\"#fff\" stroke=\"#C8102E\" stroke-width=\"20\" stroke-linejoin=\"round\"/><text x=\"80\" y=\"56\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#C8102E\" text-anchor=\"middle\">YIELD<\/text><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Red and white three-sided sign\"><polygon points=\"18,22 142,22 80,132\" fill=\"#fff\" stroke=\"#C8102E\" stroke-width=\"20\" stroke-linejoin=\"round\"/><text x=\"80\" y=\"56\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#C8102E\" text-anchor=\"middle\">YIELD<\/text><\/svg>",
+    "tags": []
   },
   {
     "id": 19,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "Yellow diamond-shaped signs like this one warn of:",
     "options": [
       "Regulations you must obey",
@@ -1326,12 +1393,13 @@
     ],
     "correct": 1,
     "explanation": "Diamond-shaped signs warn of hazardous or unexpected conditions and usually call for caution and slower speed. This one warns of an intersection ahead (manual p. 36).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Yellow diamond warning sign with crossroad symbol\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><rect x=\"74\" y=\"30\" width=\"12\" height=\"100\" fill=\"#111\"/><rect x=\"30\" y=\"74\" width=\"100\" height=\"12\" fill=\"#111\"/><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Yellow diamond warning sign with crossroad symbol\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><rect x=\"74\" y=\"30\" width=\"12\" height=\"100\" fill=\"#111\"/><rect x=\"30\" y=\"74\" width=\"100\" height=\"12\" fill=\"#111\"/><\/svg>",
+    "tags": []
   },
   {
     "id": 20,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What does the speed on the small plate under this warning sign represent?",
     "options": [
       "The legal speed limit",
@@ -1341,12 +1409,13 @@
     ],
     "correct": 2,
     "explanation": "An advisory speed plate supplements a warning sign and gives the recommended maximum safe speed, not the legal limit (manual p. 38).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Curve warning sign with small 35 M.P.H. plate below\"><rect x=\"48\" y=\"18\" width=\"64\" height=\"64\" rx=\"6\" transform=\"rotate(45 80 50)\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><path d=\"M72 78 L72 54 Q72 36 90 36 L90 28 L104 42 L90 56 L90 48 Q84 48 84 56 L84 78 Z\" fill=\"#111\"/><rect x=\"50\" y=\"108\" width=\"60\" height=\"46\" rx=\"5\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"80\" y=\"132\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"20\" fill=\"#111\" text-anchor=\"middle\">35<\/text><text x=\"80\" y=\"148\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#111\" text-anchor=\"middle\">M.P.H.<\/text><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Curve warning sign with small 35 M.P.H. plate below\"><rect x=\"48\" y=\"18\" width=\"64\" height=\"64\" rx=\"6\" transform=\"rotate(45 80 50)\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"4\"/><path d=\"M72 78 L72 54 Q72 36 90 36 L90 28 L104 42 L90 56 L90 48 Q84 48 84 56 L84 78 Z\" fill=\"#111\"/><rect x=\"50\" y=\"108\" width=\"60\" height=\"46\" rx=\"5\" fill=\"#FFD200\" stroke=\"#111\" stroke-width=\"3\"/><text x=\"80\" y=\"132\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"20\" fill=\"#111\" text-anchor=\"middle\">35<\/text><text x=\"80\" y=\"148\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"12\" fill=\"#111\" text-anchor=\"middle\">M.P.H.<\/text><\/svg>",
+    "tags": []
   },
   {
     "id": 21,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "Orange signs like this one are used for:",
     "options": [
       "Construction and maintenance only",
@@ -1356,12 +1425,13 @@
     ],
     "correct": 0,
     "explanation": "Orange is the background color for construction and maintenance signs and is not used for any other purpose (manual p. 35).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Orange diamond sign reading ROAD WORK AHEAD\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#F47B20\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"80\" y=\"66\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">ROAD<\/text><text x=\"80\" y=\"86\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">WORK<\/text><text x=\"80\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">AHEAD<\/text><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Orange diamond sign reading ROAD WORK AHEAD\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#F47B20\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"80\" y=\"66\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">ROAD<\/text><text x=\"80\" y=\"86\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">WORK<\/text><text x=\"80\" y=\"106\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"17\" fill=\"#111\" text-anchor=\"middle\">AHEAD<\/text><\/svg>",
+    "tags": []
   },
   {
     "id": 22,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "A fluorescent pink (coral) sign like this one is used for:",
     "options": [
       "Long-term construction projects",
@@ -1371,12 +1441,13 @@
     ],
     "correct": 2,
     "explanation": "Fluorescent pink (coral) signs are used for incident management traffic control (manual p. 36).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Fluorescent pink diamond sign reading CRASH AHEAD\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#FF6FA8\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"80\" y=\"76\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#111\" text-anchor=\"middle\">CRASH<\/text><text x=\"80\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#111\" text-anchor=\"middle\">AHEAD<\/text><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Fluorescent pink diamond sign reading CRASH AHEAD\"><rect x=\"33\" y=\"33\" width=\"94\" height=\"94\" rx=\"8\" transform=\"rotate(45 80 80)\" fill=\"#FF6FA8\" stroke=\"#111\" stroke-width=\"4\"/><text x=\"80\" y=\"76\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#111\" text-anchor=\"middle\">CRASH<\/text><text x=\"80\" y=\"96\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"15\" fill=\"#111\" text-anchor=\"middle\">AHEAD<\/text><\/svg>",
+    "tags": []
   },
   {
     "id": 23,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "Cones, drums, barricades, vertical panels and concrete barriers like these are called:",
     "options": [
       "Lane guides that let you change lanes freely",
@@ -1386,12 +1457,13 @@
     ],
     "correct": 1,
     "explanation": "Channeling devices guide drivers through work zones. Stay in the middle of your lane, obey the posted speed and don't change lanes until clear (manual p. 39).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-label=\"A cone, a drum and a barricade in a work zone\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"160\" fill=\"none\"/><polygon points=\"20,140 36,60 52,140\" fill=\"#F47B20\"/><rect x=\"27\" y=\"92\" width=\"18\" height=\"10\" fill=\"#fff\"/><rect x=\"12\" y=\"138\" width=\"48\" height=\"8\" fill=\"#333\"/><rect x=\"78\" y=\"62\" width=\"44\" height=\"82\" rx=\"6\" fill=\"#F47B20\"/><rect x=\"78\" y=\"76\" width=\"44\" height=\"10\" fill=\"#fff\"/><rect x=\"78\" y=\"100\" width=\"44\" height=\"10\" fill=\"#fff\"/><rect x=\"74\" y=\"140\" width=\"52\" height=\"8\" fill=\"#333\"/><rect x=\"146\" y=\"60\" width=\"84\" height=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M150 60 L164 78 M172 60 L186 78 M194 60 L208 78 M216 60 L228 76\" stroke=\"#F47B20\" stroke-width=\"8\"/><rect x=\"154\" y=\"78\" width=\"6\" height=\"66\" fill=\"#555\"/><rect x=\"216\" y=\"78\" width=\"6\" height=\"66\" fill=\"#555\"/><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-label=\"A cone, a drum and a barricade in a work zone\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"160\" fill=\"none\"/><polygon points=\"20,140 36,60 52,140\" fill=\"#F47B20\"/><rect x=\"27\" y=\"92\" width=\"18\" height=\"10\" fill=\"#fff\"/><rect x=\"12\" y=\"138\" width=\"48\" height=\"8\" fill=\"#333\"/><rect x=\"78\" y=\"62\" width=\"44\" height=\"82\" rx=\"6\" fill=\"#F47B20\"/><rect x=\"78\" y=\"76\" width=\"44\" height=\"10\" fill=\"#fff\"/><rect x=\"78\" y=\"100\" width=\"44\" height=\"10\" fill=\"#fff\"/><rect x=\"74\" y=\"140\" width=\"52\" height=\"8\" fill=\"#333\"/><rect x=\"146\" y=\"60\" width=\"84\" height=\"18\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><path d=\"M150 60 L164 78 M172 60 L186 78 M194 60 L208 78 M216 60 L228 76\" stroke=\"#F47B20\" stroke-width=\"8\"/><rect x=\"154\" y=\"78\" width=\"6\" height=\"66\" fill=\"#555\"/><rect x=\"216\" y=\"78\" width=\"6\" height=\"66\" fill=\"#555\"/><\/svg>",
+    "tags": []
   },
   {
     "id": 24,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "Green signs like this one, above or to the right of the road with arrows over the lanes, are:",
     "options": [
       "Guide signs on Tennessee interstate highways, showing the lane to use to enter or leave the road",
@@ -1401,12 +1473,13 @@
     ],
     "correct": 0,
     "explanation": "Interstate guide signs are green with white letters; the arrows point to the lane you should be in to enter or leave the road (manual pp. 35 and 40).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 140\" width=\"240\" height=\"140\" aria-label=\"Green overhead guide sign with exit number and down arrows over lanes\"><rect x=\"4\" y=\"10\" width=\"232\" height=\"120\" rx=\"10\" fill=\"#006B3F\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"150\" y=\"2\" width=\"76\" height=\"24\" rx=\"4\" fill=\"#006B3F\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"188\" y=\"20\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\">EXIT 209<\/text><text x=\"120\" y=\"56\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\">Broadway<\/text><text x=\"120\" y=\"80\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\">Downtown<\/text><path d=\"M174 92 l0 26 m-10 -10 l10 12 l10 -12\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/><path d=\"M200 92 l0 26 m-10 -10 l10 12 l10 -12\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 140\" width=\"240\" height=\"140\" aria-label=\"Green overhead guide sign with exit number and down arrows over lanes\"><rect x=\"4\" y=\"10\" width=\"232\" height=\"120\" rx=\"10\" fill=\"#006B3F\" stroke=\"#fff\" stroke-width=\"4\"/><rect x=\"150\" y=\"2\" width=\"76\" height=\"24\" rx=\"4\" fill=\"#006B3F\" stroke=\"#fff\" stroke-width=\"3\"/><text x=\"188\" y=\"20\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#fff\" text-anchor=\"middle\">EXIT 209<\/text><text x=\"120\" y=\"56\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\">Broadway<\/text><text x=\"120\" y=\"80\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"16\" fill=\"#fff\" text-anchor=\"middle\">Downtown<\/text><path d=\"M174 92 l0 26 m-10 -10 l10 12 l10 -12\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/><path d=\"M200 92 l0 26 m-10 -10 l10 12 l10 -12\" stroke=\"#fff\" stroke-width=\"5\" fill=\"none\"/><\/svg>",
+    "tags": []
   },
   {
     "id": 25,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "At an intersection with a white stop line like this one painted across your lane, where must you stop?",
     "options": [
       "On the line",
@@ -1416,12 +1489,13 @@
     ],
     "correct": 2,
     "explanation": "White stop lines mark the stopping position. Stop behind the line (manual p. 43).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 200\" width=\"240\" height=\"200\" aria-label=\"Road from above: your car approaching a solid white stop line, with a crosswalk beyond it\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"200\" fill=\"#6B7075\"/><rect x=\"40\" y=\"0\" width=\"160\" height=\"200\" fill=\"#4B4F54\"/><g fill=\"#fff\"><rect x=\"46\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"68\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"90\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"112\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"134\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"156\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"178\" y=\"40\" width=\"12\" height=\"34\"/><\/g><rect x=\"118\" y=\"96\" width=\"4\" height=\"104\" fill=\"#F2C200\"/><rect x=\"124\" y=\"88\" width=\"76\" height=\"9\" fill=\"#fff\"/><rect x=\"142\" y=\"120\" width=\"40\" height=\"62\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"148\" y=\"126\" width=\"28\" height=\"14\" rx=\"3\" fill=\"#BFDBFE\"/><text x=\"120\" y=\"22\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"12\" fill=\"#fff\" text-anchor=\"middle\">cross street<\/text><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 200\" width=\"240\" height=\"200\" aria-label=\"Road from above: your car approaching a solid white stop line, with a crosswalk beyond it\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"200\" fill=\"#6B7075\"/><rect x=\"40\" y=\"0\" width=\"160\" height=\"200\" fill=\"#4B4F54\"/><g fill=\"#fff\"><rect x=\"46\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"68\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"90\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"112\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"134\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"156\" y=\"40\" width=\"12\" height=\"34\"/><rect x=\"178\" y=\"40\" width=\"12\" height=\"34\"/><\/g><rect x=\"118\" y=\"96\" width=\"4\" height=\"104\" fill=\"#F2C200\"/><rect x=\"124\" y=\"88\" width=\"76\" height=\"9\" fill=\"#fff\"/><rect x=\"142\" y=\"120\" width=\"40\" height=\"62\" rx=\"8\" fill=\"#2563EB\"/><rect x=\"148\" y=\"126\" width=\"28\" height=\"14\" rx=\"3\" fill=\"#BFDBFE\"/><text x=\"120\" y=\"22\" font-family=\"Arial,Helvetica,sans-serif\" font-size=\"12\" fill=\"#fff\" text-anchor=\"middle\">cross street<\/text><\/svg>",
+    "tags": []
   },
   {
     "id": 26,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What do two solid yellow center lines like these mean?",
     "options": [
       "You may pass if no oncoming traffic is in view",
@@ -1431,12 +1505,13 @@
     ],
     "correct": 2,
     "explanation": "Two solid yellow lines may not be crossed from either direction, even if no oncoming traffic is in view. You may cross to turn into a driveway or side road when safe (manual p. 42).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-label=\"Two-lane road from above with two solid yellow center lines\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"160\" fill=\"#4B4F54\"/><rect x=\"0\" y=\"72\" width=\"240\" height=\"5\" fill=\"#F2C200\"/><rect x=\"0\" y=\"83\" width=\"240\" height=\"5\" fill=\"#F2C200\"/><rect x=\"0\" y=\"8\" width=\"240\" height=\"4\" fill=\"#fff\"/><rect x=\"0\" y=\"148\" width=\"240\" height=\"4\" fill=\"#fff\"/><rect x=\"40\" y=\"100\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#2563EB\"/><rect x=\"150\" y=\"30\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#9CA3AF\"/><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-label=\"Two-lane road from above with two solid yellow center lines\"><rect x=\"0\" y=\"0\" width=\"240\" height=\"160\" fill=\"#4B4F54\"/><rect x=\"0\" y=\"72\" width=\"240\" height=\"5\" fill=\"#F2C200\"/><rect x=\"0\" y=\"83\" width=\"240\" height=\"5\" fill=\"#F2C200\"/><rect x=\"0\" y=\"8\" width=\"240\" height=\"4\" fill=\"#fff\"/><rect x=\"0\" y=\"148\" width=\"240\" height=\"4\" fill=\"#fff\"/><rect x=\"40\" y=\"100\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#2563EB\"/><rect x=\"150\" y=\"30\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#9CA3AF\"/><\/svg>",
+    "tags": []
   },
   {
     "id": 27,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "Your lane is marked like this. What must you do?",
     "options": [
       "Go straight or turn left",
@@ -1446,12 +1521,13 @@
     ],
     "correct": 1,
     "explanation": "A curved arrow with the word ONLY means traffic in that lane must turn in the direction of the arrow (manual p. 43).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 200\" width=\"160\" height=\"200\" aria-label=\"Lane marking: curved left arrow with the word ONLY\"><rect x=\"0\" y=\"0\" width=\"160\" height=\"200\" fill=\"#4B4F54\"/><rect x=\"6\" y=\"0\" width=\"5\" height=\"200\" fill=\"#fff\"/><rect x=\"149\" y=\"0\" width=\"5\" height=\"200\" fill=\"#fff\"/><path d=\"M92 170 L92 96 Q92 66 62 66 L58 66\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\"/><polygon points=\"34,66 62,44 62,88\" fill=\"#fff\"/><text x=\"80\" y=\"34\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"26\" fill=\"#fff\" text-anchor=\"middle\">ONLY<\/text><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 200\" width=\"160\" height=\"200\" aria-label=\"Lane marking: curved left arrow with the word ONLY\"><rect x=\"0\" y=\"0\" width=\"160\" height=\"200\" fill=\"#4B4F54\"/><rect x=\"6\" y=\"0\" width=\"5\" height=\"200\" fill=\"#fff\"/><rect x=\"149\" y=\"0\" width=\"5\" height=\"200\" fill=\"#fff\"/><path d=\"M92 170 L92 96 Q92 66 62 66 L58 66\" stroke=\"#fff\" stroke-width=\"12\" fill=\"none\"/><polygon points=\"34,66 62,44 62,88\" fill=\"#fff\"/><text x=\"80\" y=\"34\" font-family=\"Arial,Helvetica,sans-serif\" font-weight=\"700\" font-size=\"26\" fill=\"#fff\" text-anchor=\"middle\">ONLY<\/text><\/svg>",
+    "tags": []
   },
   {
     "id": 28,
     "category": "signs",
-    "catLabel": "🛑 SIGNS & MARKINGS",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What does a steady yellow left arrow like this one mean?",
     "options": [
       "Prepare to yield to oncoming traffic",
@@ -1461,12 +1537,13 @@
     ],
     "correct": 2,
     "explanation": "A steady yellow arrow means the protected turn is ending, so prepare to yield to oncoming traffic (manual chapter review, p. 41).",
-    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Traffic signal showing a steady yellow left arrow\"><rect x=\"52\" y=\"4\" width=\"56\" height=\"152\" rx=\"10\" fill=\"#1F2937\"/><circle cx=\"80\" cy=\"30\" r=\"18\" fill=\"#3B1212\"/><circle cx=\"80\" cy=\"80\" r=\"18\" fill=\"#3A3110\"/><circle cx=\"80\" cy=\"130\" r=\"18\" fill=\"#0F2E1C\"/><polygon points=\"66,80 80,68 80,75 94,75 94,85 80,85 80,92\" fill=\"#FFC20E\"/><\/svg>"
+    "img": "<svg xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" viewBox=\"0 0 160 160\" width=\"160\" height=\"160\" aria-label=\"Traffic signal showing a steady yellow left arrow\"><rect x=\"52\" y=\"4\" width=\"56\" height=\"152\" rx=\"10\" fill=\"#1F2937\"/><circle cx=\"80\" cy=\"30\" r=\"18\" fill=\"#3B1212\"/><circle cx=\"80\" cy=\"80\" r=\"18\" fill=\"#3A3110\"/><circle cx=\"80\" cy=\"130\" r=\"18\" fill=\"#0F2E1C\"/><polygon points=\"66,80 80,68 80,75 94,75 94,85 80,85 80,92\" fill=\"#FFC20E\"/><\/svg>",
+    "tags": []
   },
   {
     "id": 29,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "When you want to change from one lane to another, you should:",
     "options": [
       "Change lanes quickly",
@@ -1475,12 +1552,13 @@
       "Signal only if traffic is heavy"
     ],
     "correct": 2,
-    "explanation": "Check mirrors, signal, look over your shoulder, check blind spots, and change lanes gradually and carefully (manual p. 61)."
+    "explanation": "Check mirrors, signal, look over your shoulder, check blind spots, and change lanes gradually and carefully (manual p. 61).",
+    "tags": []
   },
   {
     "id": 30,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Driving at night is:",
     "options": [
       "Safer because there is less traffic",
@@ -1489,12 +1567,13 @@
       "No different from daytime driving"
     ],
     "correct": 1,
-    "explanation": "Night driving is more hazardous because you can see only as far as your headlights reach (manual p. 74)."
+    "explanation": "Night driving is more hazardous because you can see only as far as your headlights reach (manual p. 74).",
+    "tags": []
   },
   {
     "id": 31,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Continuous hard braking on ice and snow often:",
     "options": [
       "Helps you stop faster",
@@ -1503,12 +1582,13 @@
       "Gives the best directional control"
     ],
     "correct": 1,
-    "explanation": "Continuous hard braking on snow and ice can lock the front wheels so you lose steering. Keep a safe speed to avoid excessive braking (manual p. 78)."
+    "explanation": "Continuous hard braking on snow and ice can lock the front wheels so you lose steering. Keep a safe speed to avoid excessive braking (manual p. 78).",
+    "tags": []
   },
   {
     "id": 32,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Antilock brakes (ABS) are designed to:",
     "options": [
       "Shorten every stop on any surface",
@@ -1517,12 +1597,13 @@
       "Replace the parking brake"
     ],
     "correct": 1,
-    "explanation": "ABS is designed to overcome a loss of steering control. Apply constant, firm pressure to the pedal (manual p. 78)."
+    "explanation": "ABS is designed to overcome a loss of steering control. Apply constant, firm pressure to the pedal (manual p. 78).",
+    "tags": []
   },
   {
     "id": 33,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "The two-second rule for following at a safe distance holds true at:",
     "options": [
       "Speeds up to 30 mph",
@@ -1531,12 +1612,13 @@
       "Interstate speeds only"
     ],
     "correct": 2,
-    "explanation": "The two-second rule holds at any speed. Increase it to at least four seconds in bad weather, at night, on higher-speed interstates or behind a motorcycle (manual p. 49)."
+    "explanation": "The two-second rule holds at any speed. Increase it to at least four seconds in bad weather, at night, on higher-speed interstates or behind a motorcycle (manual p. 49).",
+    "tags": []
   },
   {
     "id": 34,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "When should you 'cover the brake' (hover your foot over it) rather than rest it on the accelerator?",
     "options": [
       "Only on the interstate",
@@ -1545,12 +1627,13 @@
       "Only when parking"
     ],
     "correct": 1,
-    "explanation": "Covering the brake shortens your response time. Riding the brake (resting your foot on it) is different and wears the brakes (manual p. 48)."
+    "explanation": "Covering the brake shortens your response time. Riding the brake (resting your foot on it) is different and wears the brakes (manual p. 48).",
+    "tags": []
   },
   {
     "id": 35,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "Properly adjusted seat head restraints:",
     "options": [
       "Are designed to prevent whiplash if hit from behind",
@@ -1559,12 +1642,13 @@
       "Are only needed for passengers"
     ],
     "correct": 2,
-    "explanation": "Adjust head restraints level with the back of your head; they are designed to prevent whiplash (manual p. 27)."
+    "explanation": "Adjust head restraints level with the back of your head; they are designed to prevent whiplash (manual p. 27).",
+    "tags": []
   },
   {
     "id": 36,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "When adjusting the driver's seat for best posture, your body should be about how far from the steering wheel?",
     "options": [
       "6 to 8 inches",
@@ -1573,12 +1657,15 @@
       "As close as possible"
     ],
     "correct": 1,
-    "explanation": "Sit upright about 10 to 12 inches back from the steering wheel (manual p. 27)."
+    "explanation": "Sit upright about 10 to 12 inches back from the steering wheel (manual p. 27).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 37,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "You should drive with both hands on the steering wheel at approximately:",
     "options": [
       "9 o'clock and 3 o'clock",
@@ -1587,12 +1674,15 @@
       "12 o'clock with one hand"
     ],
     "correct": 0,
-    "explanation": "Hold the wheel at about the 9 and 3 o'clock positions (manual p. 28)."
+    "explanation": "Hold the wheel at about the 9 and 3 o'clock positions (manual p. 28).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 38,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "'Defensive driving' means:",
     "options": [
       "Driving slowly in the left lane",
@@ -1601,12 +1691,13 @@
       "Using your horn often"
     ],
     "correct": 1,
-    "explanation": "Defensive driving means awareness, planning, anticipating others' errors and taking the right action to avoid a collision (manual p. 93)."
+    "explanation": "Defensive driving means awareness, planning, anticipating others' errors and taking the right action to avoid a collision (manual p. 93).",
+    "tags": []
   },
   {
     "id": 39,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "When scanning the road ahead, defensive drivers try to focus their eyes about how far ahead?",
     "options": [
       "2 to 3 seconds",
@@ -1615,12 +1706,15 @@
       "60 seconds"
     ],
     "correct": 2,
-    "explanation": "Look 10 to 15 seconds ahead, about one city block (manual p. 93). On interstates, watch 15–20 seconds ahead (p. 69)."
+    "explanation": "Look 10 to 15 seconds ahead, about one city block (manual p. 93). On interstates, watch 15–20 seconds ahead (p. 69).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 40,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "When entering an interstate highway, you should:",
     "options": [
       "Stop at the end of the ramp and wait for a gap",
@@ -1629,12 +1723,13 @@
       "Merge at any speed; interstate traffic must yield"
     ],
     "correct": 2,
-    "explanation": "Use the acceleration lane to reach interstate speed and merge smoothly when clear, signaling your move (manual p. 68)."
+    "explanation": "Use the acceleration lane to reach interstate speed and merge smoothly when clear, signaling your move (manual p. 68).",
+    "tags": []
   },
   {
     "id": 41,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Interstate driving requires the driver to:",
     "options": [
       "Have a complete awareness of higher-speed driving",
@@ -1643,12 +1738,13 @@
       "Rely on cruise control"
     ],
     "correct": 2,
-    "explanation": "Safe interstate driving demands awareness of higher-speed driving and constant alertness (manual p. 68)."
+    "explanation": "Safe interstate driving demands awareness of higher-speed driving and constant alertness (manual p. 68).",
+    "tags": []
   },
   {
     "id": 42,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "You plan to leave the interstate. What does the manual advise?",
     "options": [
       "Wait until you see the off-ramp, then move over",
@@ -1657,12 +1753,15 @@
       "Stay in the left lane until the last moment"
     ],
     "correct": 1,
-    "explanation": "Move to the proper lane well before your exit, earlier in heavier traffic; signs are usually at least a mile ahead. Keep your speed until the deceleration lane (manual p. 69)."
+    "explanation": "Move to the proper lane well before your exit, earlier in heavier traffic; signs are usually at least a mile ahead. Keep your speed until the deceleration lane (manual p. 69).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 43,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "Emergency crossovers on the interstate may be used by:",
     "options": [
       "Anyone who missed their exit",
@@ -1671,12 +1770,13 @@
       "Trucks only"
     ],
     "correct": 2,
-    "explanation": "Crossovers are for emergency vehicles and maintenance crews only. U-turns on interstates are illegal; if you miss an exit, go to the next one (manual p. 59)."
+    "explanation": "Crossovers are for emergency vehicles and maintenance crews only. U-turns on interstates are illegal; if you miss an exit, go to the next one (manual p. 59).",
+    "tags": []
   },
   {
     "id": 44,
-    "category": "technique",
-    "catLabel": "🚗 DRIVING TECHNIQUE",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Most flooding deaths happen because:",
     "options": [
       "Of lightning strikes",
@@ -1685,12 +1785,13 @@
       "Drivers stay in their cars on high ground"
     ],
     "correct": 1,
-    "explanation": "Many flood deaths are motorists who drive into flooded roads. Just six inches of fast-moving water can knock a person off their feet, and vehicles can float (manual p. 76)."
+    "explanation": "Many flood deaths are motorists who drive into flooded roads. Just six inches of fast-moving water can knock a person off their feet, and vehicles can float (manual p. 76).",
+    "tags": []
   },
   {
     "id": 45,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "Under Tennessee's safety belt laws, police can stop and cite a driver:",
     "options": [
       "If anyone in the front seat is not wearing a safety belt",
@@ -1699,12 +1800,13 @@
       "Only after another traffic violation"
     ],
     "correct": 2,
-    "explanation": "Belts are required for everyone in the front seat and for back-seat passengers under 17, and officers can stop drivers solely for belt violations (manual p. 31)."
+    "explanation": "Belts are required for everyone in the front seat and for back-seat passengers under 17, and officers can stop drivers solely for belt violations (manual p. 31).",
+    "tags": []
   },
   {
     "id": 46,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "True or false: drivers 18 or older may not hold a handheld phone while moving in a marked school zone with flashers operating, but may use it in hands-free mode.",
     "options": [
       "True",
@@ -1713,12 +1815,13 @@
       "False; phones are allowed below 15 mph"
     ],
     "correct": 0,
-    "explanation": "True. The hands-free exception does not apply to drivers under 18 (manual p. 30). Tennessee's Hands Free law also bans holding a phone anywhere while driving."
+    "explanation": "True. The hands-free exception does not apply to drivers under 18 (manual p. 30). Tennessee's Hands Free law also bans holding a phone anywhere while driving.",
+    "tags": []
   },
   {
     "id": 47,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "A child in a child passenger restraint system (car seat) should be:",
     "options": [
       "Rear-facing if under 1 year old or weighing less than 20 pounds",
@@ -1727,12 +1830,15 @@
       "Forward-facing from birth"
     ],
     "correct": 2,
-    "explanation": "Under 1 or under 20 lb: rear-facing. Ages 1–3 over 20 lb: forward-facing. Ages 4–8 under 4'9\": booster seat (manual p. 31)."
+    "explanation": "Under 1 or under 20 lb: rear-facing. Ages 1–3 over 20 lb: forward-facing. Ages 4–8 under 4'9\": booster seat (manual p. 31).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 48,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "How should a pregnant woman wear her safety belt?",
     "options": [
       "Lap belt across the abdomen for comfort",
@@ -1741,12 +1847,13 @@
       "She should not wear one"
     ],
     "correct": 1,
-    "explanation": "Pregnant women wear the lap belt below the abdomen and the shoulder belt above the belly (manual p. 31)."
+    "explanation": "Pregnant women wear the lap belt below the abdomen and the shoulder belt above the belly (manual p. 31).",
+    "tags": []
   },
   {
     "id": 49,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "The safest place for children 12 and under to ride in a vehicle with air bags is:",
     "options": [
       "The front seat",
@@ -1755,12 +1862,15 @@
       "Anywhere, if belted"
     ],
     "correct": 1,
-    "explanation": "Children 12 and under are safest in the back seat (manual p. 33)."
+    "explanation": "Children 12 and under are safest in the back seat (manual p. 33).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 50,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "A bicycle ridden at night in Tennessee must have:",
     "options": [
       "Only a rear reflector",
@@ -1769,12 +1879,15 @@
       "No lights inside city limits"
     ],
     "correct": 1,
-    "explanation": "Front white light visible from at least 500 feet, and either a red reflector or a red lamp visible from 500 feet to the rear when directly in front of lawful upper beams of head lamps (manual p. 106)."
+    "explanation": "Front white light visible from at least 500 feet, and either a red reflector or a red lamp visible from 500 feet to the rear when directly in front of lawful upper beams of head lamps (manual p. 106).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 51,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "Research shows that two-thirds of car–motorcycle collisions are caused by:",
     "options": [
       "The motorcyclist speeding",
@@ -1783,12 +1896,13 @@
       "Motorcycles lane-splitting"
     ],
     "correct": 1,
-    "explanation": "Most are caused by the driver who turned in front of the motorcycle, often without seeing it (manual p. 107)."
+    "explanation": "Most are caused by the driver who turned in front of the motorcycle, often without seeing it (manual p. 107).",
+    "tags": []
   },
   {
     "id": 52,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "When must you yield to a transit (metro) bus?",
     "options": [
       "Always, at any time",
@@ -1797,12 +1911,13 @@
       "Only on rural roads"
     ],
     "correct": 1,
-    "explanation": "Yield to a transit bus that has signaled and is pulling back into traffic from a bus stop (manual p. 54)."
+    "explanation": "Yield to a transit bus that has signaled and is pulling back into traffic from a bus stop (manual p. 54).",
+    "tags": []
   },
   {
     "id": 53,
-    "category": "laws",
-    "catLabel": "⚖️ LAWS & SAFETY EQUIPMENT",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "What is the fine for not stopping for a stopped school bus with its red lights flashing?",
     "options": [
       "$50 to $100",
@@ -1811,7 +1926,10 @@
       "$5,000"
     ],
     "correct": 2,
-    "explanation": "Failing to stop for a school bus loading or unloading carries a fine of $250 to $1,000 (manual p. 51)."
+    "explanation": "Failing to stop for a school bus loading or unloading carries a fine of $250 to $1,000 (manual p. 51).",
+    "tags": [
+      "numbers"
+    ]
   }
 ];
 
@@ -1820,17 +1938,28 @@
          ======================================================================== */
       const LETTERS = ['A', 'B', 'C', 'D'];
       const CATEGORY_META = {
-        'alcohol': { title: '🍺 Alcohol & Drugs', cls: 'cat-most-failed' },
-        'licence': { title: '📄 Crashes, License & Insurance', cls: 'cat-numbers' },
-        'signs': { title: '🛑 Signs & Markings', cls: 'cat-nsw-trap' },
-        'technique': { title: '🚗 Driving Technique', cls: 'cat-corners' },
-        'laws': { title: '⚖️ Laws & Safety Equipment', cls: 'cat-laws' }
+        'signs': { title: '🚦 Signs, signals & markings', cls: 'topic-signs' },
+        'row': { title: '🤝 Right-of-way', cls: 'topic-row' },
+        'turns': { title: '↪️ Turns & lane use', cls: 'topic-turns' },
+        'speed': { title: '⏱️ Speed & following distance', cls: 'topic-speed' },
+        'passing': { title: '🚗 Passing', cls: 'topic-passing' },
+        'parking': { title: '🅿️ Parking', cls: 'topic-parking' },
+        'sharing': { title: '🚲 Sharing the road', cls: 'topic-sharing' },
+        'hazards': { title: '⚠️ Hazards, weather & emergencies', cls: 'topic-hazards' },
+        'alcohol': { title: '🍺 Alcohol & drugs', cls: 'topic-alcohol' },
+        'law': { title: '📄 License, law & safety', cls: 'topic-law' }
       };
+      const TAG_META = {
+        nsw: { title: '🇦🇺 NSW trap', cls: 'tag-nsw' },
+        numbers: { title: '🔢 Numbers', cls: 'tag-numbers' }
+      };
+      const ALL_TOPICS = ["signs", "row", "turns", "speed", "sharing", "hazards", "alcohol", "law"];
 
       const state = {
         mode: 'exam',            // 'exam' | 'prep'
         order: 'default',        // 'default' | 'random'
-        sectionFilter: 'all',    // 'all' | 'most-failed' | 'nsw-trap' | 'numbers' | 'corners'
+        topicFilter: new Set(ALL_TOPICS), // Prep mode: show questions in ANY selected topic
+        tagFilter: new Set(),             // Prep mode: AND each selected tag (empty = no restriction)
         activeList: QUESTIONS.slice(),
         answers: {},             // { [questionId]: chosenOptionIndex }
         examSubmitted: false,
@@ -1875,7 +2004,9 @@
         toast: document.getElementById('toast'),
         btnShuffleOpts: document.getElementById('btn-shuffle-opts'),
         btnHideOpts: document.getElementById('btn-hide-opts'),
-        typeSelect: document.getElementById('type-select')
+        topicChks: Array.from(document.querySelectorAll('.topic-chk')),
+        tagChks: Array.from(document.querySelectorAll('.tag-chk')),
+        filterSummary: document.getElementById('filter-summary')
       };
 
       /* ========================================================================
@@ -1941,10 +2072,27 @@
       /* ========================================================================
          DATA COMPUTATIONS
          ======================================================================== */
+      function filterOn() {
+        return state.mode === 'prep' && !state.isRetryWrongSession;
+      }
+      function matchesFilter(q) {
+        if (!state.topicFilter.has(q.category)) return false;
+        for (const t of state.tagFilter) { if (!(q.tags || []).includes(t)) return false; }
+        return true;
+      }
+      // NSW labels and NSW-specific hints appear only when "NSW traps only" is ticked in Prep mode
+      function nswView() {
+        return filterOn() && state.tagFilter.has('nsw');
+      }
+      function resetFilters() {
+        state.topicFilter = new Set(ALL_TOPICS);
+        state.tagFilter = new Set();
+      }
+
       function getVisibleQuestions() {
         let list = state.activeList;
-        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
-          list = list.filter(q => q.category === state.sectionFilter);
+        if (filterOn()) {
+          list = list.filter(matchesFilter);
         }
         if (state.showOnlyWrong) {
           if (state.mode === 'exam' && state.examSubmitted) {
@@ -1956,10 +2104,10 @@
         return list;
       }
 
-      // Questions in scope for counters: in Prep mode, the selected category (ignores the Wrong Only filter)
+      // Questions in scope for counters: in Prep mode, the selected topics/tags (ignores the Wrong Only filter)
       function statsScope() {
-        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
-          return state.activeList.filter(q => q.category === state.sectionFilter);
+        if (filterOn()) {
+          return state.activeList.filter(matchesFilter);
         }
         return state.activeList;
       }
@@ -2007,7 +2155,12 @@
 
         dom.btnReshuffle.style.display = state.order === 'random' ? 'inline-flex' : 'none';
         dom.sectionTabs.style.display = (state.mode === 'prep' && !state.isRetryWrongSession) ? 'flex' : 'none';
-        dom.typeSelect.value = state.sectionFilter;
+        dom.topicChks.forEach(c => { c.checked = state.topicFilter.has(c.value); });
+        dom.tagChks.forEach(c => { c.checked = state.tagFilter.has(c.value); });
+        if (dom.filterSummary) {
+          const n = state.activeList.filter(matchesFilter).length;
+          dom.filterSummary.textContent = `Showing ${n} of ${state.activeList.length}`;
+        }
 
         // Answer-choice settings
         dom.btnShuffleOpts.setAttribute('aria-pressed', String(state.shuffleOptions));
@@ -2097,7 +2250,7 @@
         const passed = stats.correct * 5 >= stats.total * 4;
 
         // Category breakdown
-        const cats = ['alcohol', 'licence', 'signs', 'technique', 'laws'];
+        const cats = ALL_TOPICS;
         const breakdownHtml = cats.map(catKey => {
           const catQs = state.activeList.filter(q => q.category === catKey);
           if (catQs.length === 0) return '';
@@ -2149,7 +2302,8 @@
               </div>
             </div>
 
-            
+            <h3 style="font-size:15px; margin:18px 0 10px;">Score by topic</h3>
+            <div class="breakdown-grid">${breakdownHtml}</div>
 
             <div class="score-actions">
               <button type="button" id="btn-filter-all" class="btn-outline ${!state.showOnlyWrong ? 'active-navy' : ''}" style="${!state.showOnlyWrong ? 'background:var(--tn-navy);color:#fff;border-color:var(--tn-navy);' : ''}">
@@ -2267,9 +2421,9 @@
           }).join('');
 
           const explanationHtml = isGraded ? `
-            <div class="explanation-box ${state.mode === 'prep' && q.category === 'nsw-trap' ? 'nsw-callout' : ''}">
-              <span class="explanation-label">${state.mode === 'prep' && q.category === 'nsw-trap' ? '⚠️ NSW vs. TN Manual:' : '📘 TN Manual:'}</span>
-              ${state.mode === 'exam' ? (q.examExplanation || q.explanation) : q.explanation}
+            <div class="explanation-box ${nswView() && (q.tags || []).includes('nsw') ? 'nsw-callout' : ''}">
+              <span class="explanation-label">${nswView() && (q.tags || []).includes('nsw') ? '⚠️ NSW vs. TN Manual:' : '📘 TN Manual:'}</span>
+              ${nswView() ? q.explanation : (q.examExplanation || q.explanation)}
             </div>
           ` : '';
 
@@ -2277,14 +2431,14 @@
             <div class="q-meta">
               <div class="q-meta-left">
                 <span class="q-number">Q${displayNum}</span>
-                ${state.mode === 'prep' ? `<span class="cat-pill ${catMeta.cls}">${q.catLabel}</span>` : ''}
+                ${state.mode === 'prep' ? `<span class="cat-pill ${catMeta.cls}">${q.catLabel}</span>${(q.tags || []).filter(t => t !== 'nsw' || nswView()).map(t => `<span class="tag-pill ${TAG_META[t].cls}">${TAG_META[t].title}</span>`).join('')}` : ''}
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 ${statusTagHtml}
                 ${resetQHtml}
               </div>
             </div>
-            <h3 class="q-text">${state.mode === 'exam' ? (q.examQuestion || q.q) : q.q}</h3>
+            <h3 class="q-text">${nswView() ? q.q : (q.examQuestion || q.q)}</h3>
             ${q.img ? `<div class="q-img">${q.img}</div>` : ''}
             ${choicesHidden
               ? `<div class="reveal-box"><span>Think of your answer first, then reveal the choices.</span><button type="button" class="btn-outline" data-reveal-q="${q.id}">👀 Show choices</button></div>`
@@ -2345,7 +2499,7 @@
         const finalize = () => {
           state.examSubmitted = true;
           state.showOnlyWrong = false;
-          state.sectionFilter = 'all';
+          resetFilters();
           renderAll();
           window.scrollTo({ top: 0, behavior: 'smooth' });
           showToast(`Exam Scored: ${stats.correct}/${stats.total} (${stats.pct}%)`);
@@ -2369,7 +2523,7 @@
         state.answers = {};
         state.examSubmitted = false;
         state.showOnlyWrong = false;
-        state.sectionFilter = 'all';
+        resetFilters();
         state.secondsElapsed = 0;
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2414,10 +2568,21 @@
       document.getElementById('fixed-restart').addEventListener('click',()=>changeAttempt(resetFullExam));
 
       // Section filter tabs
-      dom.typeSelect.addEventListener('change', () => {
-        state.sectionFilter = dom.typeSelect.value;
+      dom.topicChks.forEach(c => c.addEventListener('change', () => {
+        if (c.checked) state.topicFilter.add(c.value); else state.topicFilter.delete(c.value);
         state.showOnlyWrong = false;
         renderAll();
+      }));
+      dom.tagChks.forEach(c => c.addEventListener('change', () => {
+        if (c.checked) state.tagFilter.add(c.value); else state.tagFilter.delete(c.value);
+        state.showOnlyWrong = false;
+        renderAll();
+      }));
+      document.getElementById('topics-all').addEventListener('click', () => {
+        state.topicFilter = new Set(ALL_TOPICS); state.showOnlyWrong = false; renderAll();
+      });
+      document.getElementById('topics-none').addEventListener('click', () => {
+        state.topicFilter = new Set(); state.showOnlyWrong = false; renderAll();
       });
 
       // Answer-choice settings (answers are kept: they are stored by original option)
@@ -2462,7 +2627,7 @@
         // Ensure visible if filtered out
         let targetEl = document.getElementById(`q-card-${qid}`);
         if (!targetEl) {
-          state.sectionFilter = 'all';
+          resetFilters();
           state.showOnlyWrong = false;
           renderAll();
           targetEl = document.getElementById(`q-card-${qid}`);

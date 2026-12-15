@@ -2,7 +2,7 @@
 <html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tennessee Driver Knowledge Test — Top 106 Official-Style Question Paper</title>
+  <title>Tennessee Driver Knowledge Test — Top 104 Official-Style Question Paper</title>
   <style>
     /* ==========================================================================
        DESIGN TOKENS & RESET (100% STANDALONE - ZERO EXTERNAL DEPENDENCIES)
@@ -310,6 +310,30 @@
 
     .choice-settings { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
     .btn-setting[aria-pressed="true"] { background: var(--tn-navy); color:#fff; border-color: var(--tn-navy); }
+    .tag-filter { background:#fff; border:1px solid #E2E8F0; border-radius:12px; padding:12px 14px; margin:0 0 16px; display:flex; flex-direction:column; gap:8px; }
+    .tf-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .tf-tags { border-top:1px dashed #E2E8F0; padding-top:8px; }
+    .tf-title { font-weight:700; font-size:14px; color:#0F172A; }
+    .tf-link { background:none; border:0; padding:4px 6px; color:var(--tn-navy); font:inherit; font-size:13.5px; font-weight:600; text-decoration:underline; cursor:pointer; }
+    .tf-summary { margin-left:auto; font-size:13px; color:#475569; }
+    .tf-boxes { display:flex; flex-wrap:wrap; gap:6px 10px; }
+    .chk { display:inline-flex; align-items:center; gap:6px; font-size:14px; padding:5px 10px; border:1px solid #E2E8F0; border-radius:999px; background:#F8FAFC; cursor:pointer; }
+    .chk input { width:16px; height:16px; margin:0; accent-color: var(--tn-navy); }
+    .chk:has(input:checked) { background:#EEF2FF; border-color:#A5B4FC; }
+    .chk-count { color:#64748B; font-size:12.5px; }
+    .tag-pill { display:inline-block; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:999px; margin-left:4px; }
+    .tag-nsw { background: var(--tn-amber-soft); color: var(--tn-amber); }
+    .tag-numbers { background:#E0E7FF; color:#1E40AF; }
+    .topic-signs { background:#FEF3C7; color:#92400E; }
+    .topic-row { background:#DCFCE7; color:#166534; }
+    .topic-turns { background:#E0F2FE; color:#075985; }
+    .topic-speed { background:#EDE9FE; color:#5B21B6; }
+    .topic-passing { background:#FCE7F3; color:#9D174D; }
+    .topic-parking { background:#E0E7FF; color:#3730A3; }
+    .topic-sharing { background:#CCFBF1; color:#115E59; }
+    .topic-hazards { background:#FFEDD5; color:#9A3412; }
+    .topic-alcohol { background:#FEE2E2; color:#991B1B; }
+    .topic-law { background:#F1F5F9; color:#334155; }
     .type-filter { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin: 0 0 16px; font-weight:600; }
     .type-filter select { font: inherit; font-weight:500; padding: 8px 12px; min-height: 40px; border:1px solid #CBD5E1; border-radius:8px; background:#fff; color:#0F172A; }
     .reveal-box { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding:14px 16px; border:1px dashed #94A3B8; border-radius:10px; background:#F8FAFC; color:#475569; font-size:14.5px; }
@@ -922,8 +946,8 @@
       <div class="banner-title-group">
         <a href="index.html" style="display:inline-block;margin-bottom:8px;color:inherit;font-size:14px;text-decoration:underline">&larr; Back to home</a>
         <div class="banner-eyebrow">STATE OF TENNESSEE — CLASS D DRIVER KNOWLEDGE EXAM SIMULATOR</div>
-        <h1 class="banner-title">Tennessee Driver Knowledge Test — Top 106 Official-Style Question Paper</h1>
-        <p class="banner-subtitle">106 Questions • Passing Benchmark: 80% (85/106) • Offline-Ready Standalone Paper</p><p class="banner-subtitle">Independent practice material; difficulty labels are estimates, not official failure statistics.</p>
+        <h1 class="banner-title">Tennessee Driver Knowledge Test — Top 104 Official-Style Question Paper</h1>
+        <p class="banner-subtitle">104 Questions • Passing Benchmark: 80% (84/104) • Offline-Ready Standalone Paper</p><p class="banner-subtitle">Independent practice material; difficulty labels are estimates, not official failure statistics.</p>
       </div>
       <button type="button" id="btn-download-html" class="btn-download" title="Download a clean, offline-ready copy of this test">
         ⬇️ Download Standalone HTML
@@ -978,17 +1002,34 @@
     <!-- Mode Info Banner -->
     <div class="mode-banner" id="mode-banner"></div>
 
-    <!-- Section Quick-Filter Tabs (Visible in Default Order) -->
-    <div class="type-filter" id="section-tabs">
-      <label for="type-select">Question type:</label>
-      <select id="type-select">
-        <option value="all">All 106 questions</option>
-        <option value="most-failed">🔥 Hardest / Most failed (Q1–25)</option>
-        <option value="nsw-trap">🇦🇺 NSW driver traps (Q26–50)</option>
-        <option value="numbers">🔢 Numbers &amp; limits (Q51–75)</option>
-        <option value="corners">↪️ Corners &amp; turns (Q76–106)</option>
-      </select>
-    </div>
+    <!-- Prep-mode filter: topics (any of) + optional tag restrictions (all of) -->
+    <section class="tag-filter" id="section-tabs" aria-label="Filter questions">
+      <div class="tf-row">
+        <span class="tf-title">Topics</span>
+        <button type="button" class="tf-link" id="topics-all">Select all</button>
+        <button type="button" class="tf-link" id="topics-none">Clear</button>
+        <span class="tf-summary" id="filter-summary"></span>
+      </div>
+      <div class="tf-boxes">
+          <label class="chk"><input type="checkbox" class="topic-chk" value="signs" checked> 🚦 Signs, signals & markings <span class="chk-count">(12)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="row" checked> 🤝 Right-of-way <span class="chk-count">(13)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="turns" checked> ↪️ Turns & lane use <span class="chk-count">(15)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="speed" checked> ⏱️ Speed & following distance <span class="chk-count">(8)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="passing" checked> 🚗 Passing <span class="chk-count">(5)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="parking" checked> 🅿️ Parking <span class="chk-count">(8)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="sharing" checked> 🚲 Sharing the road <span class="chk-count">(13)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="hazards" checked> ⚠️ Hazards, weather & emergencies <span class="chk-count">(16)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="alcohol" checked> 🍺 Alcohol & drugs <span class="chk-count">(4)</span></label>
+          <label class="chk"><input type="checkbox" class="topic-chk" value="law" checked> 📄 License, law & safety <span class="chk-count">(10)</span></label>
+      </div>
+      <div class="tf-row tf-tags">
+        <span class="tf-title">Only show questions tagged</span>
+        <div class="tf-boxes">
+          <label class="chk"><input type="checkbox" class="tag-chk" value="nsw"> 🇦🇺 NSW traps only <span class="chk-count">(26)</span></label>
+          <label class="chk"><input type="checkbox" class="tag-chk" value="numbers"> 🔢 Numbers &amp; limits only <span class="chk-count">(34)</span></label>
+        </div>
+      </div>
+    </section>
 
     <!-- Official Score Report Card (Exam Mode Post-Submit) -->
     <div id="score-report-container"></div>
@@ -1051,13 +1092,13 @@
       const CLEAN_STANDALONE_HTML = '<!DOCTYPE html>\n' + cleanDoc.outerHTML;
 
       /* ========================================================================
-         COMPLETE 106-QUESTION BANK (OFFICIAL-STYLE PRACTICE QUESTIONS)
+         COMPLETE 104-QUESTION BANK (OFFICIAL-STYLE PRACTICE QUESTIONS)
          ======================================================================== */
       const QUESTIONS = [
   {
     "id": 1,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "passing",
+    "catLabel": "🚗 Passing",
     "q": "What does a solid yellow centerline on your side of the roadway mean?",
     "options": [
       "May cross freely to pass slower vehicles whenever clear",
@@ -1066,12 +1107,13 @@
       "May use the left lane for emergency parking only"
     ],
     "correct": 1,
-    "explanation": "Yellow centerlines separate opposing traffic. A broken line on your side permits passing when safe; a solid line on your side prohibits passing. Double solid yellow prohibits passing in both directions."
+    "explanation": "Yellow centerlines separate opposing traffic. A broken line on your side permits passing when safe; a solid line on your side prohibits passing. Double solid yellow prohibits passing in both directions.",
+    "tags": []
   },
   {
     "id": 2,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "When are you legally allowed to drive in a lane marked with a white diamond and an \"HOV 2+\" sign during restricted hours?",
     "options": [
       "Only when driving a hybrid or electric car alone",
@@ -1080,12 +1122,15 @@
       "Anytime you are traveling above 55 mph"
     ],
     "correct": 1,
-    "explanation": "HOV 2+ requires at least two occupants in the vehicle (the driver plus at least one passenger; a baby in a car seat counts). The manual also lists exceptions: a motorcycle occupied by one person and emergency vehicles. Buses need 2 or more occupants (manual pp. 43, 61 and 69)."
+    "explanation": "HOV 2+ requires at least two occupants in the vehicle (the driver plus at least one passenger; a baby in a car seat counts). The manual also lists exceptions: a motorcycle occupied by one person and emergency vehicles. Buses need 2 or more occupants (manual pp. 43, 61 and 69).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 3,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "In Tennessee, are you permitted to make a left turn at a steady red traffic light?",
     "options": [
       "No, left turns on red are strictly illegal everywhere in Tennessee",
@@ -1094,12 +1139,15 @@
       "Yes, from a two-way street onto a one-way street after yielding"
     ],
     "correct": 2,
-    "explanation": "Tennessee allows a left turn on red ONLY from a one-way street onto another one-way street after stopping completely and yielding to pedestrians and traffic, unless a sign prohibits it."
+    "explanation": "Tennessee allows a left turn on red ONLY from a one-way street onto another one-way street after stopping completely and yielding to pedestrians and traffic, unless a sign prohibits it.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 4,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "A school bus stops with flashing red lights and its stop arm extended on a 4-lane highway that has a painted center left-turn lane (no physical median). Who must stop?",
     "options": [
       "Only vehicles traveling behind the school bus",
@@ -1108,12 +1156,15 @@
       "Oncoming traffic may slow to 15 mph and pass cautiously"
     ],
     "correct": 2,
-    "explanation": "A turn lane in the middle of a four-lane highway is not considered a barrier, so traffic in both directions must stop for a school bus displaying flashing red lights. Remain stopped until the red lights go off, the stop arm is pulled back and the bus resumes motion (manual p. 51)."
+    "explanation": "A turn lane in the middle of a four-lane highway is not considered a barrier, so traffic in both directions must stop for a school bus displaying flashing red lights. Remain stopped until the red lights go off, the stop arm is pulled back and the bus resumes motion (manual p. 51).",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 5,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What does a yellow pennant-shaped sign posted on the LEFT side of a two-lane highway indicate?",
     "options": [
       "School crossing ahead",
@@ -1122,12 +1173,13 @@
       "Yield right-of-way to oncoming trucks"
     ],
     "correct": 1,
-    "explanation": "A yellow pennant (isosceles triangle pointing right) placed on the left side of the road marks the exact start of a No-Passing Zone."
+    "explanation": "A yellow pennant (isosceles triangle pointing right) placed on the left side of the road marks the exact start of a No-Passing Zone.",
+    "tags": []
   },
   {
     "id": 6,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What does a flashing yellow left-turn arrow signal mean at an intersection?",
     "options": [
       "You have a protected left turn and oncoming traffic must stop",
@@ -1136,12 +1188,13 @@
       "Come to a complete stop before turning left"
     ],
     "correct": 2,
-    "explanation": "A flashing yellow arrow means permissive left turn: proceed with caution and yield to oncoming vehicles and pedestrians before turning."
+    "explanation": "A flashing yellow arrow means permissive left turn: proceed with caution and yield to oncoming vehicles and pedestrians before turning.",
+    "tags": []
   },
   {
     "id": 7,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "Under Tennessee's \"Move Over Law,\" when approaching a stationary emergency vehicle, tow truck, utility vehicle, or stranded vehicle with flashing lights on a multi-lane highway, you must:",
     "options": [
       "Maintain speed and sound your horn to alert workers",
@@ -1150,12 +1203,13 @@
       "Move to the right shoulder to pass"
     ],
     "correct": 1,
-    "explanation": "Tennessee's Move Over Law requires drivers to move over one lane away from stopped emergency, highway maintenance, utility, recovery, or disabled vehicles with flashing lights—or reduce speed and proceed with caution if changing lanes is unsafe."
+    "explanation": "Tennessee's Move Over Law requires drivers to move over one lane away from stopped emergency, highway maintenance, utility, recovery, or disabled vehicles with flashing lights—or reduce speed and proceed with caution if changing lanes is unsafe.",
+    "tags": []
   },
   {
     "id": 8,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "If your vehicle begins to hydroplane on a wet roadway, what is the safest immediate action?",
     "options": [
       "Slam firmly on the brakes to regain traction",
@@ -1164,12 +1218,13 @@
       "Shift immediately into reverse or park"
     ],
     "correct": 1,
-    "explanation": "Braking hard or steering sharply while hydroplaning causes a skid. Ease off the gas pedal smoothly until the tires regain contact with the pavement."
+    "explanation": "Braking hard or steering sharply while hydroplaning causes a skid. Ease off the gas pedal smoothly until the tires regain contact with the pavement.",
+    "tags": []
   },
   {
     "id": 9,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "When driving on a highway with an overhead lane control signal displaying a steady red \"X\" above a lane, what does it mean?",
     "options": [
       "The lane is reserved for HOV carpools only",
@@ -1178,12 +1233,13 @@
       "You may use the lane only for left turns"
     ],
     "correct": 1,
-    "explanation": "Reversible lanes use overhead signals. A red \"X\" means traffic is strictly prohibited from driving in that lane."
+    "explanation": "Reversible lanes use overhead signals. A red \"X\" means traffic is strictly prohibited from driving in that lane.",
+    "tags": []
   },
   {
     "id": 10,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "What does a fluorescent orange triangle with a red border mounted on the rear of a vehicle indicate?",
     "options": [
       "A vehicle transporting hazardous explosive materials",
@@ -1192,12 +1248,15 @@
       "A driver training vehicle"
     ],
     "correct": 1,
-    "explanation": "The reflective orange-and-red triangle identifies slow-moving vehicles (farm tractors, horse-drawn buggies, road machinery) traveling 25 mph or slower."
+    "explanation": "The reflective orange-and-red triangle identifies slow-moving vehicles (farm tractors, horse-drawn buggies, road machinery) traveling 25 mph or slower.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 11,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "alcohol",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "For a first implied-consent violation involving refusal of a lawfully requested breath test after a DUI arrest, what is the usual license revocation period?",
     "options": [
       "A $25 warning ticket only",
@@ -1206,12 +1265,15 @@
       "60-day license suspension only if found guilty of DUI"
     ],
     "correct": 1,
-    "explanation": "A first implied-consent violation ordinarily results in one year of license revocation. Blood testing has separate consent and warrant rules; enhanced penalties may apply."
+    "explanation": "A first implied-consent violation ordinarily results in one year of license revocation. Blood testing has separate consent and warrant rules; enhanced penalties may apply.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 12,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "When your vehicle's rear tires begin to skid on a slick road, you should:",
     "options": [
       "Brake hard and steer opposite the skid",
@@ -1220,12 +1282,13 @@
       "Pull the parking brake halfway up"
     ],
     "correct": 1,
-    "explanation": "If the rear slides right, steer right; if it slides left, steer left. Avoid hard braking and straighten the steering as traction returns."
+    "explanation": "If the rear slides right, steer right; if it slides left, steer left. Avoid hard braking and straighten the steering as traction returns.",
+    "tags": []
   },
   {
     "id": 13,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "If one of your front tires suddenly blows out while driving at highway speed, what should you do first?",
     "options": [
       "Immediately slam the brakes to stop as fast as possible",
@@ -1234,12 +1297,13 @@
       "Turn off the ignition while rolling"
     ],
     "correct": 1,
-    "explanation": "Hard braking after a blowout pulls the vehicle violently out of control. Hold the wheel firmly, lift off the gas, let speed drop gradually, then pull smoothly off the road."
+    "explanation": "Hard braking after a blowout pulls the vehicle violently out of control. Hold the wheel firmly, lift off the gas, let speed drop gradually, then pull smoothly off the road.",
+    "tags": []
   },
   {
     "id": 14,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "If your vehicle stalls on railroad tracks, you first get everyone out and away from the tracks, and then call the number on the blue Emergency Notification System (ENS) sign. What key identifier must you give?",
     "options": [
       "Your driver license number",
@@ -1248,12 +1312,13 @@
       "The nearest highway exit number"
     ],
     "correct": 1,
-    "explanation": "Get all occupants out of the vehicle and away from the tracks immediately, even if you do not see a train. Then call the emergency number on the ENS sign, report the stalled vehicle and give the DOT crossing number shown on the sign. If you cannot find the sign, call 911 (manual p. 114)."
+    "explanation": "Get all occupants out of the vehicle and away from the tracks immediately, even if you do not see a train. Then call the emergency number on the ENS sign, report the stalled vehicle and give the DOT crossing number shown on the sign. If you cannot find the sign, call 911 (manual p. 114).",
+    "tags": []
   },
   {
     "id": 15,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "Under Tennessee's Hands-Free Law, which action is ILLEGAL for a driver while operating a motor vehicle?",
     "options": [
       "Using a voice-activated GPS mounted on the dashboard with a single button tap",
@@ -1262,12 +1327,13 @@
       "Calling 911 in an active emergency"
     ],
     "correct": 1,
-    "explanation": "Tennessee's Hands-Free Law prohibits holding a phone with any part of your body, texting, watching/recording video, or reaching out of a seated belted position for a phone."
+    "explanation": "Tennessee's Hands-Free Law prohibits holding a phone with any part of your body, texting, watching/recording video, or reaching out of a seated belted position for a phone.",
+    "tags": []
   },
   {
     "id": 16,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "When driving behind a large commercial truck, which situation means the truck driver cannot see you?",
     "options": [
       "You can see the truck's turn signals flashing",
@@ -1276,12 +1342,13 @@
       "You are traveling at the same speed as the truck"
     ],
     "correct": 1,
-    "explanation": "If you cannot see the truck driver in the truck's side mirrors, the driver cannot see you (manual pp. 64, 108 and 109). Being able to see the driver does not guarantee you have been noticed, so avoid the truck's NO-ZONES: directly in front, directly behind and along both sides."
+    "explanation": "If you cannot see the truck driver in the truck's side mirrors, the driver cannot see you (manual pp. 64, 108 and 109). Being able to see the driver does not guarantee you have been noticed, so avoid the truck's NO-ZONES: directly in front, directly behind and along both sides.",
+    "tags": []
   },
   {
     "id": 17,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What does a solid white line between two lanes moving in the same direction mean?",
     "options": [
       "Passing is encouraged to clear congestion",
@@ -1290,12 +1357,13 @@
       "The lane is closing immediately ahead"
     ],
     "correct": 1,
-    "explanation": "Single solid white lines separate same-direction lanes where lane changes are discouraged (such as approaching intersections). Double solid white lines strictly prohibit crossing."
+    "explanation": "Single solid white lines separate same-direction lanes where lane changes are discouraged (such as approaching intersections). Double solid white lines strictly prohibit crossing.",
+    "tags": []
   },
   {
     "id": 18,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "If your vehicle is traveling on a two-lane road and an oncoming driver fails to dim their high-beam headlights, where should you look?",
     "options": [
       "Directly at their headlights so your eyes adjust quickly",
@@ -1304,12 +1372,13 @@
       "Flash your high beams continuously until they pass"
     ],
     "correct": 1,
-    "explanation": "Avoid glare by shifting your gaze to the white edge line on the right side of the road until the oncoming vehicle passes."
+    "explanation": "Avoid glare by shifting your gaze to the white edge line on the right side of the road until the oncoming vehicle passes.",
+    "tags": []
   },
   {
     "id": 19,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "When driving on a roadway without any painted center line and meeting an oncoming vehicle, Tennessee law requires you to:",
     "options": [
       "Stop completely until the oncoming car passes",
@@ -1318,12 +1387,13 @@
       "Drive completely onto the unpaved shoulder"
     ],
     "correct": 1,
-    "explanation": "On unmarked two-way roads, both drivers must yield at least half of the main roadway to oncoming traffic."
+    "explanation": "On unmarked two-way roads, both drivers must yield at least half of the main roadway to oncoming traffic.",
+    "tags": []
   },
   {
     "id": 20,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "When approaching a highway work zone displaying orange warning signs with workers present, what applies to traffic fines in Tennessee?",
     "options": [
       "Fines are waived for minor speeding under 10 mph",
@@ -1332,12 +1402,15 @@
       "Only commercial trucks are fined in work zones"
     ],
     "correct": 1,
-    "explanation": "Qualifying work-zone speeding violations can carry a $250–$500 fine when workers are present. Obey posted limits and temporary traffic controls."
+    "explanation": "Qualifying work-zone speeding violations can carry a $250–$500 fine when workers are present. Obey posted limits and temporary traffic controls.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 21,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Which roadway surface freezes FIRST when temperatures drop to freezing in Tennessee?",
     "options": [
       "Flat sunlit concrete highways",
@@ -1346,12 +1419,13 @@
       "Interstate entrance ramps"
     ],
     "correct": 1,
-    "explanation": "Cold air circulates both above and below bridges and overpasses, causing them to freeze well before surrounding roadways."
+    "explanation": "Cold air circulates both above and below bridges and overpasses, causing them to freeze well before surrounding roadways.",
+    "tags": []
   },
   {
     "id": 22,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "When you hear a siren or see flashing red or blue lights of an approaching emergency vehicle from any direction on an undivided road, you must:",
     "options": [
       "Speed up to clear the intersection ahead of them",
@@ -1360,12 +1434,15 @@
       "Pull to the left shoulder if you are in the left lane"
     ],
     "correct": 1,
-    "explanation": "Yield right-of-way by pulling immediately to the right edge of the road, clear of intersections, and stopping completely until all emergency vehicles pass."
+    "explanation": "Yield right-of-way by pulling immediately to the right edge of the road, clear of intersections, and stopping completely until all emergency vehicles pass.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 23,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "If a traffic light is completely dark (power outage) at an intersection in Tennessee, how must drivers treat it?",
     "options": [
       "Proceed straight through at half the speed limit",
@@ -1374,12 +1451,13 @@
       "Flash your hazard lights and keep moving"
     ],
     "correct": 1,
-    "explanation": "Under Tennessee law, an inoperative/dark traffic signal must be treated identically to a 4-way stop sign."
+    "explanation": "Under Tennessee law, an inoperative/dark traffic signal must be treated identically to a 4-way stop sign.",
+    "tags": []
   },
   {
     "id": 24,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "passing",
+    "catLabel": "🚗 Passing",
     "q": "When passing a vehicle on a two-lane highway, when is it safe to return to the right-hand lane?",
     "options": [
       "As soon as your front bumper passes their front bumper",
@@ -1388,12 +1466,13 @@
       "After counting two seconds past their rear bumper"
     ],
     "correct": 1,
-    "explanation": "Wait until you can see the whole front of the passed car in your interior rearview mirror so you don't cut them off."
+    "explanation": "Wait until you can see the whole front of the passed car in your interior rearview mirror so you don't cut them off.",
+    "tags": []
   },
   {
     "id": 25,
-    "category": "most-failed",
-    "catLabel": "🔥 MOST FAILED (Q1–25)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "If your right wheels accidentally drop off the paved edge onto a soft shoulder, you should:",
     "options": [
       "Yanking the steering wheel hard to the left immediately",
@@ -1402,12 +1481,13 @@
       "Accelerate rapidly to climb back onto the asphalt"
     ],
     "correct": 2,
-    "explanation": "Jerking the wheel back at high speed can flip your car or launch it into oncoming lanes. Slow gently while keeping straight, then turn smoothly back onto the road."
+    "explanation": "Jerking the wheel back at high speed can flip your car or launch it into oncoming lanes. Slow gently while keeping straight, then turn smoothly back onto the road.",
+    "tags": []
   },
   {
     "id": 26,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "In NSW you slow to 40 km/h when passing a bus with flashing lights. What MUST you do in Tennessee when approaching a stopped school bus displaying flashing red lights on an undivided road?",
     "options": [
       "Slow down to 15 mph (25 km/h) and pass carefully",
@@ -1418,12 +1498,15 @@
     "correct": 1,
     "explanation": "NSW Trap! Unlike NSW's 40 km/h bus zone rule, Tennessee strictly requires a FULL STOP for a school bus with flashing red lights on all undivided roads (including those with a center turn lane).",
     "examQuestion": "What MUST you do in Tennessee when approaching a stopped school bus displaying flashing red lights on an undivided road?",
-    "examExplanation": "Tennessee strictly requires a FULL STOP for a school bus with flashing red lights on all undivided roads (including those with a center turn lane)."
+    "examExplanation": "Tennessee strictly requires a FULL STOP for a school bus with flashing red lights on all undivided roads (including those with a center turn lane).",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 27,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "In NSW, turning on a red light is illegal unless a sign explicitly permits it. What is Tennessee's default rule for a RIGHT turn on a steady red light?",
     "options": [
       "Prohibited everywhere unless a green arrow appears",
@@ -1434,12 +1517,15 @@
     "correct": 1,
     "explanation": "NSW Trap! Right Turn on Red is standard across Tennessee unless prohibited by a sign—but you MUST make a full stop before the stop line/crosswalk first.",
     "examQuestion": "What is Tennessee's default rule for a RIGHT turn on a steady red light?",
-    "examExplanation": "Right Turn on Red is standard across Tennessee unless prohibited by a sign—but you MUST make a full stop before the stop line/crosswalk first."
+    "examExplanation": "Right Turn on Red is standard across Tennessee unless prohibited by a sign—but you MUST make a full stop before the stop line/crosswalk first.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 28,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "In NSW, roundabouts flow clockwise and you give way to the right. How do roundabouts operate in Tennessee?",
     "options": [
       "Clockwise; yield to traffic approaching from the right",
@@ -1450,12 +1536,15 @@
     "correct": 1,
     "explanation": "NSW Trap! Because US traffic drives on the right, Tennessee roundabouts circulate counter-clockwise and entering drivers yield to vehicles coming from the LEFT already inside the circle.",
     "examQuestion": "How do roundabouts operate in Tennessee?",
-    "examExplanation": "Because US traffic drives on the right, Tennessee roundabouts circulate counter-clockwise and entering drivers yield to vehicles coming from the LEFT already inside the circle."
+    "examExplanation": "Because US traffic drives on the right, Tennessee roundabouts circulate counter-clockwise and entering drivers yield to vehicles coming from the LEFT already inside the circle.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 29,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "In NSW, white center lines separate opposite directions of traffic. On Tennessee roads, what color pavement line ALWAYS separates traffic moving in OPPOSITE directions?",
     "options": [
       "White",
@@ -1466,12 +1555,15 @@
     "correct": 1,
     "explanation": "NSW Trap! In Tennessee and across the US, YELLOW lines always separate opposing traffic (two-way roads), while WHITE lines separate lanes moving in the SAME direction.",
     "examQuestion": "On Tennessee roads, what color pavement line ALWAYS separates traffic moving in OPPOSITE directions?",
-    "examExplanation": "In Tennessee and across the US, YELLOW lines always separate opposing traffic (two-way roads), while WHITE lines separate lanes moving in the SAME direction."
+    "examExplanation": "In Tennessee and across the US, YELLOW lines always separate opposing traffic (two-way roads), while WHITE lines separate lanes moving in the SAME direction.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 30,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "alcohol",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "In NSW, full-license drivers have a 0.05% BAC limit. What is Tennessee's legal Blood Alcohol Concentration (BAC) limit for non-commercial drivers aged 21 and older?",
     "options": [
       "0.05%",
@@ -1482,12 +1574,16 @@
     "correct": 1,
     "explanation": "NSW Trap! Tennessee's per se DUI limit is 0.08% for drivers 21+ (though you can still be arrested below 0.08% if impaired), 0.04% for CDL drivers, and 0.02% for drivers under 21.",
     "examQuestion": "What is Tennessee's legal Blood Alcohol Concentration (BAC) limit for non-commercial drivers aged 21 and older?",
-    "examExplanation": "Tennessee's per se DUI limit is 0.08% for drivers 21+ (though you can still be arrested below 0.08% if impaired), 0.04% for CDL drivers, and 0.02% for drivers under 21."
+    "examExplanation": "Tennessee's per se DUI limit is 0.08% for drivers 21+ (though you can still be arrested below 0.08% if impaired), 0.04% for CDL drivers, and 0.02% for drivers under 21.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 31,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "In NSW, drivers are taught a minimum 3-second following gap. What minimum following distance does the Tennessee Driver License Manual prescribe under normal, good driving conditions?",
     "options": [
       "1-second rule",
@@ -1498,13 +1594,17 @@
     "correct": 1,
     "explanation": "NSW Trap! Tennessee's official manual teaches at least a 2-second following distance in normal conditions (increasing to a minimum of 4 seconds in inclement weather, night driving, higher-speed interstate driving, or when following a motorcycle). The manual's motorcycle tips separately advise at least a two-second gap, which is the normal baseline.",
     "examQuestion": "What minimum following distance does the Tennessee Driver License Manual prescribe under normal, good driving conditions?",
-    "examExplanation": "Tennessee's official manual teaches at least a 2-second following distance in normal conditions (increasing to a minimum of 4 seconds in inclement weather, night driving, higher-speed interstate driving, or when following a motorcycle). The manual's motorcycle tips separately advise at least a two-second gap, which is the normal baseline."
+    "examExplanation": "Tennessee's official manual teaches at least a 2-second following distance in normal conditions (increasing to a minimum of 4 seconds in inclement weather, night driving, higher-speed interstate driving, or when following a motorcycle). The manual's motorcycle tips separately advise at least a two-second gap, which is the normal baseline.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 32,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
-    "q": "In NSW, four-way stop intersections are virtually nonexistent. At a Tennessee 4-way (all-way) STOP, if two vehicles arrive at the exact same moment at perpendicular approaches, who goes first?",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
+    "q": "At a Tennessee 4-way (all-way) STOP, if two vehicles arrive at the exact same moment at perpendicular approaches, who goes first?",
     "options": [
       "The vehicle on the left",
       "The vehicle on the right",
@@ -1512,15 +1612,16 @@
       "The vehicle turning left"
     ],
     "correct": 1,
-    "explanation": "NSW Trap! At a 4-way stop, the first vehicle to stop goes first. If two vehicles arrive simultaneously, yield to the vehicle on your RIGHT.",
+    "explanation": "At a 4-way stop, the first vehicle to stop goes first. If two vehicles arrive simultaneously, yield to the vehicle on your RIGHT.",
     "examQuestion": "At a Tennessee 4-way (all-way) STOP, if two vehicles arrive at the exact same moment at perpendicular approaches, who goes first?",
-    "examExplanation": "At a 4-way stop, the first vehicle to stop goes first. If two vehicles arrive simultaneously, yield to the vehicle on your RIGHT."
+    "examExplanation": "At a 4-way stop, the first vehicle to stop goes first. If two vehicles arrive simultaneously, yield to the vehicle on your RIGHT.",
+    "tags": []
   },
   {
     "id": 33,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
-    "q": "In NSW, U-turns at traffic lights are banned unless signed \"U-Turn Permitted.\" What is the rule for U-turns in Tennessee?",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
+    "q": "What is the rule for U-turns in Tennessee?",
     "options": [
       "Always banned at every intersection across the state",
       "Permitted where safe and not prohibited by signs, provided you can see 500 feet in each direction — never at signal- or officer-controlled intersections, on interstates, between intersections in a city, or near curves/hill crests with blocked view",
@@ -1528,14 +1629,15 @@
       "Permitted on interstate highways using paved median crossovers"
     ],
     "correct": 1,
-    "explanation": "NSW Trap! Like NSW, Tennessee bans U-turns at intersections controlled by a traffic light or police officer. Elsewhere they are permitted where safe and not prohibited by signs—but NEVER on interstates, between intersections in a city, or where oncoming cars cannot see you from 500 feet away.",
+    "explanation": "Tennessee bans U-turns at signal- or officer-controlled intersections. Elsewhere they are permitted where safe and not prohibited by signs—but NEVER on interstates, between intersections in a city, or where oncoming cars cannot see you from 500 feet away.",
     "examQuestion": "What is the rule for U-turns in Tennessee?",
-    "examExplanation": "Tennessee bans U-turns at signal- or officer-controlled intersections. Elsewhere they are permitted where safe and not prohibited by signs—but NEVER on interstates, between intersections in a city, or where oncoming cars cannot see you from 500 feet away."
+    "examExplanation": "Tennessee bans U-turns at signal- or officer-controlled intersections. Elsewhere they are permitted where safe and not prohibited by signs—but NEVER on interstates, between intersections in a city, or where oncoming cars cannot see you from 500 feet away.",
+    "tags": []
   },
   {
     "id": 34,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "In NSW, overtaking a cyclist requires 1 meter (≤60 km/h) or 1.5 meters (>60 km/h). What is Tennessee's statutory minimum clearance when passing a bicyclist?",
     "options": [
       "2 feet",
@@ -1546,13 +1648,17 @@
     "correct": 1,
     "explanation": "NSW Trap! Tennessee's \"3-Foot Passing Law\" mandates leaving at least 3 feet of clearance when passing a bicycle proceeding in the same direction.",
     "examQuestion": "What is Tennessee’s statutory minimum clearance when passing a bicyclist?",
-    "examExplanation": "Tennessee's \"3-Foot Passing Law\" mandates leaving at least 3 feet of clearance when passing a bicycle proceeding in the same direction."
+    "examExplanation": "Tennessee's \"3-Foot Passing Law\" mandates leaving at least 3 feet of clearance when passing a bicycle proceeding in the same direction.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 35,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
-    "q": "In NSW, speed limit signs are white circles with a bold red ring. What shape and color are standard regulatory speed limit signs in Tennessee?",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
+    "q": "What shape and color are standard regulatory speed limit signs in Tennessee?",
     "options": [
       "Yellow diamond",
       "White vertical rectangle with black lettering",
@@ -1562,13 +1668,14 @@
     "correct": 1,
     "explanation": "Speed limit signs are generally white rectangles with black lettering. Other regulatory signs include red octagonal STOP and triangular YIELD signs.",
     "examQuestion": "What shape and color are standard regulatory speed limit signs in Tennessee?",
-    "examExplanation": "Speed limit signs are generally white rectangles with black lettering. Other regulatory signs include red octagonal STOP and triangular YIELD signs."
+    "examExplanation": "Speed limit signs are generally white rectangles with black lettering. Other regulatory signs include red octagonal STOP and triangular YIELD signs.",
+    "tags": []
   },
   {
     "id": 36,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
-    "q": "In NSW, you rarely encounter shared two-way center left-turn lanes (solid yellow outside, broken yellow inside). How is this lane legally used in Tennessee?",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
+    "q": "How may a shared two-way center left-turn lane (solid yellow outside, broken yellow inside) legally be used in Tennessee?",
     "options": [
       "For passing slow traffic in the right lane",
       "Only for making left turns (entering or exiting), with travel limited to no more than 300 feet",
@@ -1576,14 +1683,17 @@
       "For emergency parking only"
     ],
     "correct": 1,
-    "explanation": "NSW Trap! Tennessee's shared center turn lane is strictly for preparing/completing left turns—never for passing or through travel—and you may travel no more than 300 feet inside it.",
+    "explanation": "Tennessee's shared center turn lane is strictly for preparing/completing left turns—never for passing or through travel—and you may travel no more than 300 feet inside it.",
     "examQuestion": "How may a shared two-way center left-turn lane (solid yellow outside, broken yellow inside) legally be used in Tennessee?",
-    "examExplanation": "Tennessee's shared center turn lane is strictly for preparing/completing left turns—never for passing or through travel—and you may travel no more than 300 feet inside it."
+    "examExplanation": "Tennessee's shared center turn lane is strictly for preparing/completing left turns—never for passing or through travel—and you may travel no more than 300 feet inside it.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 37,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "Because US drivers sit on the LEFT side of the car, what does extending your LEFT arm straight out horizontally from the driver's window signal in Tennessee?",
     "options": [
       "Stopping or slowing down",
@@ -1594,12 +1704,15 @@
     "correct": 1,
     "explanation": "NSW Trap! Sitting on the left, all hand signals use the LEFT arm: straight out = Left turn; bent 90° UP = Right turn; bent 90° DOWN = Stop/Slow.",
     "examQuestion": "What does extending your left arm straight out horizontally from the driver's window signal?",
-    "examExplanation": "Sitting on the left, all hand signals use the LEFT arm: straight out = Left turn; bent 90° UP = Right turn; bent 90° DOWN = Stop/Slow."
+    "examExplanation": "Sitting on the left, all hand signals use the LEFT arm: straight out = Left turn; bent 90° UP = Right turn; bent 90° DOWN = Stop/Slow.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 38,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "What does extending your LEFT arm out the window and bending your forearm UPWARD at a 90-degree angle signal in Tennessee?",
     "options": [
       "Left turn",
@@ -1610,12 +1723,15 @@
     "correct": 1,
     "explanation": "Left arm bent upward at 90° signals a Right Turn in Tennessee.",
     "examQuestion": "What does extending your LEFT arm out the window and bending your forearm UPWARD at a 90-degree angle signal in Tennessee?",
-    "examExplanation": "Left arm bent upward at 90° signals a Right Turn in Tennessee."
+    "examExplanation": "Left arm bent upward at 90° signals a Right Turn in Tennessee.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 39,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "In Tennessee, what must you do when approaching an intersection with a FLASHING RED traffic signal?",
     "options": [
       "Slow down and roll through if clear",
@@ -1624,14 +1740,15 @@
       "Wait until the light turns solid green"
     ],
     "correct": 1,
-    "explanation": "NSW Trap! Flashing red signals are common at night or rural intersections in Tennessee and legally function identically to a STOP sign.",
+    "explanation": "Flashing red signals are common at night or rural intersections in Tennessee and legally function identically to a STOP sign.",
     "examQuestion": "In Tennessee, what must you do when approaching an intersection with a FLASHING RED traffic signal?",
-    "examExplanation": "Flashing red signals are common at night or rural intersections in Tennessee and legally function identically to a STOP sign."
+    "examExplanation": "Flashing red signals are common at night or rural intersections in Tennessee and legally function identically to a STOP sign.",
+    "tags": []
   },
   {
     "id": 40,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What does a FLASHING YELLOW traffic signal at a Tennessee intersection require you to do?",
     "options": [
       "Come to a complete stop before entering",
@@ -1642,12 +1759,13 @@
     "correct": 1,
     "explanation": "Flashing yellow means caution—do not stop unnecessarily, but slow down and watch carefully for cross traffic and pedestrians.",
     "examQuestion": "What does a FLASHING YELLOW traffic signal at a Tennessee intersection require you to do?",
-    "examExplanation": "Flashing yellow means caution—do not stop unnecessarily, but slow down and watch carefully for cross traffic and pedestrians."
+    "examExplanation": "Flashing yellow means caution—do not stop unnecessarily, but slow down and watch carefully for cross traffic and pedestrians.",
+    "tags": []
   },
   {
     "id": 41,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "passing",
+    "catLabel": "🚗 Passing",
     "q": "In Tennessee, when is passing another vehicle on the RIGHT permitted?",
     "options": [
       "Never under any circumstance",
@@ -1658,12 +1776,13 @@
     "correct": 2,
     "explanation": "You may pass on the right on multi-lane roads moving in the same direction or when the car ahead is turning left—but NEVER by driving off the main pavement, onto the shoulder, or in a bike/parking lane.",
     "examQuestion": "In Tennessee, when is passing another vehicle on the RIGHT permitted?",
-    "examExplanation": "You may pass on the right on multi-lane roads moving in the same direction or when the car ahead is turning left—but NEVER by driving off the main pavement, onto the shoulder, or in a bike/parking lane."
+    "examExplanation": "You may pass on the right on multi-lane roads moving in the same direction or when the car ahead is turning left—but NEVER by driving off the main pavement, onto the shoulder, or in a bike/parking lane.",
+    "tags": []
   },
   {
     "id": 42,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "In NSW, drivers must keep left on roads over 80 km/h unless overtaking. In Tennessee, on an interstate, what is the rule for the leftmost lane?",
     "options": [
       "It is only for trucks and buses",
@@ -1674,12 +1793,16 @@
     "correct": 1,
     "explanation": "Tennessee requires slower traffic to keep right (the left lane is for passing and faster traffic). It is unlawful to drive under 55 mph in the leftmost lane of any interstate unless traffic congestion and flow prevent safe driving at that speed, and the minimum in the right lane(s) is 45 mph under normal conditions.",
     "examQuestion": "In Tennessee, on an interstate, what is the rule for the leftmost lane?",
-    "examExplanation": "Tennessee requires slower traffic to keep right (the left lane is for passing and faster traffic). It is unlawful to drive under 55 mph in the leftmost lane of any interstate unless traffic congestion and flow prevent safe driving at that speed, and the minimum in the right lane(s) is 45 mph under normal conditions."
+    "examExplanation": "Tennessee requires slower traffic to keep right (the left lane is for passing and faster traffic). It is unlawful to drive under 55 mph in the leftmost lane of any interstate unless traffic congestion and flow prevent safe driving at that speed, and the minimum in the right lane(s) is 45 mph under normal conditions.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 43,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "When must you use headlights during daytime rain in Tennessee?",
     "options": [
       "Only if visibility drops below 50 feet",
@@ -1690,12 +1813,13 @@
     "correct": 1,
     "explanation": "The manual (p. 45) requires headlights when rain, mist, snow or other precipitation requires constant use of windshield wipers, and when daylight is not good enough to see persons or vehicles clearly 200 feet ahead. Tennessee Code § 55-9-406 also requires headlights during fog or smoke.",
     "examQuestion": "When must you use headlights during daytime rain in Tennessee?",
-    "examExplanation": "The manual (p. 45) requires headlights when rain, mist, snow or other precipitation requires constant use of windshield wipers, and when daylight is not good enough to see persons or vehicles clearly 200 feet ahead. Tennessee Code § 55-9-406 also requires headlights during fog or smoke."
+    "examExplanation": "The manual (p. 45) requires headlights when rain, mist, snow or other precipitation requires constant use of windshield wipers, and when daylight is not good enough to see persons or vehicles clearly 200 feet ahead. Tennessee Code § 55-9-406 also requires headlights during fog or smoke.",
+    "tags": []
   },
   {
     "id": 44,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "What speed should you drive in an active Tennessee school zone?",
     "options": [
       "30 mph; a minor 1-point infraction",
@@ -1706,12 +1830,13 @@
     "correct": 1,
     "explanation": "Obey the posted school-zone speed limit, which is regulated when children are going to or from school or during a school recess hour. Exceeding the school-zone speed limit is by law considered reckless driving and results in an automatic six points being added to your driving record and an advisory letter being sent to you (manual p. 47).",
     "examQuestion": "What speed should you drive in an active Tennessee school zone?",
-    "examExplanation": "Obey the posted school-zone speed limit, which is regulated when children are going to or from school or during a school recess hour. Exceeding the school-zone speed limit is by law considered reckless driving and results in an automatic six points being added to your driving record and an advisory letter being sent to you (manual p. 47)."
+    "examExplanation": "Obey the posted school-zone speed limit, which is regulated when children are going to or from school or during a school recess hour. Exceeding the school-zone speed limit is by law considered reckless driving and results in an automatic six points being added to your driving record and an advisory letter being sent to you (manual p. 47).",
+    "tags": []
   },
   {
     "id": 45,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "In Tennessee, when you encounter a funeral procession with headlights on and escort vehicles, what is your legal obligation?",
     "options": [
       "Cut between the cars if a gap of 3 car lengths opens",
@@ -1720,14 +1845,15 @@
       "Only yield if the traffic light is red"
     ],
     "correct": 1,
-    "explanation": "NSW Trap! Tennessee grants formal right-of-way to escorted funeral processions; other drivers must yield and never break through the line of vehicles.",
+    "explanation": "Tennessee grants formal right-of-way to escorted funeral processions; other drivers must yield and never break through the line of vehicles.",
     "examQuestion": "In Tennessee, when you encounter a funeral procession with headlights on and escort vehicles, what is your legal obligation?",
-    "examExplanation": "Tennessee grants formal right-of-way to escorted funeral processions; other drivers must yield and never break through the line of vehicles."
+    "examExplanation": "Tennessee grants formal right-of-way to escorted funeral processions; other drivers must yield and never break through the line of vehicles.",
+    "tags": []
   },
   {
     "id": 46,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "When parallel parking on a two-way street in Tennessee, which side of the road must you park on and how close to the curb?",
     "options": [
       "Either side facing traffic, within 24 inches",
@@ -1738,12 +1864,16 @@
     "correct": 1,
     "explanation": "NSW Trap! Remember right-hand traffic: park parallel facing forward along the RIGHT curb, no farther than 18 inches from the curb.",
     "examQuestion": "When parallel parking on a two-way street in Tennessee, which side of the road must you park on and how close to the curb?",
-    "examExplanation": "Remember right-hand traffic: park parallel facing forward along the RIGHT curb, no farther than 18 inches from the curb."
+    "examExplanation": "Remember right-hand traffic: park parallel facing forward along the RIGHT curb, no farther than 18 inches from the curb.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 47,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "On a divided highway in Tennessee with a physical grass or concrete median, a school bus stops with flashing red lights on the OPPOSITE side of the median. What should you do?",
     "options": [
       "Stop immediately until the bus moves",
@@ -1754,12 +1884,13 @@
     "correct": 1,
     "explanation": "Only a physical barrier or unpaved median separating opposing lanes exempts oncoming traffic from stopping for a stopped school bus.",
     "examQuestion": "On a divided highway in Tennessee with a physical grass or concrete median, a school bus stops with flashing red lights on the OPPOSITE side of the median. What should you do?",
-    "examExplanation": "Only a physical barrier or unpaved median separating opposing lanes exempts oncoming traffic from stopping for a stopped school bus."
+    "examExplanation": "Only a physical barrier or unpaved median separating opposing lanes exempts oncoming traffic from stopping for a stopped school bus.",
+    "tags": []
   },
   {
     "id": 48,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "When entering a Tennessee interstate via an acceleration (entrance) ramp, who has the right-of-way?",
     "options": [
       "The merging vehicle on the entrance ramp",
@@ -1770,12 +1901,13 @@
     "correct": 1,
     "explanation": "Entering vehicles must adjust speed on the acceleration lane and yield to traffic already on the interstate; never stop at the end of the ramp unless traffic forces you to.",
     "examQuestion": "When entering a Tennessee interstate via an acceleration (entrance) ramp, who has the right-of-way?",
-    "examExplanation": "Entering vehicles must adjust speed on the acceleration lane and yield to traffic already on the interstate; never stop at the end of the ramp unless traffic forces you to."
+    "examExplanation": "Entering vehicles must adjust speed on the acceleration lane and yield to traffic already on the interstate; never stop at the end of the ramp unless traffic forces you to.",
+    "tags": []
   },
   {
     "id": 49,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "In Tennessee, what shape and color is a Railroad Advance Warning sign posted before a railway grade crossing?",
     "options": [
       "Red octagon",
@@ -1784,14 +1916,15 @@
       "Orange pentagon"
     ],
     "correct": 1,
-    "explanation": "US/Tennessee advance railroad signs are uniquely ROUND and yellow with a black \"X\" and \"RR\" (different from NSW's diamond/rectangular rail signs).",
+    "explanation": "US/Tennessee advance railroad signs are uniquely ROUND and yellow with a black \"X\" and \"RR\".",
     "examQuestion": "In Tennessee, what shape and color is a Railroad Advance Warning sign posted before a railway grade crossing?",
-    "examExplanation": "US/Tennessee advance railroad signs are uniquely ROUND and yellow with a black \"X\" and \"RR\"."
+    "examExplanation": "US/Tennessee advance railroad signs are uniquely ROUND and yellow with a black \"X\" and \"RR\".",
+    "tags": []
   },
   {
     "id": 50,
-    "category": "nsw-trap",
-    "catLabel": "🇦🇺 NSW DRIVER TRAP (Q26–50)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What shape is a Tennessee School Zone / School Crossing warning sign?",
     "options": [
       "White rectangle",
@@ -1802,12 +1935,13 @@
     "correct": 1,
     "explanation": "Five-sided pentagon signs exclusively signify School Zones and School Crossings in Tennessee.",
     "examQuestion": "What shape is a Tennessee School Zone / School Crossing warning sign?",
-    "examExplanation": "Five-sided pentagon signs exclusively signify School Zones and School Crossings in Tennessee."
+    "examExplanation": "Five-sided pentagon signs exclusively signify School Zones and School Crossings in Tennessee.",
+    "tags": []
   },
   {
     "id": 51,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "alcohol",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "What is the legal Blood Alcohol Concentration (BAC) limit in Tennessee for a driver UNDER age 21?",
     "options": [
       "0.00%",
@@ -1816,12 +1950,16 @@
       "0.08%"
     ],
     "correct": 1,
-    "explanation": "Under Tennessee's Underage Driving While Impaired law, a BAC of 0.02% or higher is illegal for drivers under 21."
+    "explanation": "Under Tennessee's Underage Driving While Impaired law, a BAC of 0.02% or higher is illegal for drivers under 21.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 52,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "alcohol",
+    "catLabel": "🍺 Alcohol & drugs",
     "q": "What is the legal BAC limit in Tennessee for a driver operating a Commercial Motor Vehicle (CDL)?",
     "options": [
       "0.02%",
@@ -1830,12 +1968,16 @@
       "0.08%"
     ],
     "correct": 1,
-    "explanation": "Commercial motor vehicle operators are held to a strict 0.04% BAC threshold under TN Code § 55-10-401."
+    "explanation": "Commercial motor vehicle operators are held to a strict 0.04% BAC threshold under TN Code § 55-10-401.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 53,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "You must dim your high-beam headlights when approaching an oncoming vehicle within how many feet, AND when following another vehicle within how many feet?",
     "options": [
       "300 feet oncoming; 150 feet following",
@@ -1844,12 +1986,16 @@
       "1,000 feet oncoming; 300 feet following"
     ],
     "correct": 1,
-    "explanation": "Tennessee requires dimming high beams within 500 feet of both oncoming vehicles AND vehicles you are following."
+    "explanation": "Tennessee requires dimming high beams within 500 feet of both oncoming vehicles AND vehicles you are following.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 54,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "At what exact timeframe around sunset and sunrise are headlights legally required in Tennessee?",
     "options": [
       "15 minutes after sunset until 15 minutes before sunrise",
@@ -1858,12 +2004,16 @@
       "Sunset to sunrise only"
     ],
     "correct": 1,
-    "explanation": "Headlights are required from 30 minutes after sunset until 30 minutes before sunrise (manual p. 45). The manual also requires them when daylight is not good enough to see persons or vehicles clearly 200 feet ahead, or when precipitation requires constant wiper use; Tennessee Code § 55-9-406 also lists fog and smoke."
+    "explanation": "Headlights are required from 30 minutes after sunset until 30 minutes before sunrise (manual p. 45). The manual also requires them when daylight is not good enough to see persons or vehicles clearly 200 feet ahead, or when precipitation requires constant wiper use; Tennessee Code § 55-9-406 also lists fog and smoke.",
+    "tags": [
+      "nsw",
+      "numbers"
+    ]
   },
   {
     "id": 55,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Headlights are required in Tennessee at any time when daylight is not good enough for you to see persons or vehicles clearly at what distance ahead?",
     "options": [
       "100 feet",
@@ -1872,12 +2022,15 @@
       "500 feet"
     ],
     "correct": 1,
-    "explanation": "The manual (p. 45) requires headlights at any time when daylight is not good enough for you to see persons or vehicles clearly at a distance of 200 feet ahead."
+    "explanation": "The manual (p. 45) requires headlights at any time when daylight is not good enough for you to see persons or vehicles clearly at a distance of 200 feet ahead.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 56,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "What is the closest distance you may legally park to a fire hydrant in Tennessee?",
     "options": [
       "10 feet",
@@ -1886,12 +2039,15 @@
       "30 feet"
     ],
     "correct": 1,
-    "explanation": "Parking is prohibited within 15 feet of a fire hydrant."
+    "explanation": "Parking is prohibited within 15 feet of a fire hydrant.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 57,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "What is the closest distance you may legally park to a crosswalk at an intersection?",
     "options": [
       "10 feet",
@@ -1900,12 +2056,15 @@
       "30 feet"
     ],
     "correct": 2,
-    "explanation": "Do not park in a crosswalk or within 20 feet of a crosswalk at an intersection."
+    "explanation": "Do not park in a crosswalk or within 20 feet of a crosswalk at an intersection.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 58,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "What is the closest distance you may legally park to a flashing beacon, stop sign, or traffic control signal?",
     "options": [
       "15 feet",
@@ -1914,12 +2073,15 @@
       "50 feet"
     ],
     "correct": 2,
-    "explanation": "You may not park within 30 feet of a stop sign, traffic signal, or flashing beacon."
+    "explanation": "You may not park within 30 feet of a stop sign, traffic signal, or flashing beacon.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 59,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "What is the closest distance you may legally park to a railroad crossing?",
     "options": [
       "15 feet",
@@ -1928,12 +2090,15 @@
       "50 feet"
     ],
     "correct": 3,
-    "explanation": "Never park within 50 feet of the nearest rail of a railroad crossing."
+    "explanation": "Never park within 50 feet of the nearest rail of a railroad crossing.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 60,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "When stopping for an approaching train at a railroad grade crossing, you must stop within what distance from the nearest rail?",
     "options": [
       "No closer than 5 feet and no farther than 20 feet",
@@ -1942,12 +2107,15 @@
       "No closer than 30 feet and no farther than 75 feet"
     ],
     "correct": 1,
-    "explanation": "Stop between 15 feet and 50 feet from the nearest railroad track whenever a train approaches or signals activate."
+    "explanation": "Stop between 15 feet and 50 feet from the nearest railroad track whenever a train approaches or signals activate.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 61,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "Unless you are on official business, how close may you legally follow fire apparatus that is responding to a fire alarm?",
     "options": [
       "No closer than 100 feet",
@@ -1956,12 +2124,15 @@
       "No closer than 1,000 feet"
     ],
     "correct": 2,
-    "explanation": "Tennessee Code § 55-8-168: drivers other than those on official business may not follow fire apparatus responding to a fire alarm closer than 500 feet, or park within the block where it has stopped. The manual (p. 54) says only that it is against the law to follow a fire truck responding to an alarm and illegal to take your vehicle within the block where it has stopped; it gives no distance."
+    "explanation": "Tennessee Code § 55-8-168: drivers other than those on official business may not follow fire apparatus responding to a fire alarm closer than 500 feet, or park within the block where it has stopped. The manual (p. 54) says only that it is against the law to follow a fire truck responding to an alarm and illegal to take your vehicle within the block where it has stopped; it gives no distance.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 62,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "How far in advance must you continuously activate your turn signal before making a turn or lane change in Tennessee?",
     "options": [
       "At least 25 feet",
@@ -1970,12 +2141,15 @@
       "At least 200 feet"
     ],
     "correct": 1,
-    "explanation": "Tennessee law requires signaling continuously for at least 50 feet prior to turning or changing lanes."
+    "explanation": "Tennessee law requires signaling continuously for at least 50 feet prior to turning or changing lanes.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 63,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "What is the closest you may legally park to a fire station driveway entrance on the SAME side of the street, and on the OPPOSITE side of the street?",
     "options": [
       "15 feet same side; 50 feet opposite side",
@@ -1984,12 +2158,15 @@
       "10 feet same side; 30 feet opposite side"
     ],
     "correct": 1,
-    "explanation": "Do not park within 20 feet of a fire station driveway on the same side of the street, or within 75 feet on the opposite side (where posted)."
+    "explanation": "Do not park within 20 feet of a fire station driveway on the same side of the street, or within 75 feet on the opposite side (where posted).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 64,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "passing",
+    "catLabel": "🚗 Passing",
     "q": "Under Tennessee law, you may not drive on the left side of the road to pass within how many feet of an intersection or railroad crossing (or of a bridge, viaduct or tunnel when your view is obstructed)?",
     "options": [
       "50 feet",
@@ -1998,12 +2175,15 @@
       "300 feet"
     ],
     "correct": 1,
-    "explanation": "Tennessee Code § 55-8-120 bars driving on the left side within 100 feet of an intersection or railroad crossing, and within 100 feet of a bridge, viaduct or tunnel when your view is obstructed. The manual (p. 63) says not to pass when approaching any roadway intersection, railroad crossing, narrow bridge, viaduct or tunnel, but gives no distance. When passing several vehicles, be back in the right lane before coming within 100 feet of no-passing markings or oncoming vehicles (manual p. 62)."
+    "explanation": "Tennessee Code § 55-8-120 bars driving on the left side within 100 feet of an intersection or railroad crossing, and within 100 feet of a bridge, viaduct or tunnel when your view is obstructed. The manual (p. 63) says not to pass when approaching any roadway intersection, railroad crossing, narrow bridge, viaduct or tunnel, but gives no distance. When passing several vehicles, be back in the right lane before coming within 100 feet of no-passing markings or oncoming vehicles (manual p. 62).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 65,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "What are the usual maximum limits on rural Tennessee interstates and unposted primary or secondary state and federal highways, respectively?",
     "options": [
       "65 mph rural interstate; 45 mph state highway",
@@ -2012,12 +2192,15 @@
       "65 mph rural interstate; 55 mph state highway"
     ],
     "correct": 1,
-    "explanation": "The usual limits are 70 mph and 55 mph respectively, subject to posted limits and applicable road classifications. Drive slower when conditions require."
+    "explanation": "The usual limits are 70 mph and 55 mph respectively, subject to posted limits and applicable road classifications. Drive slower when conditions require.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 66,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "On qualifying Tennessee controlled-access interstate highways with applicable minimum speed limits, what are the right-lane and leftmost-lane minimums?",
     "options": [
       "40 mph right; 50 mph left",
@@ -2026,12 +2209,15 @@
       "35 mph right; 45 mph left"
     ],
     "correct": 1,
-    "explanation": "The applicable minimums are 45 mph and 55 mph respectively. Follow posted signs and slow down when traffic, weather or safety requires."
+    "explanation": "The applicable minimums are 45 mph and 55 mph respectively. Follow posted signs and slow down when traffic, weather or safety requires.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 67,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "Under Tennessee's Child Passenger Protection Law, children aged 4 through 8 AND measuring less than what height must ride in a belt-positioning booster seat?",
     "options": [
       "4 feet 5 inches",
@@ -2040,12 +2226,15 @@
       "4 feet 2 inches"
     ],
     "correct": 1,
-    "explanation": "Children under 1 yr or under 20 lbs need rear-facing seats; ages 1–3 (over 20 lbs) need forward-facing seats; ages 4–8 AND under 4'9\" tall must use a booster seat (rear seat if available)."
+    "explanation": "Children under 1 yr or under 20 lbs need rear-facing seats; ages 1–3 (over 20 lbs) need forward-facing seats; ages 4–8 AND under 4'9\" tall must use a booster seat (rear seat if available).",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 68,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "When moving to Tennessee as a new resident with a valid out-of-state driver license, within how many days must you obtain a Tennessee driver license?",
     "options": [
       "10 days",
@@ -2054,12 +2243,15 @@
       "90 days"
     ],
     "correct": 1,
-    "explanation": "New Tennessee residents have 30 days after establishing residency to obtain a Tennessee driver license."
+    "explanation": "New Tennessee residents have 30 days after establishing residency to obtain a Tennessee driver license.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 69,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "Within how many days must an existing Tennessee driver license holder notify the Department of Safety of a change of residence address?",
     "options": [
       "5 days",
@@ -2068,12 +2260,15 @@
       "30 days"
     ],
     "correct": 1,
-    "explanation": "Address changes must be reported to the TN Department of Safety within 10 days."
+    "explanation": "Address changes must be reported to the TN Department of Safety within 10 days.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 70,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "After a Tennessee traffic crash involving injury, death, private property damage over $1,500, or state/local government property damage over $400, within how many days must you file an Owner/Operator Report?",
     "options": [
       "5 days",
@@ -2082,12 +2277,15 @@
       "30 days"
     ],
     "correct": 2,
-    "explanation": "An Owner/Operator Report must be filed with the TN Department of Safety within 20 days of a qualifying crash, regardless of who was at fault (manual p. 89). Current law (Tennessee Code § 55-10-107) requires a report for injury or death, private property damage over $1,500, or state/local government property damage over $400. The 2022 manual (p. 89) still says damage over $400 to the property of any one person."
+    "explanation": "An Owner/Operator Report must be filed with the TN Department of Safety within 20 days of a qualifying crash, regardless of who was at fault (manual p. 89). Current law (Tennessee Code § 55-10-107) requires a report for injury or death, private property damage over $1,500, or state/local government property damage over $400. The 2022 manual (p. 89) still says damage over $400 to the property of any one person.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 71,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "Under Tennessee's Driver License Point System, accumulating how many points within any 12-month period triggers a proposed license suspension for an ADULT driver (18+) vs. a JUVENILE driver (under 18)?",
     "options": [
       "10 points adult; 4 points juvenile",
@@ -2096,12 +2294,15 @@
       "8 points adult; 4 points juvenile"
     ],
     "correct": 1,
-    "explanation": "Adults face suspension notice at 12 points in 12 months; drivers under 18 face suspension notice at 6 points in 12 months."
+    "explanation": "Adults face suspension notice at 12 points in 12 months; drivers under 18 face suspension notice at 6 points in 12 months.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 72,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "In Tennessee, the two-second rule should be increased to what minimum following distance during inclement weather (rain/fog/snow), night driving, higher-speed interstate driving, or when following a motorcycle?",
     "options": [
       "2 seconds",
@@ -2110,12 +2311,15 @@
       "6 seconds"
     ],
     "correct": 2,
-    "explanation": "Double the normal 2-second rule to a minimum of 4 seconds in poor weather, at night, on higher-speed interstates, or when following a motorcycle (manual p. 49). The motorcycle tips on p. 107 give a two-second gap as the baseline; the following-distance section raises it to four seconds in these conditions."
+    "explanation": "Double the normal 2-second rule to a minimum of 4 seconds in poor weather, at night, on higher-speed interstates, or when following a motorcycle (manual p. 49). The motorcycle tips on p. 107 give a two-second gap as the baseline; the following-distance section raises it to four seconds in these conditions.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 73,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "What are the minimum age and supervised-driving requirements for progressing from a Tennessee teen learner permit to an intermediate restricted license?",
     "options": [
       "Age 14, hold 90 days, 30 practice hours",
@@ -2124,12 +2328,15 @@
       "Age 15, hold 120 days, 60 hours (20 at night), curfew 9 p.m.–6 a.m."
     ],
     "correct": 1,
-    "explanation": "The learner permit is available at age 15. The 180-day holding period and 50 hours of practice are requirements for progression, not for initial permit issuance."
+    "explanation": "The learner permit is available at age 15. The 180-day holding period and 50 hours of practice are requirements for progression, not for initial permit issuance.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 74,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "What is the minimum passing score on the 30-question Tennessee Class D knowledge test?",
     "options": [
       "70% (21/30)",
@@ -2138,12 +2345,15 @@
       "60% (18/30)"
     ],
     "correct": 1,
-    "explanation": "The knowledge test requires 24 correct answers out of 30. Vision screening is a separate requirement."
+    "explanation": "The knowledge test requires 24 correct answers out of 30. Vision screening is a separate requirement.",
+    "tags": [
+      "numbers"
+    ]
   },
   {
     "id": 75,
-    "category": "numbers",
-    "catLabel": "🔢 NUMBERS & LIMITS (Q51–75)",
+    "category": "passing",
+    "catLabel": "🚗 Passing",
     "q": "When must you avoid passing on a hill or curve?",
     "options": [
       "Only when it is raining",
@@ -2152,12 +2362,13 @@
       "Only at night"
     ],
     "correct": 2,
-    "explanation": "Do not pass near a hill crest or curve when your view is obstructed or passing is prohibited by markings or signs."
+    "explanation": "Do not pass near a hill crest or curve when your view is obstructed or passing is prohibited by markings or signs.",
+    "tags": []
   },
   {
     "id": 76,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "When parking on the right side of the road, UPHILL next to a street curb, which way MUST you turn your front wheels?",
     "options": [
       "Straight ahead",
@@ -2166,12 +2377,15 @@
       "Either direction as long as the parking brake is set"
     ],
     "correct": 1,
-    "explanation": "\"Up, Up, and Away!\" Uphill WITH a curb is the ONLY hill-parking case where you turn your wheels LEFT (away from the curb), so if brakes fail the back of the front tire catches the curb."
+    "explanation": "\"Up, Up, and Away!\" Uphill WITH a curb is the ONLY hill-parking case where you turn your wheels LEFT (away from the curb), so if brakes fail the back of the front tire catches the curb.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 77,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "parking",
+    "catLabel": "🅿️ Parking",
     "q": "When parking on the right side of the road, DOWNHILL next to a curb—OR parking uphill or downhill on a road WITH NO CURB—which way must you turn your front wheels?",
     "options": [
       "Away from the edge (to the LEFT)",
@@ -2180,12 +2394,15 @@
       "Left for uphill without curb, right for downhill"
     ],
     "correct": 1,
-    "explanation": "In ALL other hill-parking scenarios (downhill with curb, downhill without curb, uphill without curb), turn your wheels to the RIGHT so the vehicle rolls off the road rather than into traffic."
+    "explanation": "In ALL other hill-parking scenarios (downhill with curb, downhill without curb, uphill without curb), turn your wheels to the RIGHT so the vehicle rolls off the road rather than into traffic.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 78,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "While stopped inside an intersection waiting for oncoming traffic to clear so you can make a left turn, how should you position your front wheels?",
     "options": [
       "Turned sharply to the left to save time",
@@ -2194,12 +2411,13 @@
       "Angle does not matter once stopped"
     ],
     "correct": 1,
-    "explanation": "Keep your wheels straight while waiting to turn left! If you are rear-ended with your wheels turned left, your car will be pushed directly into oncoming traffic."
+    "explanation": "Keep your wheels straight while waiting to turn left! If you are rear-ended with your wheels turned left, your car will be pushed directly into oncoming traffic.",
+    "tags": []
   },
   {
     "id": 79,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "When making a RIGHT turn at a corner from a multi-lane road onto another multi-lane road, with no signs or markings designating multiple right-turn lanes, which lane must you start from and turn into?",
     "options": [
       "Start in the right-hand lane and turn into the nearest (rightmost) lane of the cross street",
@@ -2208,12 +2426,15 @@
       "Start from any lane if no cars are beside you"
     ],
     "correct": 0,
-    "explanation": "Approach in the lane closest to the right curb and turn into the travel lane closest to the right curb (manual p. 58). If signs or markings designate multiple right-turn lanes, follow them: a vehicle in the second lane may make the same turn only when a lane-use sign or marking permits it."
+    "explanation": "Approach in the lane closest to the right curb and turn into the travel lane closest to the right curb (manual p. 58). If signs or markings designate multiple right-turn lanes, follow them: a vehicle in the second lane may make the same turn only when a lane-use sign or marking permits it.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 80,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "When making a LEFT turn from a two-way street onto a multi-lane two-way street, which lane should you enter first?",
     "options": [
       "The far-right curb lane",
@@ -2222,12 +2443,15 @@
       "The shared center turn lane of the cross street"
     ],
     "correct": 1,
-    "explanation": "Turn left from the lane closest to the center line into the lane closest to the center line on the cross street (nearest legal lane)."
+    "explanation": "Turn left from the lane closest to the center line into the lane closest to the center line on the cross street (nearest legal lane).",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 81,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "When making a LEFT turn from a two-way street onto a ONE-WAY street, with no sign or marking directing otherwise, which lane should you turn into?",
     "options": [
       "The far-right lane of the one-way street",
@@ -2236,12 +2460,15 @@
       "Stop in the crosswalk first"
     ],
     "correct": 1,
-    "explanation": "Turn sharply into the first lane, the one closest to the left curb (manual p. 57). Follow any lane-use signs and markings, obey signs that prohibit turns, and if turning from more than one lane is permitted, stay in the lane you started from."
+    "explanation": "Turn sharply into the first lane, the one closest to the left curb (manual p. 57). Follow any lane-use signs and markings, obey signs that prohibit turns, and if turning from more than one lane is permitted, stay in the lane you started from.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 82,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "When turning LEFT from a ONE-WAY street onto a TWO-WAY street, where should you position your car before the corner?",
     "options": [
       "In the right lane",
@@ -2250,12 +2477,15 @@
       "Straddling two lanes to block traffic"
     ],
     "correct": 1,
-    "explanation": "Start from the far-left lane of the one-way street and complete the turn into the leftmost lane going your direction (just right of the yellow center line) on the two-way street."
+    "explanation": "Start from the far-left lane of the one-way street and complete the turn into the leftmost lane going your direction (just right of the yellow center line) on the two-way street.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 83,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "You are driving beside a large 18-wheeler tractor-trailer approaching a right-hand corner, and the truck swings slightly to the LEFT with its right turn signal flashing. What is happening and what must you do?",
     "options": [
       "The truck changed its mind and is turning left—pass quickly on its right",
@@ -2264,12 +2494,15 @@
       "Pull onto the sidewalk to go around it"
     ],
     "correct": 1,
-    "explanation": "Large trucks often need to swing left before turning right so their rear trailer wheels clear the corner curb. Squeezing into the right gap is one of the deadliest corner mistakes."
+    "explanation": "Large trucks often need to swing left before turning right so their rear trailer wheels clear the corner curb. Squeezing into the right gap is one of the deadliest corner mistakes.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 84,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "At an UNCONTROLLED intersection (no traffic lights, no stop signs, and no yield signs), two vehicles arrive at approximately the same time from perpendicular streets. Who must yield?",
     "options": [
       "The driver on the right yields to the driver on the left",
@@ -2278,12 +2511,13 @@
       "Neither driver needs to slow down"
     ],
     "correct": 1,
-    "explanation": "Under TN Code § 55-8-128, at uncontrolled intersections, the driver on the left must yield right-of-way to the vehicle on the right."
+    "explanation": "Under TN Code § 55-8-128, at uncontrolled intersections, the driver on the left must yield right-of-way to the vehicle on the right.",
+    "tags": []
   },
   {
     "id": 85,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "At a T-intersection where a terminating street meets a through road with no signs or signals, who has the right-of-way?",
     "options": [
       "Vehicles on the dead-end/terminating street",
@@ -2292,12 +2526,13 @@
       "Whichever vehicle is moving faster"
     ],
     "correct": 1,
-    "explanation": "Drivers on the ending road of a T-intersection must yield to all through traffic and pedestrians on the continuing street."
+    "explanation": "Drivers on the ending road of a T-intersection must yield to all through traffic and pedestrians on the continuing street.",
+    "tags": []
   },
   {
     "id": 86,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "When emerging from an alley, private driveway, or parking lot into a roadway across a corner sidewalk, what must you do?",
     "options": [
       "Slow to 10 mph and merge smoothly",
@@ -2306,12 +2541,13 @@
       "Honk once and pull out immediately"
     ],
     "correct": 1,
-    "explanation": "You must stop BEFORE the sidewalk (not blocking it), yield to all pedestrians, and yield to all vehicles on the street before entering."
+    "explanation": "You must stop BEFORE the sidewalk (not blocking it), yield to all pedestrians, and yield to all vehicles on the street before entering.",
+    "tags": []
   },
   {
     "id": 87,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "When approaching a corner crosswalk where a blind pedestrian carrying a white cane or accompanied by a guide dog is waiting or crossing, what does Tennessee law require?",
     "options": [
       "Honk gently to let them know you are passing",
@@ -2320,12 +2556,13 @@
       "Yield only if the crosswalk is painted with white stripes"
     ],
     "correct": 1,
-    "explanation": "Stop and yield to a blind pedestrian using a white cane or guide dog when crossing or attempting to cross. Take necessary precautions for their safety."
+    "explanation": "Stop and yield to a blind pedestrian using a white cane or guide dog when crossing or attempting to cross. Take necessary precautions for their safety.",
+    "tags": []
   },
   {
     "id": 88,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "speed",
+    "catLabel": "⏱️ Speed & following distance",
     "q": "When approaching a sharp blind corner or curve on a rural road, when should you do your braking?",
     "options": [
       "Brake hard halfway through the sharpest part of the corner",
@@ -2334,12 +2571,13 @@
       "Accelerate into the corner and brake at the exit"
     ],
     "correct": 1,
-    "explanation": "Braking hard mid-corner shifts weight forward and breaks rear traction, causing skids. Slow down before the corner and keep a safe speed through it (manual p. 47: reduce speed for curves)."
+    "explanation": "Braking hard mid-corner shifts weight forward and breaks rear traction, causing skids. Slow down before the corner and keep a safe speed through it (manual p. 47: reduce speed for curves).",
+    "tags": []
   },
   {
     "id": 89,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "When making a right turn at a corner with a marked bicycle lane along the right curb, how should you safely execute the turn?",
     "options": [
       "Turn sharply across the bike lane directly from the main travel lane without checking mirrors",
@@ -2348,12 +2586,13 @@
       "Speed up to cut in front of cyclists at the corner"
     ],
     "correct": 1,
-    "explanation": "Avoid a right-hook collision. Check for bicyclists before turning and yield to them; the manual says drivers must never use a bike-only lane as a turning lane."
+    "explanation": "Avoid a right-hook collision. Check for bicyclists before turning and yield to them; the manual says drivers must never use a bike-only lane as a turning lane.",
+    "tags": []
   },
   {
     "id": 90,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "If you are turning left at a green light and an oncoming vehicle is going straight through the same intersection on a green light, who must yield?",
     "options": [
       "The oncoming vehicle going straight",
@@ -2362,12 +2601,15 @@
       "The vehicle driving slower"
     ],
     "correct": 1,
-    "explanation": "Left-turning drivers on a solid green ball (unprotected green) must always yield to oncoming traffic going straight or turning right, as well as pedestrians crossing the street you are entering."
+    "explanation": "Left-turning drivers on a solid green ball (unprotected green) must always yield to oncoming traffic going straight or turning right, as well as pedestrians crossing the street you are entering.",
+    "tags": [
+      "nsw"
+    ]
   },
   {
     "id": 91,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "What should you do at a steady yellow traffic light?",
     "options": [
       "Accelerate",
@@ -2376,12 +2618,13 @@
       "Treat it as green"
     ],
     "correct": 1,
-    "explanation": "Yellow warns that red is imminent."
+    "explanation": "Yellow warns that red is imminent.",
+    "tags": []
   },
   {
     "id": 92,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "signs",
+    "catLabel": "🚦 Signs, signals & markings",
     "q": "A green directional arrow means:",
     "options": [
       "All directions are open",
@@ -2390,26 +2633,13 @@
       "Pedestrians never have priority"
     ],
     "correct": 1,
-    "explanation": "Proceed only in the indicated direction."
+    "explanation": "Proceed only in the indicated direction.",
+    "tags": []
   },
   {
     "id": 93,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
-    "q": "A broken yellow line beside a solid yellow line permits passing by:",
-    "options": [
-      "Both sides always",
-      "Drivers on the broken-line side when safe.",
-      "Neither side ever",
-      "Only trucks"
-    ],
-    "correct": 1,
-    "explanation": "The marking on your side controls passing."
-  },
-  {
-    "id": 94,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "What should occupants do before driving?",
     "options": [
       "Only the driver needs a belt",
@@ -2418,12 +2648,13 @@
       "Hold children on laps"
     ],
     "correct": 1,
-    "explanation": "Use appropriate restraints on every trip."
+    "explanation": "Use appropriate restraints on every trip.",
+    "tags": []
   },
   {
-    "id": 95,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 94,
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Which headlights should you use in fog?",
     "options": [
       "High beams",
@@ -2432,12 +2663,13 @@
       "No lights"
     ],
     "correct": 1,
-    "explanation": "High beams reflect off fog and reduce visibility."
+    "explanation": "High beams reflect off fog and reduce visibility.",
+    "tags": []
   },
   {
-    "id": 96,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 95,
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "How should you brake in an emergency with ABS?",
     "options": [
       "Pump the pedal rapidly",
@@ -2446,12 +2678,13 @@
       "Release whenever the pedal vibrates"
     ],
     "correct": 1,
-    "explanation": "ABS pulsation is normal; maintain firm pressure and steer as needed."
+    "explanation": "ABS pulsation is normal; maintain firm pressure and steer as needed.",
+    "tags": []
   },
   {
-    "id": 97,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 96,
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "Traffic is backed up beyond railroad tracks. What should you do?",
     "options": [
       "Stop on the tracks",
@@ -2460,12 +2693,13 @@
       "Drive around the gates"
     ],
     "correct": 1,
-    "explanation": "Never enter a crossing without sufficient exit space."
+    "explanation": "Never enter a crossing without sufficient exit space.",
+    "tags": []
   },
   {
-    "id": 98,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 97,
+    "category": "row",
+    "catLabel": "🤝 Right-of-way",
     "q": "A pedestrian is crossing at an unmarked intersection crosswalk. What should you do?",
     "options": [
       "Ignore them because there are no stripes",
@@ -2474,12 +2708,13 @@
       "Pass around them"
     ],
     "correct": 1,
-    "explanation": "Crosswalks can exist at intersections without painted markings."
+    "explanation": "Crosswalks can exist at intersections without painted markings.",
+    "tags": []
   },
   {
-    "id": 99,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 98,
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Your service brakes fail. What should you do?",
     "options": [
       "Turn off the ignition immediately",
@@ -2488,12 +2723,13 @@
       "Pull the parking brake abruptly"
     ],
     "correct": 1,
-    "explanation": "Downshift to use engine braking (manual p. 28 lists lower gears for emergency deceleration if there is a brake failure). Also try to restore brake pressure at the pedal and apply the parking brake gradually, not abruptly, while steering to a safe place. Warn others and keep steering control. The manual gives only the downshift guidance; the other steps are general brake-failure guidance."
+    "explanation": "Downshift to use engine braking (manual p. 28 lists lower gears for emergency deceleration if there is a brake failure). Also try to restore brake pressure at the pedal and apply the parking brake gradually, not abruptly, while steering to a safe place. Warn others and keep steering control. The manual gives only the downshift guidance; the other steps are general brake-failure guidance.",
+    "tags": []
   },
   {
-    "id": 100,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 99,
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "Your accelerator sticks. What should you do?",
     "options": [
       "Shift into park while moving",
@@ -2502,12 +2738,13 @@
       "Reach down while driving"
     ],
     "correct": 1,
-    "explanation": "Neutral disconnects engine power from the wheels."
+    "explanation": "Neutral disconnects engine power from the wheels.",
+    "tags": []
   },
   {
-    "id": 101,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 100,
+    "category": "hazards",
+    "catLabel": "⚠️ Hazards, weather & emergencies",
     "q": "How should you drive on suspected black ice?",
     "options": [
       "Brake hard",
@@ -2516,12 +2753,13 @@
       "Use cruise control"
     ],
     "correct": 1,
-    "explanation": "Smooth inputs help preserve traction."
+    "explanation": "Smooth inputs help preserve traction.",
+    "tags": []
   },
   {
-    "id": 102,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 101,
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "How much lane space is a motorcycle entitled to?",
     "options": [
       "Half a lane only",
@@ -2530,12 +2768,13 @@
       "No lane space"
     ],
     "correct": 1,
-    "explanation": "Do not crowd a motorcycle or share its lane without lawful authorization."
+    "explanation": "Do not crowd a motorcycle or share its lane without lawful authorization.",
+    "tags": []
   },
   {
-    "id": 103,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 102,
+    "category": "sharing",
+    "catLabel": "🚲 Sharing the road",
     "q": "You cannot safely give a cyclist three feet of clearance. What should you do?",
     "options": [
       "Honk and squeeze past",
@@ -2544,12 +2783,13 @@
       "Force the cyclist off the road"
     ],
     "correct": 1,
-    "explanation": "Tennessee requires at least three feet when passing a cyclist."
+    "explanation": "Tennessee requires at least three feet when passing a cyclist.",
+    "tags": []
   },
   {
-    "id": 104,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 103,
+    "category": "turns",
+    "catLabel": "↪️ Turns & lane use",
     "q": "You miss your interstate exit. What should you do?",
     "options": [
       "Reverse on the shoulder",
@@ -2558,12 +2798,13 @@
       "Stop in the travel lane"
     ],
     "correct": 1,
-    "explanation": "Never reverse or make an unauthorized U-turn on an interstate."
+    "explanation": "Never reverse or make an unauthorized U-turn on an interstate.",
+    "tags": []
   },
   {
-    "id": 105,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
+    "id": 104,
+    "category": "law",
+    "catLabel": "📄 License, law & safety",
     "q": "After a collision involving injury, what should you do?",
     "options": [
       "Leave immediately",
@@ -2572,21 +2813,8 @@
       "Only call your insurer"
     ],
     "correct": 1,
-    "explanation": "Stop, protect the scene, seek help and fulfill reporting duties."
-  },
-  {
-    "id": 106,
-    "category": "corners",
-    "catLabel": "↪️ CORNERS & TURNS (Q76–106)",
-    "q": "What should you do with a handheld phone while driving?",
-    "options": [
-      "Hold it below the window",
-      "Put it away and use lawful hands-free operation if needed.",
-      "Text at highway speed",
-      "Record video while driving"
-    ],
-    "correct": 1,
-    "explanation": "Tennessee restricts handheld phone use while driving."
+    "explanation": "Stop, protect the scene, seek help and fulfill reporting duties.",
+    "tags": []
   }
 ];
 
@@ -2595,16 +2823,28 @@
          ======================================================================== */
       const LETTERS = ['A', 'B', 'C', 'D'];
       const CATEGORY_META = {
-        'most-failed': { title: '🔥 Most Failed', cls: 'cat-most-failed' },
-        'nsw-trap': { title: '🇦🇺 NSW Traps', cls: 'cat-nsw-trap' },
-        'numbers': { title: '🔢 Numbers & Limits', cls: 'cat-numbers' },
-        'corners': { title: '↪️ Corners & Turns', cls: 'cat-corners' }
+        'signs': { title: '🚦 Signs, signals & markings', cls: 'topic-signs' },
+        'row': { title: '🤝 Right-of-way', cls: 'topic-row' },
+        'turns': { title: '↪️ Turns & lane use', cls: 'topic-turns' },
+        'speed': { title: '⏱️ Speed & following distance', cls: 'topic-speed' },
+        'passing': { title: '🚗 Passing', cls: 'topic-passing' },
+        'parking': { title: '🅿️ Parking', cls: 'topic-parking' },
+        'sharing': { title: '🚲 Sharing the road', cls: 'topic-sharing' },
+        'hazards': { title: '⚠️ Hazards, weather & emergencies', cls: 'topic-hazards' },
+        'alcohol': { title: '🍺 Alcohol & drugs', cls: 'topic-alcohol' },
+        'law': { title: '📄 License, law & safety', cls: 'topic-law' }
       };
+      const TAG_META = {
+        nsw: { title: '🇦🇺 NSW trap', cls: 'tag-nsw' },
+        numbers: { title: '🔢 Numbers', cls: 'tag-numbers' }
+      };
+      const ALL_TOPICS = ["signs", "row", "turns", "speed", "passing", "parking", "sharing", "hazards", "alcohol", "law"];
 
       const state = {
         mode: 'exam',            // 'exam' | 'prep'
         order: 'default',        // 'default' | 'random'
-        sectionFilter: 'all',    // 'all' | 'most-failed' | 'nsw-trap' | 'numbers' | 'corners'
+        topicFilter: new Set(ALL_TOPICS), // Prep mode: show questions in ANY selected topic
+        tagFilter: new Set(),             // Prep mode: AND each selected tag (empty = no restriction)
         activeList: QUESTIONS.slice(),
         answers: {},             // { [questionId]: chosenOptionIndex }
         examSubmitted: false,
@@ -2649,7 +2889,9 @@
         toast: document.getElementById('toast'),
         btnShuffleOpts: document.getElementById('btn-shuffle-opts'),
         btnHideOpts: document.getElementById('btn-hide-opts'),
-        typeSelect: document.getElementById('type-select')
+        topicChks: Array.from(document.querySelectorAll('.topic-chk')),
+        tagChks: Array.from(document.querySelectorAll('.tag-chk')),
+        filterSummary: document.getElementById('filter-summary')
       };
 
       /* ========================================================================
@@ -2715,10 +2957,27 @@
       /* ========================================================================
          DATA COMPUTATIONS
          ======================================================================== */
+      function filterOn() {
+        return state.mode === 'prep' && !state.isRetryWrongSession;
+      }
+      function matchesFilter(q) {
+        if (!state.topicFilter.has(q.category)) return false;
+        for (const t of state.tagFilter) { if (!(q.tags || []).includes(t)) return false; }
+        return true;
+      }
+      // NSW labels and NSW-specific hints appear only when "NSW traps only" is ticked in Prep mode
+      function nswView() {
+        return filterOn() && state.tagFilter.has('nsw');
+      }
+      function resetFilters() {
+        state.topicFilter = new Set(ALL_TOPICS);
+        state.tagFilter = new Set();
+      }
+
       function getVisibleQuestions() {
         let list = state.activeList;
-        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
-          list = list.filter(q => q.category === state.sectionFilter);
+        if (filterOn()) {
+          list = list.filter(matchesFilter);
         }
         if (state.showOnlyWrong) {
           if (state.mode === 'exam' && state.examSubmitted) {
@@ -2730,10 +2989,10 @@
         return list;
       }
 
-      // Questions in scope for counters: in Prep mode, the selected category (ignores the Wrong Only filter)
+      // Questions in scope for counters: in Prep mode, the selected topics/tags (ignores the Wrong Only filter)
       function statsScope() {
-        if (state.mode === 'prep' && !state.isRetryWrongSession && state.sectionFilter !== 'all') {
-          return state.activeList.filter(q => q.category === state.sectionFilter);
+        if (filterOn()) {
+          return state.activeList.filter(matchesFilter);
         }
         return state.activeList;
       }
@@ -2781,7 +3040,12 @@
 
         dom.btnReshuffle.style.display = state.order === 'random' ? 'inline-flex' : 'none';
         dom.sectionTabs.style.display = (state.mode === 'prep' && !state.isRetryWrongSession) ? 'flex' : 'none';
-        dom.typeSelect.value = state.sectionFilter;
+        dom.topicChks.forEach(c => { c.checked = state.topicFilter.has(c.value); });
+        dom.tagChks.forEach(c => { c.checked = state.tagFilter.has(c.value); });
+        if (dom.filterSummary) {
+          const n = state.activeList.filter(matchesFilter).length;
+          dom.filterSummary.textContent = `Showing ${n} of ${state.activeList.length}`;
+        }
 
         // Answer-choice settings
         dom.btnShuffleOpts.setAttribute('aria-pressed', String(state.shuffleOptions));
@@ -2871,7 +3135,7 @@
         const passed = stats.correct * 5 >= stats.total * 4;
 
         // Category breakdown
-        const cats = ['most-failed', 'nsw-trap', 'numbers', 'corners'];
+        const cats = ALL_TOPICS;
         const breakdownHtml = cats.map(catKey => {
           const catQs = state.activeList.filter(q => q.category === catKey);
           if (catQs.length === 0) return '';
@@ -2923,7 +3187,8 @@
               </div>
             </div>
 
-            
+            <h3 style="font-size:15px; margin:18px 0 10px;">Score by topic</h3>
+            <div class="breakdown-grid">${breakdownHtml}</div>
 
             <div class="score-actions">
               <button type="button" id="btn-filter-all" class="btn-outline ${!state.showOnlyWrong ? 'active-navy' : ''}" style="${!state.showOnlyWrong ? 'background:var(--tn-navy);color:#fff;border-color:var(--tn-navy);' : ''}">
@@ -3041,9 +3306,9 @@
           }).join('');
 
           const explanationHtml = isGraded ? `
-            <div class="explanation-box ${state.mode === 'prep' && q.category === 'nsw-trap' ? 'nsw-callout' : ''}">
-              <span class="explanation-label">${state.mode === 'prep' && q.category === 'nsw-trap' ? '⚠️ NSW vs. TN Manual:' : '📘 TN Manual:'}</span>
-              ${state.mode === 'exam' ? (q.examExplanation || q.explanation) : q.explanation}
+            <div class="explanation-box ${nswView() && (q.tags || []).includes('nsw') ? 'nsw-callout' : ''}">
+              <span class="explanation-label">${nswView() && (q.tags || []).includes('nsw') ? '⚠️ NSW vs. TN Manual:' : '📘 TN Manual:'}</span>
+              ${nswView() ? q.explanation : (q.examExplanation || q.explanation)}
             </div>
           ` : '';
 
@@ -3051,14 +3316,14 @@
             <div class="q-meta">
               <div class="q-meta-left">
                 <span class="q-number">Q${displayNum}</span>
-                ${state.mode === 'prep' ? `<span class="cat-pill ${catMeta.cls}">${q.catLabel}</span>` : ''}
+                ${state.mode === 'prep' ? `<span class="cat-pill ${catMeta.cls}">${q.catLabel}</span>${(q.tags || []).filter(t => t !== 'nsw' || nswView()).map(t => `<span class="tag-pill ${TAG_META[t].cls}">${TAG_META[t].title}</span>`).join('')}` : ''}
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 ${statusTagHtml}
                 ${resetQHtml}
               </div>
             </div>
-            <h3 class="q-text">${state.mode === 'exam' ? (q.examQuestion || q.q) : q.q}</h3>
+            <h3 class="q-text">${nswView() ? q.q : (q.examQuestion || q.q)}</h3>
             ${choicesHidden
               ? `<div class="reveal-box"><span>Think of your answer first, then reveal the choices.</span><button type="button" class="btn-outline" data-reveal-q="${q.id}">👀 Show choices</button></div>`
               : `<div class="options-grid">${optionsHtml}</div>`}
@@ -3118,7 +3383,7 @@
         const finalize = () => {
           state.examSubmitted = true;
           state.showOnlyWrong = false;
-          state.sectionFilter = 'all';
+          resetFilters();
           renderAll();
           window.scrollTo({ top: 0, behavior: 'smooth' });
           showToast(`Exam Scored: ${stats.correct}/${stats.total} (${stats.pct}%)`);
@@ -3142,11 +3407,11 @@
         state.answers = {};
         state.examSubmitted = false;
         state.showOnlyWrong = false;
-        state.sectionFilter = 'all';
+        resetFilters();
         state.secondsElapsed = 0;
         renderAll();
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast('Full 106-question exam reset');
+        showToast('Full exam reset');
       }
 
       // Option clicks & Reset Q clicks (delegated)
@@ -3187,10 +3452,21 @@
       document.getElementById('fixed-restart').addEventListener('click',()=>changeAttempt(resetFullExam));
 
       // Section filter tabs
-      dom.typeSelect.addEventListener('change', () => {
-        state.sectionFilter = dom.typeSelect.value;
+      dom.topicChks.forEach(c => c.addEventListener('change', () => {
+        if (c.checked) state.topicFilter.add(c.value); else state.topicFilter.delete(c.value);
         state.showOnlyWrong = false;
         renderAll();
+      }));
+      dom.tagChks.forEach(c => c.addEventListener('change', () => {
+        if (c.checked) state.tagFilter.add(c.value); else state.tagFilter.delete(c.value);
+        state.showOnlyWrong = false;
+        renderAll();
+      }));
+      document.getElementById('topics-all').addEventListener('click', () => {
+        state.topicFilter = new Set(ALL_TOPICS); state.showOnlyWrong = false; renderAll();
+      });
+      document.getElementById('topics-none').addEventListener('click', () => {
+        state.topicFilter = new Set(); state.showOnlyWrong = false; renderAll();
       });
 
       // Answer-choice settings (answers are kept: they are stored by original option)
@@ -3235,7 +3511,7 @@
         // Ensure visible if filtered out
         let targetEl = document.getElementById(`q-card-${qid}`);
         if (!targetEl) {
-          state.sectionFilter = 'all';
+          resetFilters();
           state.showOnlyWrong = false;
           renderAll();
           targetEl = document.getElementById(`q-card-${qid}`);
@@ -3264,12 +3540,12 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'Tennessee-Driver-Knowledge-Test-106Q-NoHints.html';
+          a.download = 'Tennessee-Driver-Knowledge-Test-104Q-NoHints.html';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          showToast('⬇️ Downloaded Tennessee-Driver-Knowledge-Test-106Q-NoHints.html');
+          showToast('⬇️ Downloaded Tennessee-Driver-Knowledge-Test-104Q-NoHints.html');
         } catch (err) {
           showToast('Unable to trigger download in this browser');
         }
